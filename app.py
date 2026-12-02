@@ -11,6 +11,7 @@ import io
 import json
 import random
 import re
+import time as _clock
 import uuid
 from datetime import date, datetime, timedelta, timezone
 
@@ -320,7 +321,8 @@ div[data-testid="stChatInput"]>div:focus-within{border-color:var(--blue);}
 .cm-wk .span{margin:2px 5px;border-radius:7px;font-size:11.5px;font-weight:700;padding:3px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .cm-wk .stack{padding:0 5px;min-width:0;}
 .cm-wk .stack.out{opacity:.5;}
-.cm-wk .e{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;word-break:break-all;font-size:11.5px;font-weight:650;line-height:1.35;border-radius:7px;padding:3px 7px;margin-top:3px;}
+.cm-wk .e{display:block;white-space:normal;overflow:visible;font-size:11.5px;font-weight:650;line-height:1.35;border-radius:7px;padding:3px 7px;margin-top:3px;}
+.cm-wk .e>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all;}
 .cm-wk .more{font-size:11px;color:var(--mute);margin-top:3px;padding-left:4px;}
 .cm-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;}
 .cm-week .col{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 8px 12px;min-height:300px;}
@@ -340,8 +342,39 @@ div[data-testid="stChatInput"]>div:focus-within{border-color:var(--blue);}
 .cm-detail .s{font-size:12px;color:var(--mute);margin-top:3px;}
 .cm-detail .now{margin-top:10px;font-size:13px;font-weight:650;color:var(--blue-deep);background:var(--blue-soft);border-radius:10px;padding:8px 10px;}
 .cm-task .top span{display:inline-flex;gap:5px;flex-wrap:wrap;}
+.cm-demobox{max-width:440px;margin:26px 0 0 auto;background:var(--blue-soft);border-radius:30px;padding:22px 20px 20px;display:flex;flex-direction:column;gap:10px;}
+.cm-s{opacity:0;animation-duration:20s;animation-iteration-count:infinite;animation-timing-function:ease-out;}
+.cm-s.s1{animation-name:cmS1}.cm-s.s2{animation-name:cmS2}.cm-s.s3{animation-name:cmS3}.cm-s.s4{animation-name:cmS4}.cm-s.s5{animation-name:cmS5}.cm-s.s6{animation-name:cmS6}
+@keyframes cmS1{0%{opacity:0;transform:translateY(10px)}3%,95%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes cmS2{0%,11%{opacity:0;transform:translateY(10px)}14%,95%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes cmS3{0%,26%{opacity:0;transform:translateY(10px)}29%,95%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes cmS4{0%,40%{opacity:0;transform:translateY(10px)}43%,95%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes cmS5{0%,54%{opacity:0;transform:translateY(10px)}57%,95%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes cmS6{0%,66%{opacity:0;transform:translateY(10px)}69%,95%{opacity:1;transform:none}100%{opacity:0}}
+.cm-s.me{display:flex;justify-content:flex-end;}
+.cm-s.me span{background:var(--blue);color:#fff;font-size:13.5px;font-weight:600;border-radius:18px 18px 4px 18px;padding:9px 14px;max-width:80%;}
+.cm-s.mate{display:flex;gap:9px;align-items:flex-start;}
+.cm-s.mate img{width:34px;height:34px;border-radius:10px;flex:none;}
+.cm-s.mate .bub{background:#fff;color:var(--ink);font-size:13.5px;line-height:1.55;border-radius:4px 18px 18px 18px;padding:10px 14px;max-width:84%;}
+.cm-s .mini{margin-top:9px;border:1.5px solid var(--blue);border-radius:14px;padding:10px 12px;}
+.cm-s .mini b{display:block;font-size:14.5px;font-weight:800;margin:6px 0 1px;}
+.cm-s .mini small{font-size:12px;color:var(--mute);}
+.cm-s .saved{margin-top:8px;display:table;font-size:11.5px;font-weight:700;color:var(--blue-deep);background:var(--blue-soft);border-radius:999px;padding:3px 10px;}
+.cm-s.cal{background:#fff;border-radius:18px;padding:11px 12px 12px;}
+.cm-s.cal .ok{font-size:12px;font-weight:750;color:#0B8A63;margin-bottom:8px;}
+.cm-s.cal .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;}
+.cm-s.cal .d{text-align:center;min-height:62px;}
+.cm-s.cal .d small{display:block;font-size:10.5px;color:var(--mute);font-weight:650;}
+.cm-s.cal .d b{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:50%;font-size:12.5px;color:var(--sub);margin-top:2px;}
+.cm-s.cal .d.on b{background:var(--blue);color:#fff;}
+.cm-s.cal .d i{display:block;font-style:normal;font-size:9.5px;font-weight:700;border-radius:6px;padding:2px 1px;margin-top:3px;white-space:nowrap;overflow:hidden;}
+.cm-s.al{background:#fff;border-left:6px solid var(--sun);border-radius:14px;padding:10px 14px;}
+.cm-s.al b{display:block;font-size:12.5px;font-weight:800;color:#8A6200;}
+.cm-s.al span{font-size:13px;color:var(--ink);}
+@media (prefers-reduced-motion:reduce){.cm-s{animation:none;opacity:1;}}
+@media (max-width:760px){.cm-demobox{margin:18px auto 0;}}
 .cm-pts{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--ink);line-height:1.7;}
-@media (max-width:760px){.cm-week{grid-template-columns:repeat(2,minmax(0,1fr));}.cm-wk{min-height:78px;}.cm-wk .e{font-size:10px;padding:2px 4px;-webkit-line-clamp:1;}}
+@media (max-width:760px){.cm-week{grid-template-columns:repeat(2,minmax(0,1fr));}.cm-wk{min-height:78px;}.cm-wk .e{font-size:10px;padding:2px 4px;}.cm-wk .e>span{-webkit-line-clamp:1;}}
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
@@ -646,7 +679,7 @@ def sample_tasks():
 # ─────────────────────────────────────────────────────────────
 # 이미지 인식 (Gemini · Secrets에 GEMINI_API_KEY가 있을 때만 동작)
 # ─────────────────────────────────────────────────────────────
-GEMINI_MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"]
+GEMINI_MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 
 
 def _secret(name):
@@ -665,6 +698,15 @@ def _net_err(e):
     if isinstance(e, requests.exceptions.Timeout):
         return "AI 응답이 너무 오래 걸려서 멈췄어요. 한 번 더 시도해 주세요."
     return f"AI 서버에 연결하지 못했어요 ({type(e).__name__}). 잠시 뒤 다시 시도해 주세요."
+
+
+def ai_status():
+    if not ai_ready():
+        return ""
+    memo = _ai_memo()
+    last = memo.get("last")
+    order = model_order(_secret("GEMINI_MODEL"), memo.get("models") or [])
+    return (f"최근 AI 응답: {last[0]}, {last[1]}초. " if last else "") + "AI 모델 순서: " + ", ".join(order[:5]) + ". "
 
 
 def ai_ready():
@@ -741,9 +783,20 @@ def shrink_image(data, mime):
         return data, mime
 
 
-def gemini_text(body):
+def model_order(custom, found):
+    """먼저 써 볼 모델 순서: 지정한 모델, 최신 일반 모델 둘, 가벼운 모델 하나, 그리고 항상 최신을 가리키는 별칭."""
+    flash = [n for n in found if "lite" not in n][:2]
+    lite = [n for n in found if "lite" in n][:1]
+    order = []
+    for m in ([custom] if custom else []) + flash + lite + GEMINI_MODELS:
+        if m and m not in order:
+            order.append(m)
+    return order
+
+
+def gemini_text(body, budget=40):
     """요청 본문을 보내 답변 글자를 돌려받는다. (글자, 오류문구)
-    답이 빨리 오도록 '생각' 단계를 가장 짧게 두는 설정을 먼저 시도하고, 모델이 거부하면 다음 설정으로 넘어간다."""
+    전체 대기 시간은 budget초를 넘기지 않는다. 한 모델이 느리거나 막히면 다음 모델로 넘어간다."""
     key = _secret("GEMINI_API_KEY")
     if not key:
         return None, "API 키가 설정되지 않았어요."
@@ -751,25 +804,40 @@ def gemini_text(body):
         return None, ("Secrets의 GEMINI_API_KEY 값에 한글이나 빈칸, 줄바꿈이 섞여 있어요. "
                       "AI Studio에서 키를 다시 복사해 따옴표 안에 붙여 넣어 주세요.")
     memo = _ai_memo()
+    began = _clock.monotonic()
+    left = lambda: budget - (_clock.monotonic() - began)
     custom = _secret("GEMINI_MODEL")
     found, list_err = gemini_models(key)
-    order = []
-    for m in ([custom] if custom else []) + found[:5] + GEMINI_MODELS:
-        if m and m not in order:
-            order.append(m)
-    err = list_err or "응답을 받지 못했어요."
-    for model in order:
+    wanted = model_order(custom, found)
+    order = [m for m in wanted if _clock.time() - memo.get("slow", {}).get(m, 0) > 600]
+    if not order:
+        memo["slow"] = {}
+        order = wanted
+    err, rank = list_err or "응답을 받지 못했어요.", 0
+
+    def note(msg, r, model):
+        nonlocal err, rank
+        if r >= rank:
+            err, rank = f"{msg} (모델 {model})", r
+
+    for model in order[:5]:
         start = memo["think"].get(model, 0)
         for vi in range(start, len(THINK_VARIANTS)):
+            if left() < 4:
+                return None, f"AI 응답이 {budget}초 안에 오지 않아서 멈췄어요. 잠시 뒤 다시 시도해 주세요."
             cfg = dict(body.get("generationConfig") or {})
             if THINK_VARIANTS[vi]:
                 cfg["thinkingConfig"] = THINK_VARIANTS[vi]
+            t0 = _clock.monotonic()
             try:
                 r = requests.post(f"{GEMINI_API}/models/{model}:generateContent",
-                                  headers={"x-goog-api-key": key}, json={**body, "generationConfig": cfg}, timeout=90)
+                                  headers={"x-goog-api-key": key}, json={**body, "generationConfig": cfg},
+                                  timeout=(6, max(4, min(left(), budget * 0.7))))
             except Exception as e:
-                err = _net_err(e)
+                note(_net_err(e), 3, model)
+                memo.setdefault("slow", {})[model] = _clock.time()
                 break
+            took = _clock.monotonic() - t0
             if r.status_code == 400 and THINK_VARIANTS[vi]:
                 continue
             if r.status_code == 200:
@@ -780,19 +848,24 @@ def gemini_text(body):
                     text = ""
                 if text:
                     memo["think"][model] = vi
+                    memo["last"] = (model, round(took, 1))
                     if model in memo["models"]:
                         memo["models"] = [model] + [m for m in memo["models"] if m != model]
                     return text, ""
-                err = "AI가 빈 답을 보냈어요. 한 번 더 시도해 주세요."
+                note("AI가 빈 답을 보냈어요. 한 번 더 시도해 주세요.", 2, model)
                 break
             if r.status_code in (401, 403):
                 return None, f"API 키에 문제가 있어요 (코드 {r.status_code}). Secrets의 키를 확인해 주세요. {_err_detail(r)}"
             if r.status_code == 429:
-                err = "무료 사용 한도를 잠시 넘었어요. 1분쯤 뒤에 다시 시도해 주세요."
+                note("이 모델의 무료 사용 한도를 넘었어요. 1분쯤 뒤에 다시 시도해 주세요.", 3, model)
+                memo.setdefault("slow", {})[model] = _clock.time() - 540
             elif r.status_code == 404:
-                err = list_err or f"모델 {model}을(를) 쓸 수 없어요. {_err_detail(r)}"
+                note("이 모델은 더 이상 쓸 수 없어요.", 1, model)
+                memo.setdefault("slow", {})[model] = _clock.time() + 86400
+            elif r.status_code in (500, 503):
+                note(f"AI 서버가 지금 붐벼요 (코드 {r.status_code}). 잠시 뒤 다시 시도해 주세요.", 2, model)
             else:
-                err = f"AI 요청이 실패했어요 (모델 {model}, 코드 {r.status_code}). {_err_detail(r)}"
+                note(f"AI 요청이 실패했어요 (코드 {r.status_code}). {_err_detail(r)}", 2, model)
             break
     return None, err
 
@@ -819,7 +892,7 @@ def gemini_json(data, mime, prompt):
         {"inline_data": {"mime_type": mime or "image/png", "data": base64.b64encode(data).decode()}},
         {"text": prompt}]}],
         "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
-    text, err = gemini_text(body)
+    text, err = gemini_text(body, budget=75)
     if err:
         return None, err
     out = _loose_json(text)
@@ -1312,7 +1385,7 @@ def ai_chat(upload=None):
                                                       "data": base64.b64encode(udata).decode()}})
     body = {"system_instruction": {"parts": [{"text": ai_system()}]}, "contents": turns,
             "generationConfig": {"temperature": 0.4, "responseMimeType": "application/json"}}
-    text, err = gemini_text(body)
+    text, err = gemini_text(body, budget=75 if upload else 40)
     if err:
         ss.ai_err = err
         return False
@@ -1561,6 +1634,32 @@ def leave_guest():
     st.session_state.guest = False
 
 
+def demo_html():
+    """첫 화면 오른쪽: 말하기 → 일정 카드 → 캘린더 → 알림 → 같이 공부로 이어지는 흐름을 차례로 보여 준다."""
+    t = today()
+    fri = t + timedelta(days=(4 - t.weekday()) % 7 or 7)
+    ws = fri - timedelta(days=fri.weekday())
+    bg, fg = BLOCK_COLORS[0]
+    days = "".join(
+        f'<div class="d{" on" if i == 4 else ""}"><small>{DAYS[i]}</small><b>{(ws + timedelta(days=i)).day}</b>'
+        + (f'<i style="background:{bg};color:{fg}">📝 보고서</i>' if i == 4 else "") + "</div>" for i in range(7))
+    me = lambda n, text: f'<div class="cm-s s{n} me"><span>{text}</span></div>'
+    mate = lambda n, inner: f'<div class="cm-s s{n} mate"><img src="{LOGO}" alt=""><div class="bub">{inner}</div></div>'
+    card = (f'<div class="mini"><div><span class="cm-chip">📝 과제</span> '
+            f'<span class="cm-chip" style="background:{bg};color:{fg}">유통경로관리</span></div>'
+            f'<b>보고서</b><small>{fmt_date(fri)} · 시간 미정</small></div>')
+    return ('<div class="cm-demobox" role="img" aria-label="mate 사용 흐름: 말로 일정을 등록하고, 마감 전에 알림을 받고, AI와 과제를 같이 시작하는 모습">'
+            + me(1, "금요일까지 유통 보고서 내야 해")
+            + mate(2, "카드를 확인해 주세요. 제출 시간은 정해져 있나요?" + card)
+            + f'<div class="cm-s s3 cal"><div class="ok">캘린더에 등록됨</div><div class="wk">{days}</div></div>'
+            + '<div class="cm-s s4 al"><b>3일 전 · 과제 시작 알림</b><span>지금 시작하면 여유 있게 끝낼 수 있어요.</span></div>'
+            + me(5, "이 과제 같이 시작할래")
+            + mate(6, "좋아요, 주제부터 정해 볼까요? <b>경로 갈등</b>(Channel Conflict) 사례는 어때요?"
+                   '<div class="saved">용어 노트에 저장됨 · 경로 갈등</div>')
+            + '</div><p class="cm-note" style="max-width:440px;margin:12px 0 0 auto;text-align:center">'
+              '말하면 일정이 되고, 일정은 공부로 이어져요.</p>')
+
+
 def page_login():
     left, right = st.columns([5, 4], gap="large")
     with left:
@@ -1575,12 +1674,7 @@ def page_login():
         H('<p class="cm-note">로그인에는 구글 계정의 이름과 이메일만 사용해요. '
           '둘러보기로 들어가면 창을 닫을 때 내용이 사라져요.</p>')
     with right:
-        t = today() + timedelta(days=5)
-        H('<div style="height:54px"></div><div class="cm-cand" style="max-width:420px">' + chip("과제") +
-          '<div class="b">유통경로관리 중간보고서</div><dl>'
-          f'<dt>마감</dt><dd>{fmt_date(t)} 23:59</dd><dt>제출</dt><dd>LMS 과제함 PDF</dd>'
-          f'<dt>알림</dt><dd>{fmt_date(t - timedelta(days=3))}부터 매일</dd></dl>'
-          '<div class="cm-ok" style="margin-top:10px">캘린더에 등록됨</div></div>')
+        H(demo_html())
 
 
 # ─────────────────────────────────────────────────────────────
@@ -1919,10 +2013,15 @@ def page_chat():
                     go("함께 학습", study_id=m["study"])
                     st.rerun()
     if ss.get("pending"):
-        pending, ss.pending = ss.pending, None
+        pending = ss.pending
         with st.chat_message("assistant", avatar=LOGO_IMG):
             with st.spinner("생각하고 있어요"):
-                answer(pending)
+                try:
+                    answer(pending)
+                except Exception as e:
+                    say("assistant", f"답을 만드는 중에 문제가 생겼어요 ({type(e).__name__}). 한 번 더 말해 줄래요?")
+        if ss.get("pending") is pending:
+            ss.pending = None
         st.rerun()
     H('<p class="cm-note" style="margin:14px 0 6px">이렇게 말해 보세요</p>')
     a, b, c, d, _ = st.columns([1, 1, 1, 1, 1.6])
@@ -2070,7 +2169,7 @@ def month_html(y, m, show_cls, sel):
             for e in items[:3]:
                 bg, fg = ev_color(e)
                 done = "text-decoration:line-through;opacity:.55;" if e["status"] == "완료" and e["category"] in ("과제", "시험") else ""
-                chips += f'<span class="e" style="background:{bg};color:{fg};{done}">{cal_text(e)}</span>'
+                chips += f'<span class="e" style="background:{bg};color:{fg};{done}"><span>{cal_text(e)}</span></span>'
             if len(items) > 3:
                 chips += f'<div class="more">+{len(items) - 3}개 더</div>'
             cells += f'<div class="stack{"" if day.month == m else " out"}" style="grid-column:{i + 1};grid-row:{row}">{chips}</div>'
@@ -2429,7 +2528,7 @@ def read_material(data=None, mime="", text="", course=""):
         parts.append({"text": "강의자료 본문:\n" + text.strip()[:30000]})
     parts.append({"text": prompt})
     out, err = gemini_text({"contents": [{"parts": parts}],
-                            "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}})
+                            "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}, budget=90)
     if err:
         return None, err
     res = _loose_json(out)
@@ -2683,7 +2782,7 @@ def page_settings():
         H('<div class="cm-h2">데모 초기화</div>')
         st.button("처음부터 다시 시작", on_click=reset_all)
     st.divider()
-    H('<p class="cm-note">사진 인식: ' + ('AI 연결됨. 시간표와 공지 캡처를 실제로 읽어요.' if ai_ready() else 'AI 키 없음. 예시 데이터로 동작해요.')
+    H('<p class="cm-note">' + ai_status() + '사진 인식: ' + ('AI 연결됨. 시간표와 공지 캡처를 실제로 읽어요.' if ai_ready() else 'AI 키 없음. 예시 데이터로 동작해요.')
       + ' ' + ('대화도 AI가 이해하고 답해요.' if ai_ready() else '대화 이해는 규칙 기반이에요.') + ' 학사일정은 예시 데이터입니다. '
       + ('로그인 중이라 내용이 자동 저장돼요.' if logged_in() and st.session_state.get('store_ok') else '지금은 저장되지 않아서 창을 닫으면 내용이 사라져요.') + '</p>')
 
