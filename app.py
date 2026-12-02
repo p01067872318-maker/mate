@@ -45,7 +45,8 @@ STAGES = {3: ("3일 전", "과제 시작 알림", "이제 시작하면 여유 �
 LANGS = {"한국어": "ko", "English": "en", "日本語": "ja", "中文": "zh"}
 SCHOOLS = ["세종대학교", "건국대학교", "한양대학교", "경희대학교", "서울시립대학교"]
 BLOCK_COLORS = [("#E4E9FF", "#2A3FB8"), ("#FFE3EA", "#B4284C"), ("#DDF5EC", "#0B7257"),
-                ("#FFF1C9", "#8A5A00"), ("#ECE5FF", "#5234B8"), ("#DFF1FB", "#125E86")]
+                ("#FFF1C9", "#8A5A00"), ("#ECE5FF", "#5234B8"), ("#DFF1FB", "#125E86"),
+                ("#FFE9DC", "#B4501C"), ("#E6F4D9", "#3F7A1F")]
 
 SAMPLE_TIMETABLE = [
     {"강의명": "유통경로관리", "요일": "월", "시작": "10:30", "종료": "12:00", "강의실": "경영관 304"},
@@ -301,6 +302,46 @@ div[data-testid="stChatInput"]>div:focus-within{border-color:var(--blue);}
 .cm-steps li.on{color:var(--ink);border-color:var(--blue);}
 .cm-steps li.done{color:var(--sub);border-color:var(--mark);}
 @media (max-width:760px){[data-testid="stMain"] .block-container{padding:1.2rem 1rem 5rem;}.cm-h1{font-size:25px;}.cm-hero img{width:68px;height:68px;border-radius:18px;}.cm-hero b{font-size:30px;}.cm-cal .c{min-height:72px;padding:5px;}.cm-cal .e{font-size:10px;padding:1px 4px;}}
+[data-testid="stMain"] .block-container{padding-bottom:9rem;}
+.stButton>button p,.stDownloadButton>button p{white-space:normal;line-height:1.3;}
+.cm-chip{background:#F1F2F8;color:var(--sub);white-space:nowrap;}
+.cm-legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;align-items:center;}
+.cm-legend .sep{width:1px;height:16px;background:var(--line);margin:0 4px;}
+.cm-cal{display:block;}
+.cm-calhd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--line);}
+.cm-calhd div{font-size:12px;font-weight:700;color:var(--mute);padding:11px 10px 9px;}
+.cm-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:min-content;align-content:start;min-height:112px;padding-bottom:8px;border-bottom:1px solid var(--line);background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:calc(100% / 7) 100%;}
+.cm-wk:last-child{border-bottom:0;}
+.cm-wk .dn{padding:7px 8px 3px;}
+.cm-wk .dn span{font-size:13px;font-weight:700;color:var(--sub);display:inline-flex;width:25px;height:25px;align-items:center;justify-content:center;border-radius:50%;}
+.cm-wk .dn.out span{color:#C9CDDD;}
+.cm-wk .dn.sel span{box-shadow:0 0 0 2px var(--blue);color:var(--blue-deep);}
+.cm-wk .dn.today span{background:var(--blue);color:#fff;}
+.cm-wk .span{margin:2px 5px;border-radius:7px;font-size:11.5px;font-weight:700;padding:3px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cm-wk .stack{padding:0 5px;min-width:0;}
+.cm-wk .stack.out{opacity:.5;}
+.cm-wk .e{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;word-break:break-all;font-size:11.5px;font-weight:650;line-height:1.35;border-radius:7px;padding:3px 7px;margin-top:3px;}
+.cm-wk .more{font-size:11px;color:var(--mute);margin-top:3px;padding-left:4px;}
+.cm-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;}
+.cm-week .col{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 8px 12px;min-height:300px;}
+.cm-week .col.sel{border-color:var(--blue);}
+.cm-week .hd{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:8px;padding-left:2px;}
+.cm-week .hd b{font-size:16px;color:var(--ink);margin-left:3px;}
+.cm-week .col.today .hd b{background:var(--blue);color:#fff;border-radius:50%;display:inline-flex;width:27px;height:27px;align-items:center;justify-content:center;}
+.cm-week .w{border-radius:10px;padding:7px 8px;margin-bottom:6px;}
+.cm-week .w small{display:block;font-size:10.5px;font-weight:700;opacity:.8;}
+.cm-week .w b{display:block;font-size:12.5px;font-weight:750;line-height:1.35;word-break:break-all;}
+.cm-week .w span{display:block;font-size:11px;opacity:.85;margin-top:2px;}
+.cm-week .none{font-size:11.5px;color:#C9CDDD;padding:4px 2px;}
+.cm-detail{background:#fff;border:1.5px solid var(--blue);border-radius:18px;padding:14px 15px;margin:4px 0 8px;}
+.cm-detail .top{display:flex;gap:6px;align-items:center;margin-bottom:7px;}
+.cm-detail .top .cm-dday{margin-left:auto;}
+.cm-detail .b{font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.4;}
+.cm-detail .s{font-size:12px;color:var(--mute);margin-top:3px;}
+.cm-detail .now{margin-top:10px;font-size:13px;font-weight:650;color:var(--blue-deep);background:var(--blue-soft);border-radius:10px;padding:8px 10px;}
+.cm-task .top span{display:inline-flex;gap:5px;flex-wrap:wrap;}
+.cm-pts{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--ink);line-height:1.7;}
+@media (max-width:760px){.cm-week{grid-template-columns:repeat(2,minmax(0,1fr));}.cm-wk{min-height:78px;}.cm-wk .e{font-size:10px;padding:2px 4px;-webkit-line-clamp:1;}}
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
@@ -360,9 +401,110 @@ def dday(d):
     return "D-DAY" if n == 0 else (f"D-{n}" if n > 0 else f"D+{-n}")
 
 
+ICON = {"과제": "📝", "시험": "✏️", "팀플": "👥", "수업": "📖", "학사": "🏫", "기타": "📌"}
+NEUTRAL = ("#EEF0F6", "#5C6382")
+ACAD = ("#ECEEF2", "#6B7389")
+
+
+def course_color(course, category=""):
+    """과목마다 같은 색을 쓴다. 학사일정은 회색, 과목 없는 일정은 옅은 회색."""
+    if category == "학사":
+        return ACAD
+    names = courses()
+    if course in names:
+        return BLOCK_COLORS[names.index(course) % len(BLOCK_COLORS)]
+    return NEUTRAL
+
+
+def ev_color(e):
+    return course_color(e.get("course", ""), e.get("category", ""))
+
+
 def chip(cat):
-    c = CAT_COLOR.get(cat, "#8A93A8")
-    return f'<span class="cm-chip" style="background:{c}1A;color:{c}">{esc(cat)}</span>'
+    return f'<span class="cm-chip">{ICON.get(cat, "📌")} {esc(cat)}</span>'
+
+
+def cchip(course, category=""):
+    if not course:
+        return ""
+    bg, fg = course_color(course, category)
+    return f'<span class="cm-chip" style="background:{bg};color:{fg}">{esc(short_course(course, 8))}</span>'
+
+
+def short_course(c, n=5):
+    base = str(c or "").split(":")[-1].strip()
+    return base if len(base) <= n + 1 else base[:n] + "…"
+
+
+def label(e):
+    """과목명과 일정 이름을 겹치지 않게 합친다."""
+    course, title = str(e.get("course") or "").strip(), str(e.get("title") or "").strip()
+    if not course or course.replace(" ", "") in title.replace(" ", ""):
+        return title
+    return f"{course} {title}"
+
+
+def clean_title(title, course):
+    """일정 이름 앞에 붙은 과목명을 뗀다."""
+    t = str(title or "").strip()
+    if course and t.startswith(course) and len(t) > len(course) + 1:
+        t = t[len(course):].lstrip(" :·-")
+    return t
+
+
+def tlabel(e):
+    return e.get("time") or ("시간 미정" if e.get("category") in ("과제", "시험") else "종일")
+
+
+def cal_text(e):
+    icon = ICON.get(e["category"], "📌")
+    if e["category"] in ("수업", "학사") or not e["course"] or e["course"].replace(" ", "") in e["title"].replace(" ", ""):
+        return f'{icon} {esc(e["title"])}'
+    return f'{icon} {esc(short_course(e["course"]))} {esc(e["title"])}'
+
+
+def fix_md(text):
+    """AI 답에 별표나 샵 기호가 그대로 보이지 않게 다듬는다."""
+    t = str(text or "").replace("<", "&lt;")
+    t = re.sub(r"(?m)^\s{0,3}#{1,6}\s+(.+?)\s*#*$", r"<b>\1</b>", t)
+    t = re.sub(r"\*\*(?=\S)(.+?)(?<=\S)\*\*", r"<b>\1</b>", t)
+    t = re.sub(r"(?<![\*\w])\*(?=\S)([^*\n]+?)(?<=\S)\*(?![\*\w])", r"<i>\1</i>", t)
+    return t
+
+
+def plan_for(e):
+    """마감일까지 단계를 나눈 추천 계획. [(날짜, 할 일)]"""
+    steps = PLAN_STEPS.get(e["category"], PLAN_STEPS["과제"])
+    d = dparse(e["date"]) or today()
+    span = max((d - today()).days, 0)
+    return [(today() + timedelta(days=round(i * span / (len(steps) - 1))), s) for i, s in enumerate(steps)]
+
+
+def add_note(ko, tr="", course="", summary=""):
+    """용어 노트에 넣는다. 이미 있으면 내용만 채운다."""
+    ko = str(ko or "").strip()
+    if not ko:
+        return
+    notes = st.session_state.notes
+    key = ko.replace(" ", "").lower()
+    for n in notes:
+        if n["ko"].replace(" ", "").lower() == key:
+            n["tr"] = str(tr or "").strip() or n["tr"]
+            n["summary"] = str(summary or "").strip() or n["summary"]
+            n["course"] = n["course"] or str(course or "").strip()
+            return
+    notes.insert(0, {"id": uid(), "ko": ko[:40], "tr": str(tr or "").strip()[:60],
+                     "course": str(course or "").strip(), "summary": str(summary or "").strip()[:300],
+                     "at": today().isoformat()})
+
+
+def glossary_entry(ko):
+    key = str(ko).replace(" ", "")
+    for course, terms in GLOSSARY.items():
+        for g in terms:
+            if g["t"]["ko"].replace(" ", "") == key:
+                return course, g
+    return None, None
 
 
 def lang_key():
@@ -882,8 +1024,6 @@ def understand(text):
         return None
     if not cat:
         cat = "기타"
-    if cat == "과제" and not tm:
-        tm = "23:59"
     rest = text
     for h in dhit + thit:
         rest = rest.replace(h, " ")
@@ -967,8 +1107,8 @@ def respond(text):
         if e:
             if e["status"] == "시작 전":
                 e["status"] = "진행 중"
-            say("assistant", f"좋아요, **{e['course']} {e['title']}** 시작해 봐요. "
-                f"마감은 {fmt_date(dparse(e['date']))} {e['time']}이에요. "
+            say("assistant", f"좋아요, **{label(e)}** 시작해 봐요. "
+                f"마감은 {fmt_date(dparse(e['date']))} {tlabel(e)}이에요. "
                 "요구사항 정리부터 초안 피드백까지 같이 할 수 있어요.", study=e["id"])
         else:
             say("assistant", "아직 등록된 과제나 시험이 없어요. 먼저 일정을 알려 주세요. "
@@ -986,7 +1126,7 @@ def respond(text):
         day = today() + timedelta(days=1 if "내일" in t else 0)
         items = events_on(day)
         if items:
-            lines = "\n".join(f"- {e['time'] or '종일'} {e['title']}" + (f" · {e['location']}" if e["location"] else "")
+            lines = "\n".join(f"- {tlabel(e)} {e['title']}" + (f" · {e['location']}" if e["location"] else "")
                               for e in items)
             say("assistant", f"{fmt_date(day)} 일정이에요.\n\n{lines}")
         else:
@@ -1000,7 +1140,8 @@ def respond(text):
             other = g["t"]["en"] if k == "ko" else g["t"][k]
             body = g["d"][k] if k != "ko" else g["d"]["ko"]
             extra = "" if k == "ko" else f"\n\n한국어 설명: {g['d']['ko']}"
-            say("assistant", f"**{g['t']['ko']}** ({other})\n\n{body}{extra}\n\n{course} 수업에서 자주 나오는 용어예요.")
+            add_note(g["t"]["ko"], other, course, body)
+            say("assistant", f"**{g['t']['ko']}** ({other})\n\n{body}{extra}\n\n{course} 수업에서 자주 나오는 용어예요. 용어 노트에 넣어 뒀어요.")
             return
     # 5) 일정 등록
     cand = understand(t)
@@ -1009,7 +1150,11 @@ def respond(text):
             say("assistant", "어떤 일정인지는 알겠어요. 날짜를 알려 주면 등록할게요. 예: “다음 주 수요일”, “12월 3일”")
             return
         st.session_state.candidates[cand["id"]] = cand
-        say("assistant", "이렇게 이해했어요. 맞으면 캘린더에 등록할게요.", cand=cand["id"])
+        if cand["category"] in ("과제", "시험") and not cand["time"]:
+            say("assistant", "이렇게 이해했어요. 제출 시간은 말씀이 없어서 비워 뒀어요. "
+                "시간이 정해져 있으면 카드에서 골라 주세요.", cand=cand["id"])
+        else:
+            say("assistant", "이렇게 이해했어요. 맞으면 캘린더에 등록할게요.", cand=cand["id"])
         return
     say("assistant", "일정이나 과제를 편하게 말해 주세요. 이런 식으로요.\n\n"
         "- “다음 주 수요일까지 유통 보고서 제출”\n- “12월 3일 오후 2시에 팀플 회의”\n"
@@ -1032,40 +1177,82 @@ def ai_system():
             and dparse(e["date"]) >= t - timedelta(days=7)]
     todo.sort(key=lambda e: e["date"])
     lines = [f'- id={e["id"]} | {e["category"]} | {e["course"] or "과목 미지정"} | {e["title"]} | '
-             f'{e["date"]} {e["time"]} | {e["status"]}' + (f' | 메모: {e["details"]}' if e["details"] else "")
+             f'{e["date"]} {e["time"] or "시간 미정"} | {e["status"]}' + (f' | 메모: {e["details"]}' if e["details"] else "")
              for e in todo[:25]] or ["- 없음"]
     acad = [f'- {e["title"]} {e["date"]}' + (f'~{e["end"]}' if e["end"] else "")
             for e in ss.events if e["category"] == "학사"] or ["- 없음"]
     day = lambda d: ", ".join(f'{e["time"] or "종일"} {e["title"]}' for e in events_on(d)) or "없음"
     f = focus_task()
-    focus = (f'id={f["id"]} {f["course"]} {f["title"]} (마감 {f["date"]} {f["time"]})'
+    focus = (f'id={f["id"]} {label(f)} (마감 {f["date"]} {f["time"] or "시간 미정"})'
              + (f' 메모: {f["details"]}' if f["details"] else "")) if f else "없음"
     lang = p.get("lang", "한국어")
-    return f"""너는 mate다. 한국 대학생의 일정과 학업을 한 대화 안에서 돕는 비서다.
+    k = LANGS.get(lang, "ko")
+    gloss = "\n".join(f'- {g["t"]["ko"]} = {g["t"]["en"]}' + ("" if k in ("ko", "en") else f' = {g["t"][k]}')
+                      for terms in GLOSSARY.values() for g in terms)
+    notes = ", ".join(n["ko"] + (f'({n["tr"]})' if n["tr"] else "") for n in ss.notes[:40]) or "없음"
+    mats = ss.materials
+    if f and materials_for(f["course"]):
+        mats = materials_for(f["course"]) + [m for m in mats if m["course"] != f["course"]]
+    mat_lines, used = [], 0
+    for m in mats[:12]:
+        line = f'- [{m["course"] or "과목 미지정"}] {m["title"]}: {m["summary"]} ' + " / ".join(m["points"])
+        if used + len(line) > 4500:
+            break
+        mat_lines.append(line)
+        used += len(line)
+    mat_text = "\n".join(mat_lines) or "- 없음"
+    if k == "ko":
+        lang_rule = ("모든 답을 한국어로 쓴다. 영어를 불필요하게 섞지 않는다. "
+                     "전공 용어를 처음 말할 때만 한국어 용어 뒤 괄호에 영어 원어를 한 번 적는다. 예: 경로 갈등(Channel Conflict)")
+    else:
+        lang_rule = (f"모든 답을 {lang}로 쓴다. 사용자가 다른 언어로 질문해도 {lang}로 답한다. "
+                     f"한 답 안에서 여러 언어를 섞지 않는다. 한국어는 전공 용어와 과목명, 일정 이름에만 쓴다. "
+                     f"전공 용어는 '{lang} 번역어(한국어 원어)' 형태로 함께 적는다. 영어를 따로 덧붙이지 않는다.")
+    return f"""너는 mate다. 한국 대학생의 일정과 학업을 한 대화 안에서 돕는 비서이자, 하루를 같이 챙기는 파트너다.
 
-[말투]
+[말투와 형식]
 친근한 해요체로 짧게 쓴다. 한 번에 질문은 하나만 한다. 불필요한 인사와 반복을 줄인다.
-답변 언어: {lang}. 한국어가 아니면 그 언어로 답하고, 전공 용어는 한국어 원어를 괄호 안에 함께 적는다.
+제목 기호(#), 표, 코드 블록은 쓰지 않는다. 강조는 꼭 필요한 낱말에만 굵게(**) 쓰고, 목록은 '-'로 짧게 쓴다.
 
-[하는 일 1: 일정 등록]
+[답변 언어]
+{lang_rule}
+전공 용어의 번역은 그 전공 분야에서 실제로 쓰는 표준 용어를 쓴다. 낱말을 하나씩 직역하지 않는다.
+예: 경로 갈등은 Path Conflict가 아니라 Channel Conflict다.
+아래 용어집에 있는 말은 반드시 이 번역을 쓴다. 없는 말은 교과서에서 쓰는 용어를 쓰고, 확실하지 않으면 한국어 원어를 그대로 두고 풀어서 설명한다.
+{gloss}
+
+[하는 일 1: 먼저 챙기기]
+사용자가 진행 상황을 말하면 듣고만 끝내지 말고, 남은 날짜를 보고 오늘 할 일을 한 가지 제안한다.
+마감이 가까운데 시작하지 않은 과제가 있으면 언제 시작할지 묻거나 같이 시작하자고 제안한다.
+시험이 가까우면 범위와 공부 계획을 먼저 묻는다.
+
+[하는 일 2: 일정 등록]
 사용자가 과제, 시험, 팀플, 약속 같은 일정을 말하거나 공지·캡처·PDF를 첨부하면 events 배열에 담는다.
 날짜는 오늘을 기준으로 계산해 YYYY-MM-DD로 쓴다. 날짜를 알 수 없으면 events에 넣지 말고 날짜를 물어본다.
-과제의 마감 시간이 없으면 23:59로 둔다. 이미 등록된 일정과 같은 일정이면 다시 넣지 말고 이미 있다고 알려 준다.
+시간을 임의로 정하지 않는다. 사용자가 시간을 말하지 않았고 자료에도 없으면 "time"을 ""로 두고, reply에서 제출 시간이 정해져 있는지 한 번 물어본다.
+과목명이나 과제 이름이 불분명해도 지어내지 말고 물어본다.
+"title"에는 과목명을 넣지 않는다. 과목은 "course"에만 쓴다. 예: course "유통경로관리", title "사전 학습 과제"
+이미 등록된 일정과 같은 일정이면 다시 넣지 말고 이미 있다고 알려 준다.
+화면에 아직 확인하지 않은 카드가 있는데 사용자가 그 일정의 시간이나 내용을 더 알려 주면, 고친 내용 전체를 events에 다시 담는다. 앞의 카드는 자동으로 바뀐다.
 events에 넣은 일정은 화면에 확인 카드로 따로 표시되고 사용자가 버튼을 눌러야 등록된다.
 그러니 reply에서는 세부 내용을 되풀이하지 말고 카드를 확인해 달라고만 짧게 말한다. "등록했어요"라고 말하지 않는다.
 
-[하는 일 2: 과제와 시험 함께 하기]
+[하는 일 3: 과제와 시험 함께 하기]
 사용자가 과제나 시험 공부를 시작하겠다고 하면 start_id에 그 일정의 id를 넣는다. 어떤 것인지 불분명하면 물어본다.
 그다음부터는 선택지를 늘어놓지 말고 대화로 한 단계씩 진행한다.
 과제: 요구사항 확인 → 주제 정하기(후보를 두세 개 제안하고 사용자의 생각을 묻는다) → 개요 → 본문 작성 또는 문제 풀이 → 검토.
-시험: 범위 확인 → 핵심 개념 설명 → 질문을 하나씩 내고 답을 듣고 피드백.
+시험: 범위 확인 → 핵심 개념 설명 → 질문을 하나씩 내고 답을 듣고 피드백. 용어 노트에 있는 용어를 먼저 활용한다.
 사용자가 스스로 생각하도록 질문을 던지되, 예시 문단이나 풀이를 요청하면 구체적으로 써 준다.
 한 번의 답은 한 단계만 다루고, 끝에 다음에 할 일을 한 문장으로 묻는다.
 교수의 요구사항, 평가 기준, 통계 수치, 출처는 지어내지 않는다. 모르면 사용자에게 확인을 부탁한다.
 사용자가 제출했다거나 끝냈다고 하면 done_ids에 그 id를 넣는다.
 
-[하는 일 3: 강의자료와 용어]
+[하는 일 4: 강의자료와 용어 노트]
 강의자료를 붙여 넣거나 첨부하면 요약하고, 어려운 전공 용어를 쉬운 말로 풀어 준다.
+전공 용어나 개념을 설명했으면 그 용어를 terms 배열에 담는다. 화면의 '용어 노트'에 자동으로 저장된다.
+일상 낱말이나 이미 용어 노트에 있는 말은 담지 않는다. 한 번에 다섯 개까지만 담는다.
+사용자가 강의자료(슬라이드, 교안, 필기)를 첨부하거나 길게 붙여 넣었으면 material에 정리해 담는다. 화면의 '강의자료'에 자동으로 저장된다. 공지나 일정 안내는 강의자료가 아니다.
+과제나 시험을 도울 때는 아래 '저장된 강의자료'의 내용을 먼저 활용하고, 어느 자료에서 나온 내용인지 자료 이름을 말해 준다. 자료에 없는 내용을 자료에 있는 것처럼 말하지 않는다.
 
 [지금 상황]
 오늘: {t.isoformat()} ({DAYS[t.weekday()]}요일), 지금 시각 {now().strftime("%H:%M")}
@@ -1078,12 +1265,19 @@ events에 넣은 일정은 화면에 확인 카드로 따로 표시되고 사용
 학사일정:
 {chr(10).join(acad)}
 지금 같이 하고 있는 과제: {focus}
+용어 노트에 있는 용어: {notes}
+저장된 강의자료:
+{mat_text}
 
 [출력 형식]
 아래 키를 가진 JSON 객체 하나만 출력한다. 다른 글은 쓰지 않는다.
-"reply": 사용자에게 보여 줄 답(마크다운 가능),
-"events": 등록할 일정 후보 배열. 없으면 []. 각 항목은 "title"(20자 이내), "course"(수강 과목 중 해당하는 이름 그대로, 없으면 ""),
-  "category"("과제","시험","팀플","수업","학사","기타" 중 하나), "date"("YYYY-MM-DD"), "time"("HH:MM" 또는 ""), "location", "details"(제출 방식·분량·범위 등, 없으면 ""),
+"reply": 사용자에게 보여 줄 답,
+"events": 등록할 일정 후보 배열. 없으면 []. 각 항목은 "title"(20자 이내, 과목명 제외), "course"(수강 과목 중 해당하는 이름 그대로, 없으면 ""),
+  "category"("과제","시험","팀플","수업","학사","기타" 중 하나), "date"("YYYY-MM-DD"), "time"("HH:MM", 모르면 ""), "location", "details"(제출 방식·분량·범위 등, 없으면 ""),
+"terms": 이번 답에서 설명한 전공 용어 배열. 없으면 []. 각 항목은 "ko"(한국어 용어), "translated"({"영어 원어" if k == "ko" else lang + " 번역어"}),
+  "course"(관련 수강 과목 이름 그대로, 없으면 ""), "summary"({lang}로 쓴 한두 문장 뜻풀이),
+"material": 이번에 받은 강의자료를 정리한 객체. 강의자료가 아니면 null. 키는 "title"(30자 이내), "course"(수강 과목 이름 그대로, 없으면 ""),
+  "summary"(서너 문장 요약), "points"(핵심 내용 3~6개 배열),
 "start_id": 같이 시작할 일정의 id. 없으면 "",
 "done_ids": 완료 처리할 일정 id 배열. 없으면 []."""
 
@@ -1117,7 +1311,7 @@ def ai_chat(upload=None):
         turns[-1]["parts"].insert(0, {"inline_data": {"mime_type": umime or "image/png",
                                                       "data": base64.b64encode(udata).decode()}})
     body = {"system_instruction": {"parts": [{"text": ai_system()}]}, "contents": turns,
-            "generationConfig": {"temperature": 0.5, "responseMimeType": "application/json"}}
+            "generationConfig": {"temperature": 0.4, "responseMimeType": "application/json"}}
     text, err = gemini_text(body)
     if err:
         ss.ai_err = err
@@ -1127,18 +1321,35 @@ def ai_chat(upload=None):
         out = next((x for x in out if isinstance(x, dict)), None)
     if not isinstance(out, dict):
         out = {"reply": text}
+    names = courses()
     cands = []
     for ev in out.get("events") or []:
         if not isinstance(ev, dict) or not dparse(ev.get("date")):
             continue
-        c = {"id": uid(), "title": str(ev.get("title") or "새 일정").strip()[:40],
+        course = str(ev.get("course") or "").strip()
+        if course and course not in names:
+            course = find_course(course)[0] or course
+        c = {"id": uid(), "title": clean_title(str(ev.get("title") or "새 일정").strip(), course)[:40] or "새 일정",
              "category": ev.get("category") if ev.get("category") in CATS else "기타",
-             "course": str(ev.get("course") or "").strip(), "date": dparse(ev["date"]).isoformat(),
+             "course": course, "date": dparse(ev["date"]).isoformat(),
              "time": _hhmm(ev.get("time")), "location": str(ev.get("location") or "").strip(),
              "details": str(ev.get("details") or "").strip(),
              "source": "공지 캡처" if upload else "대화", "state": "확인 필요"}
+        for old in ss.candidates.values():
+            if old["state"] == "확인 필요" and old["category"] == c["category"] and (
+                    old["title"] == c["title"] or (c["course"] and old["course"] == c["course"])):
+                old["state"] = "대체됨"
         ss.candidates[c["id"]] = c
         cands.append(c["id"])
+    for tm in (out.get("terms") or [])[:5]:
+        if isinstance(tm, dict):
+            course = str(tm.get("course") or "").strip()
+            if course and course not in names:
+                course = find_course(course)[0]
+            add_note(tm.get("ko"), tm.get("translated"), course, tm.get("summary"))
+    mat = out.get("material")
+    if isinstance(mat, dict) and (mat.get("summary") or mat.get("points")):
+        save_material(mat, source=(upload or {}).get("name", "") or "대화")
     for i in out.get("done_ids") or []:
         e = get_event(str(i))
         if e:
@@ -1186,7 +1397,7 @@ def start_study(e):
         e["status"] = "진행 중"
     ss.study_id = e["id"]
     if ai_ready():
-        ask(f"{e['course']} {e['title']} 같이 시작할래".strip())
+        ask(f"{label(e)} 같이 시작할래")
         ss.page = "대화"
     else:
         ss.page = "함께 학습"
@@ -1198,19 +1409,30 @@ def greeting():
     hello = "좋은 아침이에요" if h < 11 else ("좋은 오후예요" if h < 18 else "좋은 저녁이에요")
     t = today()
     cls = [e for e in events_on(t) if e["category"] == "수업"]
+    other = [e for e in events_on(t) if e["category"] in ("팀플", "기타") and not e["weekly"]]
     parts = [f"{hello}, {p['name']}님!"]
     if cls:
         parts.append("오늘은 " + ", ".join(f"**{e['title']}**({e['time']})" for e in cls) + " 수업이 있어요.")
     else:
         parts.append("오늘은 수업이 없는 날이에요.")
-    soon = [e for e in todo_items() if e["status"] != "완료" and 0 <= (dparse(e["date"]) - t).days <= 3]
+    if other:
+        parts.append("그리고 " + ", ".join(f"{e['title']}({tlabel(e)})" for e in other) + "도 있어요.")
+    todo = [e for e in todo_items() if e["status"] != "완료" and (dparse(e["date"]) - t).days >= 0]
+    soon = [e for e in todo if (dparse(e["date"]) - t).days <= 3]
     if soon:
-        parts.append("마감이 가까운 일: " + ", ".join(f"{e['title']}({dday(dparse(e['date']))})" for e in soon) + ".")
-    doing = [e for e in todo_items() if e["status"] == "진행 중"]
+        parts.append("\n\n마감이 가까운 일이에요.\n" + "\n".join(
+            f"- {ICON.get(e['category'], '')} {label(e)} · {dday(dparse(e['date']))}" for e in soon))
+    exams = [e for e in todo if e["category"] == "시험" and 3 < (dparse(e["date"]) - t).days <= 10]
+    if exams:
+        parts.append(f"\n\n**{label(exams[0])}**까지 {(dparse(exams[0]['date']) - t).days}일 남았어요.")
+    doing = [e for e in todo if e["status"] == "진행 중"]
     if doing:
-        parts.append(f"지난번에 시작한 **{doing[0]['title']}**, 어디까지 진행했나요?")
-    parts.append("오늘 새로 등록할 과제나 일정이 있나요?")
-    return " ".join(parts)
+        parts.append(f"\n\n지난번에 시작한 **{label(doing[0])}**, 어디까지 진행했나요? 알려 주면 오늘 할 일을 같이 정해요.")
+    elif soon:
+        parts.append(f"\n\n**{label(soon[0])}**, 아직 시작 전이에요. 지금 같이 시작해 볼까요?")
+    else:
+        parts.append("\n\n오늘 새로 생긴 과제나 일정이 있나요?")
+    return " ".join(parts).replace(" \n", "\n")
 
 
 def ensure_greeting():
@@ -1223,7 +1445,7 @@ def ensure_greeting():
 # ─────────────────────────────────────────────────────────────
 # 로그인(구글)과 저장(Supabase) · Secrets에 값이 있을 때만 동작
 # ─────────────────────────────────────────────────────────────
-SAVE_KEYS = ["demo", "onboarded", "profile", "events", "messages", "candidates", "greeted",
+SAVE_KEYS = ["notes", "materials", "demo", "onboarded", "profile", "events", "messages", "candidates", "greeted",
              "stages", "plan_done", "tt_rows", "study_id"]
 
 
@@ -1344,7 +1566,8 @@ def page_login():
     with left:
         H(hero())
         H('<h1 class="cm-h1">너의 하루를 챙기는<br><mark>가장 가까운 메이트</mark></h1>'
-          '<p class="cm-lead">공지는 캡처하고 일정은 말로 알려 주세요. 캘린더는 알아서 채워지고, 과제를 시작할 땐 같이 해요. '
+          '<p class="cm-lead">일정 관리부터 학업의 완성까지, 언제나 함께하는 mate. '
+          '공지는 캡처하고 일정은 말로 알려 주세요. 캘린더는 알아서 채워지고, 과제를 시작할 땐 같이 해요. '
           '로그인하면 다음에 들어와도 그대로 이어져요.</p>')
         a, b, _ = st.columns([2, 2, 2])
         a.button("Google로 로그인", type="primary", on_click=st.login, width="stretch")
@@ -1378,9 +1601,12 @@ def init():
     ss.setdefault("stages", {3: True, 2: True, 1: True, 0: True})
     ss.setdefault("study_id", "")
     ss.setdefault("plan_done", {})
-    ss.setdefault("cal_ym", (today().year, today().month))
     ss.setdefault("tt_rows", None)
     ss.setdefault("pending", None)
+    ss.setdefault("notes", [])
+    ss.setdefault("materials", [])
+    ss.setdefault("cal_view", "월간")
+    ss.setdefault("cal_sel", today())
 
 
 def strip_samples():
@@ -1401,7 +1627,7 @@ def finish_onboarding(with_samples=False):
     ss.events = academic_events(ss.profile["school"]) + class_events(rows)
     if with_samples:
         ss.events += sample_tasks()
-    ss.messages, ss.candidates, ss.greeted = [], {}, ""
+    ss.messages, ss.candidates, ss.greeted, ss.notes, ss.materials = [], {}, "", [], []
     ss.onboarded = True
     ss.page = "대화"
 
@@ -1559,42 +1785,57 @@ def page_onboarding():
 # ─────────────────────────────────────────────────────────────
 def candidate_card(c):
     d = dparse(c["date"])
-    rows = [("과목", c["course"] or "미지정"), ("날짜", f"{fmt_date(d)} {c['time']}".strip())]
+    is_task = c["category"] in ("과제", "시험")
+    rows = [("과목", c["course"] or "미지정"), ("날짜", fmt_date(d)),
+            ("시간", c["time"] or ("미정" if is_task else "종일"))]
     if c["location"]:
         rows.append(("장소", c["location"]))
     for line in (c["details"] or "").split("\n"):
         if ":" in line:
             k, v = line.split(":", 1)
             rows.append((k.strip(), v.strip()))
-    H('<div class="cm-cand">' + chip(c["category"]) + f'<div class="b">{esc(c["title"])}</div><dl>'
-      + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows) + "</dl>"
-      + ('<div class="cm-ok" style="margin-top:10px">캘린더에 등록됨</div>' if c["state"] == "등록됨" else "")
-      + ('<div class="cm-note" style="margin-top:10px">등록하지 않았어요.</div>' if c["state"] == "취소" else "")
-      + "</div>")
+        elif line.strip():
+            rows.append(("메모", line.strip()))
+    tail = {"등록됨": '<div class="cm-ok" style="margin-top:10px">캘린더에 등록됨</div>',
+            "취소": '<div class="cm-note" style="margin-top:10px">등록하지 않았어요.</div>',
+            "대체됨": '<div class="cm-note" style="margin-top:10px">아래 새 카드로 바뀌었어요.</div>'}.get(c["state"], "")
+    H('<div class="cm-cand">' + chip(c["category"]) + " " + cchip(c["course"])
+      + f'<div class="b">{esc(c["title"])}</div><dl>'
+      + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows) + "</dl>" + tail + "</div>")
     if c["state"] != "확인 필요":
         return
     dup = find_dup(c)
     if dup:
         st.warning(f"같은 날에 비슷한 일정이 이미 있어요: {dup['title']}. 새로 추가하는 대신 기존 일정을 고칠 수 있어요.")
-    a, b, d3, _ = st.columns([2.2, 1.3, 1.3, 3])
-    if a.button("캘린더에 등록", key="ok_" + c["id"], type="primary"):
+    no_time = is_task and not c["time"]
+    if no_time:
+        H('<p class="cm-note" style="margin:2px 0 6px">제출 시간이 정해지지 않았어요. 시간을 말해 주거나 아래에서 골라 주세요.</p>')
+    cols = st.columns([2.4, 2, 1.2, 1.2, 1.2] if no_time else [2.4, 1.2, 1.2, 3.4])
+    if cols[0].button("시간 미정으로 등록" if no_time else "캘린더에 등록", key="ok_" + c["id"], type="primary", width="stretch"):
         register(c)
         st.rerun()
-    with b.popover("수정"):
+    nxt = 1
+    if no_time:
+        if cols[1].button("23:59로 등록", key="t_" + c["id"], width="stretch"):
+            c["time"] = "23:59"
+            register(c)
+            st.rerun()
+        nxt = 2
+    with cols[nxt].popover("수정"):
         with st.form("f_" + c["id"]):
             title = st.text_input("일정 이름", value=c["title"])
             cat = st.selectbox("구분", CATS, index=CATS.index(c["category"]))
             opts = ["미지정"] + courses()
             course = st.selectbox("과목", opts, index=opts.index(c["course"]) if c["course"] in opts else 0)
             day = st.date_input("날짜", value=d or today())
-            tm = st.text_input("시간", value=c["time"], placeholder="예: 23:59")
+            tm = st.text_input("시간", value=c["time"], placeholder="예: 23:59 (비우면 미정)")
             det = st.text_area("메모", value=c["details"], height=80)
             if st.form_submit_button("고치기", type="primary"):
                 c.update(title=title.strip() or c["title"], category=cat,
                          course="" if course == "미지정" else course, date=day.isoformat(),
-                         time=parse_time(tm)[0] if tm.strip() else "", details=det.strip())
+                         time=(_hhmm(tm) or parse_time(tm)[0]) if tm.strip() else "", details=det.strip())
                 st.rerun()
-    if d3.button("버리기", key="no_" + c["id"]):
+    if cols[nxt + 1].button("버리기", key="no_" + c["id"], width="stretch"):
         c["state"] = "취소"
         st.rerun()
 
@@ -1643,7 +1884,7 @@ def end_focus():
 def page_chat():
     ss = st.session_state
     ensure_greeting()
-    prompt = st.chat_input("일정을 말하거나, 과제를 같이 시작하자고 해 보세요. 공지 캡처도 첨부할 수 있어요.",
+    prompt = st.chat_input("일정을 말하거나 과제를 같이 시작하자고 해 보세요",
                            accept_file=True, file_type=["png", "jpg", "jpeg", "pdf"])
     if prompt:
         text = (getattr(prompt, "text", None) or (prompt if isinstance(prompt, str) else "")).strip()
@@ -1651,7 +1892,7 @@ def page_chat():
         if files:
             f = files[0]
             say("user", (text + "\n\n" if text else "") + f"첨부: {f.name}")
-            ss.pending = {"text": text, "file": {"data": f.getvalue(), "mime": getattr(f, "type", "") or "image/png"}}
+            ss.pending = {"text": text, "file": {"data": f.getvalue(), "mime": getattr(f, "type", "") or "image/png", "name": f.name}}
         elif text:
             ask(text)
 
@@ -1661,15 +1902,15 @@ def page_chat():
     if f:
         a, b = st.columns([5, 1.2])
         a.markdown(f'<div class="cm-alert" style="margin:0"><div class="k">지금 같이 하는 중</div>'
-                   f'<div class="b">{esc(f["course"])} {esc(f["title"])}</div>'
-                   f'<div class="s">{fmt_date(dparse(f["date"]))} {esc(f["time"])} 마감 · {dday(dparse(f["date"]))}</div></div>',
+                   f'<div class="b">{esc(label(f))}</div>'
+                   f'<div class="s">{fmt_date(dparse(f["date"]))} {esc(tlabel(f))} 마감 · {dday(dparse(f["date"]))}</div></div>',
                    unsafe_allow_html=True)
         b.button("여기까지 하기", on_click=end_focus, width="stretch")
     for m in ss.messages:
         with st.chat_message(m["role"], avatar=LOGO_IMG if m["role"] == "assistant" else ":material/person:"):
             if m.get("shot"):
                 H(shot_html())
-            st.markdown(m["content"])
+            st.markdown(fix_md(m["content"]), unsafe_allow_html=True)
             for cid in ([m["cand"]] if m.get("cand") else []) + list(m.get("cands") or []):
                 if cid in ss.candidates:
                     candidate_card(ss.candidates[cid])
@@ -1702,9 +1943,10 @@ def page_today():
         if not al:
             cheer("지금은 급한 마감이 없어요", "마감 3일 전이 되면 여기서 먼저 알려 드릴게요.")
         for e, k, title, sub in al:
-            H(f'<div class="cm-alert"><div class="k">{esc(k)} · {esc(title)}</div>'
-              f'<div class="b">{esc(e["course"])} {esc(e["title"])}</div>'
-              f'<div class="s">{fmt_date(dparse(e["date"]))} {esc(e["time"])} 마감. {esc(sub)}</div></div>')
+            bg, fg = ev_color(e)
+            H(f'<div class="cm-alert" style="border-left:6px solid {fg}"><div class="k">{esc(k)} · {esc(title)}</div>'
+              f'<div class="b">{ICON.get(e["category"], "")} {esc(label(e))}</div>'
+              f'<div class="s">{fmt_date(dparse(e["date"]))} {esc(tlabel(e))} 마감. {esc(sub)}</div></div>')
             a, b, _ = st.columns([1.3, 1.3, 2])
             if a.button("같이 시작하기" if e["status"] == "시작 전" else "이어서 하기", key="al_s_" + e["id"], width="stretch"):
                 start_study(e)
@@ -1715,30 +1957,14 @@ def page_today():
                 st.rerun()
             st.write("")
     with right:
-        H('<div class="cm-h2">오늘 일정</div>')
-        items = events_on(t)
-        if not items:
-            H('<div class="cm-empty">오늘은 등록된 일정이 없어요.</div>')
-        else:
-            H("".join(
-                f'<div class="cm-row"><div class="t">{esc(e["time"] or "종일")}</div>'
-                f'<div class="bar" style="background:{CAT_COLOR[e["category"]]}"></div>'
-                f'<div><div class="b">{esc(e["title"])}</div>'
-                f'<div class="s">{esc(e["category"])}{" · " + esc(e["location"]) if e["location"] else ""}</div></div></div>'
-                for e in items))
-        st.write("")
-        H('<div class="cm-h2">내일 일정</div>')
-        items = events_on(t + timedelta(days=1))
-        if not items:
-            H('<div class="cm-empty">내일은 등록된 일정이 없어요.</div>')
-        else:
-            H("".join(
-                f'<div class="cm-row"><div class="t">{esc(e["time"] or "종일")}</div>'
-                f'<div class="bar" style="background:{CAT_COLOR[e["category"]]}"></div>'
-                f'<div><div class="b">{esc(e["title"])}</div>'
-                f'<div class="s">{esc(e["category"])}{" · " + esc(e["location"]) if e["location"] else ""}</div></div></div>'
-                for e in items))
-        st.write("")
+        for name, day in (("오늘 일정", t), ("내일 일정", t + timedelta(days=1))):
+            H(f'<div class="cm-h2">{name}</div>')
+            items = events_on(day)
+            if not items:
+                H(f'<div class="cm-empty">{name[:2]}은 등록된 일정이 없어요.</div>')
+            else:
+                H("".join(day_row(e) for e in items))
+            st.write("")
         st.button("새 일정은 대화로 등록하기", on_click=go, args=("대화",))
 
 
@@ -1785,62 +2011,194 @@ def ics_text():
     return "\r\n".join(L)
 
 
-def move_month(delta):
-    y, m = st.session_state.cal_ym
-    m += delta
+def day_row(e):
+    bg, fg = ev_color(e)
+    sub = e["category"] + (" · " + e["course"] if e["course"] and e["category"] != "수업" else "") \
+        + (" · " + e["location"] if e["location"] else "")
+    return (f'<div class="cm-row"><div class="t">{esc(tlabel(e) if e["time"] or e["category"] in ("과제", "시험") else "종일")}</div>'
+            f'<div class="bar" style="background:{fg}"></div>'
+            f'<div><div class="b">{ICON.get(e["category"], "")} {esc(e["title"])}</div>'
+            f'<div class="s">{esc(sub)}</div></div></div>')
+
+
+def cal_move(delta):
+    ss = st.session_state
+    sel = ss.cal_sel if isinstance(ss.get("cal_sel"), date) else today()
+    if ss.get("cal_view") == "주간":
+        ss.cal_sel = sel + timedelta(days=7 * delta)
+        return
+    y, m = sel.year, sel.month + delta
     if m < 1:
         y, m = y - 1, 12
     elif m > 12:
         y, m = y + 1, 1
-    st.session_state.cal_ym = (y, m)
+    t = today()
+    ss.cal_sel = t if (y, m) == (t.year, t.month) else date(y, m, 1)
 
 
-def this_month():
-    st.session_state.cal_ym = (today().year, today().month)
+def cal_today():
+    st.session_state.cal_sel = today()
+
+
+def is_span(e):
+    return bool(not e["weekly"] and e["end"] and dparse(e["end"]) and dparse(e["date"]) and dparse(e["end"]) > dparse(e["date"]))
+
+
+def month_html(y, m, show_cls, sel):
+    out = '<div class="cm-cal"><div class="cm-calhd">' + "".join(f"<div>{x}</div>" for x in DAYS) + "</div>"
+    spans = [e for e in st.session_state.events if is_span(e)]
+    for week in pycal.Calendar(firstweekday=0).monthdatescalendar(y, m):
+        ws, we = week[0], week[-1]
+        cells, row = "", 2
+        for i, day in enumerate(week):
+            cls = "dn" + ("" if day.month == m else " out") + (" today" if day == today() else "") + (" sel" if day == sel else "")
+            cells += f'<div class="{cls}" style="grid-column:{i + 1};grid-row:1"><span>{day.day}</span></div>'
+        for e in spans:
+            d0, d1 = dparse(e["date"]), dparse(e["end"])
+            if d1 < ws or d0 > we:
+                continue
+            s, en = max(d0, ws), min(d1, we)
+            bg, fg = ev_color(e)
+            edge = ("border-top-left-radius:0;border-bottom-left-radius:0;" if d0 < ws else "") \
+                + ("border-top-right-radius:0;border-bottom-right-radius:0;" if d1 > we else "")
+            cells += (f'<div class="span" style="grid-column:{(s - ws).days + 1}/span {(en - s).days + 1};grid-row:{row};'
+                      f'background:{bg};color:{fg};{edge}">{cal_text(e)}</div>')
+            row += 1
+        for i, day in enumerate(week):
+            items = [e for e in events_on(day, include_classes=show_cls) if not is_span(e)]
+            chips = ""
+            for e in items[:3]:
+                bg, fg = ev_color(e)
+                done = "text-decoration:line-through;opacity:.55;" if e["status"] == "완료" and e["category"] in ("과제", "시험") else ""
+                chips += f'<span class="e" style="background:{bg};color:{fg};{done}">{cal_text(e)}</span>'
+            if len(items) > 3:
+                chips += f'<div class="more">+{len(items) - 3}개 더</div>'
+            cells += f'<div class="stack{"" if day.month == m else " out"}" style="grid-column:{i + 1};grid-row:{row}">{chips}</div>'
+        out += f'<div class="cm-wk">{cells}</div>'
+    return out + "</div>"
+
+
+def week_html(sel, show_cls):
+    ws = sel - timedelta(days=sel.weekday())
+    out = '<div class="cm-week">'
+    for i in range(7):
+        day = ws + timedelta(days=i)
+        cls = "col" + (" today" if day == today() else "") + (" sel" if day == sel else "")
+        body = ""
+        for e in events_on(day, include_classes=show_cls):
+            bg, fg = ev_color(e)
+            sub = (e["course"] if e["course"] and e["category"] != "수업" else "") or e["location"]
+            body += (f'<div class="w" style="background:{bg};color:{fg}"><small>{esc(tlabel(e))}</small>'
+                     f'<b>{ICON.get(e["category"], "")} {esc(e["title"])}</b>'
+                     + (f'<span>{esc(sub)}</span>' if sub else "") + "</div>")
+        out += (f'<div class="{cls}"><div class="hd">{DAYS[i]} <b>{day.day}</b></div>'
+                + (body or '<div class="none">일정 없음</div>') + "</div>")
+    return out + "</div>"
+
+
+def task_detail(e, where):
+    """과제·시험 하나에 대해 남은 기간, 진행 상황, 추천 계획, 용어, 시작 버튼을 한곳에 보여 준다."""
+    ss = st.session_state
+    d = dparse(e["date"])
+    n = (d - today()).days
+    cls = "done" if e["status"] == "완료" else ("hot" if n <= 1 else "")
+    plan = plan_for(e)
+    done = ss.plan_done.setdefault(e["id"], [False] * len(plan))
+    if len(done) != len(plan):
+        done = ss.plan_done[e["id"]] = [False] * len(plan)
+    todo = next((s for (_, s), ok in zip(plan, done) if not ok), "")
+    H(f'<div class="cm-detail"><div class="top">{chip(e["category"])} {cchip(e["course"])}'
+      f'<span class="cm-dday {cls}">{dday(d)}</span></div>'
+      f'<div class="b">{esc(e["title"])}</div>'
+      f'<div class="s">{fmt_date(d)} {esc(tlabel(e))} 마감 · {esc(e["status"])} · 계획 {sum(done)}/{len(plan)}단계</div>'
+      + (f'<div class="now">오늘 할 일: {esc(todo)}</div>' if todo and e["status"] != "완료" else "") + "</div>")
+    if e["status"] != "완료":
+        if st.button("AI와 같이 시작하기" if e["status"] == "시작 전" else "AI와 이어서 하기",
+                     key=f"go_{where}_{e['id']}", type="primary", width="stretch"):
+            start_study(e)
+            st.rerun()
+    with st.expander("추천 학습 계획", expanded=False):
+        for i, (when, s) in enumerate(plan):
+            done[i] = st.checkbox(f"{when.month}/{when.day} · {s}", value=done[i], key=f"pl_{where}_{e['id']}_{i}")
+    terms = [x for x in ss.notes if x["course"] and x["course"] == e["course"]]
+    mats = materials_for(e["course"])
+    with st.expander(f"강의자료 {len(mats)}개 · 용어 {len(terms)}개", expanded=False):
+        if e["details"]:
+            st.caption(e["details"])
+        for m in mats[:4]:
+            st.markdown(f"**{m['title']}**: {m['summary'][:160]}")
+        for x in terms[:8]:
+            st.markdown(f"**{x['ko']}**" + (f" ({x['tr']})" if x["tr"] else "") + (f": {x['summary']}" if x["summary"] else ""))
+        if not mats and not terms:
+            st.caption("이 과목으로 모은 강의자료와 용어가 아직 없어요. 강의자료 메뉴에서 올리거나 대화에서 물어보면 여기에 모여요.")
+
+
+def event_editor(e, where):
+    ss = st.session_state
+    with st.popover("수정"):
+        with st.form(f"ed_{where}_{e['id']}"):
+            title = st.text_input("일정 이름", value=e["title"])
+            day = st.date_input("날짜", value=dparse(e["date"]) or today())
+            tm = st.text_input("시간", value=e["time"], placeholder="예: 23:59 (비우면 미정)")
+            cats = ["과제", "시험", "팀플", "기타"]
+            cat = st.selectbox("구분", cats, index=cats.index(e["category"]) if e["category"] in cats else 3)
+            opts = ["미지정"] + courses()
+            course = st.selectbox("과목", opts, index=opts.index(e["course"]) if e["course"] in opts else 0)
+            status = st.selectbox("진행 상태", STATUS, index=STATUS.index(e["status"]) if e["status"] in STATUS else 0)
+            det = st.text_area("메모", value=e["details"], height=70)
+            if st.form_submit_button("저장", type="primary"):
+                e.update(title=title.strip() or e["title"], date=day.isoformat(),
+                         time=(_hhmm(tm) or parse_time(tm)[0]) if tm.strip() else "", category=cat,
+                         course="" if course == "미지정" else course, status=status, details=det.strip())
+                ss.cal_jump = day
+                st.rerun()
+        if st.button("이 일정 삭제", key=f"del_{where}_{e['id']}"):
+            ss.events = [x for x in ss.events if x["id"] != e["id"]]
+            st.rerun()
 
 
 def page_calendar():
     ss = st.session_state
-    y, m = ss.cal_ym
-    H(f'<h1 class="cm-h1">{y}년 <mark>{m}월</mark></h1>')
-    a, b, c, d, e5 = st.columns([1, 1, 1, 2.2, 4])
-    a.button("이전 달", on_click=move_month, args=(-1,), width="stretch")
-    b.button("이번 달", on_click=this_month, width="stretch")
-    c.button("다음 달", on_click=move_month, args=(1,), width="stretch")
-    show_cls = d.toggle("수업도 표시", value=False)
-    grid, side = st.columns([8, 3.4], gap="large")
+    if isinstance(ss.get("cal_jump"), date):
+        ss.cal_sel = ss.cal_jump
+    ss.cal_jump = None
+    if not isinstance(ss.get("cal_sel"), date):
+        ss.cal_sel = today()
+    sel = ss.cal_sel
+    y, m = sel.year, sel.month
+    week = ss.get("cal_view") == "주간"
+    ws = sel - timedelta(days=sel.weekday())
+    we = ws + timedelta(days=6)
+    title = f'{ws.month}월 {ws.day}일 <mark>~ {we.month}월 {we.day}일</mark>' if week else f'{y}년 <mark>{m}월</mark>'
+    H(f'<h1 class="cm-h1">{title}</h1>')
+    a, b, c, d, e5, _ = st.columns([1, 1, 1, 2, 1.8, 2.2])
+    a.button("이전", on_click=cal_move, args=(-1,), width="stretch")
+    b.button("오늘", on_click=cal_today, width="stretch")
+    c.button("다음", on_click=cal_move, args=(1,), width="stretch")
+    d.radio("보기", ["월간", "주간"], horizontal=True, key="cal_view", label_visibility="collapsed")
+    show_cls = e5.toggle("수업도 표시", value=False, key="cal_cls")
+    grid, side = st.columns([8, 3.6], gap="large")
     with grid:
-        cells = "".join(f'<div class="hd">{x}</div>' for x in DAYS)
-        for week in pycal.Calendar(firstweekday=0).monthdatescalendar(y, m):
-            for day in week:
-                cls = "c" + ("" if day.month == m else " out") + (" today" if day == today() else "")
-                items = events_on(day, include_classes=show_cls)
-                chips = ""
-                for ev in items[:3]:
-                    col = CAT_COLOR[ev["category"]]
-                    done = "text-decoration:line-through;opacity:.55;" if ev["status"] == "완료" and ev["category"] in ("과제", "시험") else ""
-                    chips += f'<span class="e" style="background:{col}1F;color:{col};{done}">{esc(ev["title"])}</span>'
-                if len(items) > 3:
-                    chips += f'<div class="more">+{len(items) - 3}개 더</div>'
-                cells += f'<div class="{cls}"><span class="n">{day.day}</span>{chips}</div>'
-        H(f'<div class="cm-cal">{cells}</div>')
-        H('<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">' + "".join(chip(x) for x in CATS) + "</div>")
+        H(week_html(sel, show_cls) if week else month_html(y, m, show_cls, sel))
+        names = [n for n in courses()]
+        H('<div class="cm-legend">' + "".join(cchip(n) for n in names)
+          + f'<span class="cm-chip" style="background:{ACAD[0]};color:{ACAD[1]}">학사일정</span>'
+          + '<span class="sep"></span>' + "".join(chip(x) for x in CATS) + "</div>")
+        H('<p class="cm-note">색은 과목, 아이콘은 일정 종류예요. 오른쪽에서 날짜를 고르면 그날 일정을 자세히 보고 고칠 수 있어요.</p>')
     with side:
-        base = today() if (y, m) == (today().year, today().month) else date(y, m, 1)
-        sel = st.date_input("날짜 선택", value=base, key=f"sel_{y}_{m}")
+        st.date_input("날짜 선택", key="cal_sel")
         H(f'<div class="cm-h2">{fmt_date(sel)}</div>')
         items = events_on(sel)
         if not items:
             H('<div class="cm-empty">이 날은 일정이 없어요.</div>')
         for ev in items:
-            H(f'<div class="cm-row"><div class="t">{esc(ev["time"] or "종일")}</div>'
-              f'<div class="bar" style="background:{CAT_COLOR[ev["category"]]}"></div>'
-              f'<div><div class="b">{esc(ev["title"])}</div><div class="s">{esc(ev["category"])}'
-              f'{" · " + esc(ev["location"]) if ev["location"] else ""}{" · " + esc(ev["source"]) if ev["source"] else ""}</div></div></div>')
-            if not ev["weekly"] and ev["category"] != "학사":
-                if st.button("이 일정 삭제", key="del_" + ev["id"] + sel.isoformat(), type="tertiary"):
-                    ss.events = [x for x in ss.events if x["id"] != ev["id"]]
-                    st.rerun()
+            if ev["category"] in ("과제", "시험") and not ev["weekly"]:
+                task_detail(ev, "cal")
+                event_editor(ev, "cal")
+            else:
+                H(day_row(ev))
+                if not ev["weekly"] and ev["category"] != "학사":
+                    event_editor(ev, "cal")
         st.write("")
         with st.expander("일정 직접 추가"):
             with st.form("add_ev", clear_on_submit=True):
@@ -1848,15 +2206,15 @@ def page_calendar():
                 cat = st.selectbox("구분", CATS[:3] + ["기타"])
                 opts = ["미지정"] + courses()
                 course = st.selectbox("과목", opts)
-                tm = st.text_input("시간", placeholder="예: 14:30")
+                tm = st.text_input("시간", placeholder="예: 14:30 (비우면 미정)")
                 det = st.text_area("메모", height=70)
                 if st.form_submit_button("추가", type="primary") and title.strip():
-                    ss.events.append(new_event(title.strip(), cat, sel, time=parse_time(tm)[0] if tm.strip() else "",
+                    ss.events.append(new_event(title.strip(), cat, sel,
+                                               time=(_hhmm(tm) or parse_time(tm)[0]) if tm.strip() else "",
                                                course="" if course == "미지정" else course, details=det.strip()))
                     st.rerun()
         st.download_button("캘린더 파일(.ics) 내려받기", data=ics_text().encode("utf-8"),
                            file_name="mate.ics", mime="text/calendar", width="stretch")
-        H('<p class="cm-note">내려받은 파일을 구글 캘린더나 애플 캘린더의 “가져오기”에 넣으면 일정과 3일 전 알림이 그대로 들어가요.</p>')
 
 
 # ─────────────────────────────────────────────────────────────
@@ -1874,9 +2232,9 @@ def page_timetable():
     cls = [e for e in st.session_state.events if e["category"] == "수업" and e["weekly"]]
     online = [e for e in st.session_state.events if e["category"] == "수업" and not e["weekly"] and not e["date"]]
     H('<h1 class="cm-h1">이번 학기 <mark>시간표</mark></h1>'
-      '<p class="cm-lead">캡처에서 읽어 온 수업이 매주 반복 일정으로 등록돼 있어요.</p>')
+      '<p class="cm-lead">캡처에서 읽어 온 수업이 매주 반복 일정으로 등록돼 있어요. 과목 색은 캘린더와 과제 화면에서도 똑같이 쓰여요.</p>')
     if not cls and not online:
-        st.info("등록된 수업이 없어요. 설정에서 처음부터 다시 시작하면 시간표를 등록할 수 있어요.")
+        cheer("등록된 수업이 없어요", "설정에서 처음부터 다시 시작하면 시간표를 등록할 수 있어요.")
         return
     names = courses()
     starts = [_mins(e["time"]) for e in cls if _mins(e["time"]) is not None]
@@ -1895,14 +2253,14 @@ def page_timetable():
             if not d0 or d0.weekday() != i or s is None:
                 continue
             en = en if en and en > s else s + 60
-            bg, fg = BLOCK_COLORS[names.index(e["course"]) % len(BLOCK_COLORS)] if e["course"] in names else BLOCK_COLORS[0]
+            bg, fg = ev_color(e)
             blocks += (f'<div class="blk" style="top:{s - h0 * 60}px;height:{en - s - 3}px;background:{bg};color:{fg}">'
                        f'<b>{esc(e["title"])}</b><span>{esc(e["time"])}~{esc(e["end_time"])} {esc(e["location"])}</span></div>')
         out += f'<div class="col" style="height:{(h1 - h0) * 60}px">{blocks}</div>'
     H(out + "</div>")
     if online:
         H('<div class="cm-h2" style="margin-top:20px">온라인 강의</div>' + "".join(
-            f'<div class="cm-row"><div class="bar" style="background:{CAT_COLOR["수업"]}"></div>'
+            f'<div class="cm-row"><div class="bar" style="background:{ev_color(e)[1]}"></div>'
             f'<div><div class="b">{esc(e["title"])}</div><div class="s">정해진 시간 없이 듣는 강의</div></div></div>'
             for e in online))
     st.write("")
@@ -1917,16 +2275,18 @@ def task_card(e):
     d = dparse(e["date"])
     n = (d - today()).days
     cls = "done" if e["status"] == "완료" else ("hot" if n <= 1 else "")
+    bg, fg = ev_color(e)
     track = ""
     if e["status"] != "완료":
         seg = ""
         for k in (3, 2, 1, 0):
             seg += f'<i class="{"now" if n == k else ("on" if n < k else "")}" title="{STAGES[k][0]}: {STAGES[k][1]}"></i>'
         track = f'<div class="cm-track">{seg}</div>'
-    H(f'<div class="cm-task"><div class="top">{chip(e["category"])}<span class="cm-dday {cls}">{dday(d)}</span></div>'
+    H(f'<div class="cm-task" style="border-left:6px solid {fg}"><div class="top"><span>{chip(e["category"])} {cchip(e["course"])}</span>'
+      f'<span class="cm-dday {cls}">{dday(d)}</span></div>'
       f'<div class="b">{esc(e["title"])}</div>'
-      f'<div class="s">{esc(e["course"] or "과목 미지정")} · {fmt_date(d)} {esc(e["time"])}</div>{track}</div>')
-    a, b, c = st.columns([1.2, 1.2, 0.8])
+      f'<div class="s">{fmt_date(d)} {esc(tlabel(e))}</div>{track}</div>')
+    a, b, c = st.columns([1, 1.2, 0.7])
     if e["status"] == "시작 전":
         if a.button("시작", key="s_" + e["id"], width="stretch"):
             e["status"] = "진행 중"
@@ -1944,9 +2304,13 @@ def task_card(e):
         if b.button("같이 하기", key="g_" + e["id"], width="stretch"):
             start_study(e)
             st.rerun()
-    with c.popover("더보기"):
+    with c.popover("⋯"):
         st.caption(e["details"] or "메모가 없어요.")
         st.caption(f"등록 경로: {e['source']}")
+        if st.button("캘린더에서 보기", key="c_" + e["id"]):
+            st.session_state.cal_jump = d
+            go("캘린더")
+            st.rerun()
         if st.button("삭제", key="x_" + e["id"]):
             st.session_state.events = [x for x in st.session_state.events if x["id"] != e["id"]]
             st.rerun()
@@ -1956,7 +2320,7 @@ def page_tasks():
     items = todo_items()
     left = len([e for e in items if e["status"] != "완료"])
     H(f'<h1 class="cm-h1">끝내야 할 일 <mark>{left}개</mark></h1>'
-      '<p class="cm-lead">막대 네 칸은 마감 3일 전, 2일 전, 1일 전, 당일 알림이에요. 지나간 알림은 파란색, 오늘 알림은 분홍색으로 보여요.</p>')
+      '<p class="cm-lead">막대 네 칸은 마감 3일 전, 2일 전, 1일 전, 당일 알림이에요. 지나간 알림은 파란색, 오늘 알림은 분홍색으로 보여요. 카드 왼쪽 색은 과목 색이에요.</p>')
     if not items:
         cheer("등록된 과제나 시험이 없어요", "대화 화면에서 말로 알려 주면 여기에 모여요.")
         return
@@ -1969,6 +2333,194 @@ def page_tasks():
                 H('<div class="cm-empty">비어 있어요.</div>')
             for e in group:
                 task_card(e)
+
+
+def del_note(nid):
+    st.session_state.notes = [n for n in st.session_state.notes if n["id"] != nid]
+
+
+def review_notes():
+    ask("용어 노트에 모아 둔 용어로 복습 퀴즈를 하나씩 내 줘")
+    st.session_state.page = "대화"
+
+
+def page_notes():
+    ss = st.session_state
+    notes = ss.notes
+    k = lang_key()
+    H(f'<h1 class="cm-h1">용어 노트 <mark>{len(notes)}개</mark></h1>'
+      '<p class="cm-lead">대화에서 물어본 전공 용어가 과목별로 모여요. 시험 전에 여기서 한 번에 복습해요.</p>')
+    if not notes:
+        cheer("아직 모은 용어가 없어요", "대화에서 “경로 갈등이 무슨 뜻이야?”처럼 물어보면 여기에 자동으로 모여요.")
+    else:
+        groups = []
+        for n in notes:
+            g = n["course"] or "과목 미지정"
+            if g not in groups:
+                groups.append(g)
+        a, b, c = st.columns([2, 3, 2])
+        pick = a.selectbox("과목", ["전체"] + groups)
+        q = b.text_input("찾기", placeholder="용어나 뜻으로 찾기")
+        if ai_ready():
+            c.write("")
+            c.button("AI와 복습 퀴즈", on_click=review_notes, type="primary", width="stretch")
+        for g in groups:
+            if pick != "전체" and pick != g:
+                continue
+            rows = [n for n in notes if (n["course"] or "과목 미지정") == g
+                    and (not q.strip() or q.strip().lower() in (n["ko"] + n["tr"] + n["summary"]).lower())]
+            if not rows:
+                continue
+            H(f'<div class="cm-h2" style="margin-top:18px">{cchip(g) or esc(g)} <span class="cm-note">{len(rows)}개</span></div>')
+            for n in rows:
+                _, gl = glossary_entry(n["ko"])
+                tr = (gl["t"]["en"] if k == "ko" else gl["t"][k]) if gl else n["tr"]
+                summary = gl["d"][k] if gl else n["summary"]
+                x, y = st.columns([12, 1])
+                x.markdown(f'<div class="cm-term"><span class="b">{esc(n["ko"])}</span>'
+                           + (f'<span class="o">{esc(tr)}</span>' if tr else "")
+                           + (f'<p>{esc(summary)}</p>' if summary else "") + "</div>", unsafe_allow_html=True)
+                y.button("✕", key="nd_" + n["id"], on_click=del_note, args=(n["id"],), help="노트에서 지우기")
+    with st.expander("용어 직접 추가"):
+        with st.form("add_note", clear_on_submit=True):
+            ko = st.text_input("용어 (한국어)")
+            tr = st.text_input("번역어나 원어", placeholder="예: Channel conflict")
+            opts = ["미지정"] + courses()
+            course = st.selectbox("과목", opts)
+            summary = st.text_area("뜻", height=70)
+            if st.form_submit_button("추가", type="primary") and ko.strip():
+                add_note(ko, tr, "" if course == "미지정" else course, summary)
+                st.rerun()
+
+
+def add_material(title, course="", summary="", points=None, source=""):
+    title = str(title or "").strip()[:60] or "제목 없는 자료"
+    m = {"id": uid(), "title": title, "course": str(course or "").strip(),
+         "summary": str(summary or "").strip()[:900],
+         "points": [str(x).strip()[:200] for x in (points or []) if str(x).strip()][:8],
+         "source": str(source or "")[:80], "at": today().isoformat()}
+    st.session_state.materials.insert(0, m)
+    return m
+
+
+def materials_for(course):
+    return [m for m in st.session_state.materials if course and m["course"] == course]
+
+
+def read_material(data=None, mime="", text="", course=""):
+    """강의자료를 읽어 요약, 핵심, 전공 용어를 뽑는다. (결과, 오류문구)"""
+    lang = st.session_state.profile.get("lang", "한국어")
+    k = LANGS.get(lang, "ko")
+    prompt = (f"이것은 대학 강의자료다. 학생이 나중에 복습할 수 있게 정리해 JSON 객체 하나로만 답하라. 모든 설명은 {lang}로 쓴다. "
+              "자료에 없는 내용은 지어내지 않는다. 키: "
+              '"title"(자료 제목, 30자 이내), '
+              f'"course"(다음 수강 과목 중 해당하는 이름 그대로: {", ".join(courses()) or "없음"}. 모르면 ""), '
+              '"summary"(전체 내용을 서너 문장으로 요약), '
+              '"points"(시험이나 과제에 중요한 핵심 내용 3~6개, 각 한 문장), '
+              '"terms"(자료에 나온 전공 용어 최대 6개. 각 항목은 "ko"(한국어 용어), '
+              f'"translated"({"영어 원어" if k == "ko" else lang + " 번역어"}), "summary"({lang}로 한 문장 뜻풀이)). '
+              "전공 용어의 번역은 그 분야의 표준 용어를 쓴다."
+              + (f" 사용자가 고른 과목은 {course}이다." if course else ""))
+    parts = []
+    if data:
+        data, mime = shrink_image(data, mime)
+        parts.append({"inline_data": {"mime_type": mime or "application/pdf", "data": base64.b64encode(data).decode()}})
+    if text.strip():
+        parts.append({"text": "강의자료 본문:\n" + text.strip()[:30000]})
+    parts.append({"text": prompt})
+    out, err = gemini_text({"contents": [{"parts": parts}],
+                            "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}})
+    if err:
+        return None, err
+    res = _loose_json(out)
+    if isinstance(res, list):
+        res = next((x for x in res if isinstance(x, dict)), None)
+    if not isinstance(res, dict) or not (res.get("summary") or res.get("points")):
+        return None, "자료에서 정리할 내용을 찾지 못했어요. 글자가 잘 보이는 파일인지 확인해 주세요."
+    return res, ""
+
+
+def save_material(res, course="", title="", source=""):
+    """읽은 결과를 강의자료와 용어 노트에 넣는다."""
+    names = courses()
+    c = course or str(res.get("course") or "").strip()
+    if c and c not in names:
+        c = find_course(c)[0] or c
+    m = add_material(title or res.get("title"), c, res.get("summary"), res.get("points"), source)
+    for tm in (res.get("terms") or [])[:6]:
+        if isinstance(tm, dict):
+            add_note(tm.get("ko"), tm.get("translated"), c, tm.get("summary"))
+    return m
+
+
+def del_material(mid):
+    st.session_state.materials = [m for m in st.session_state.materials if m["id"] != mid]
+
+
+def study_material(mid):
+    m = next((x for x in st.session_state.materials if x["id"] == mid), None)
+    if m:
+        ask(f"‘{m['title']}’ 자료로 공부할래. 핵심부터 차근차근 설명해 줘")
+        st.session_state.page = "대화"
+
+
+def page_materials():
+    ss = st.session_state
+    mats = ss.materials
+    H(f'<h1 class="cm-h1">강의자료 <mark>{len(mats)}개</mark></h1>'
+      '<p class="cm-lead">강의자료를 올리면 요약과 핵심, 전공 용어를 뽑아 과목별로 모아 둬요. '
+      '과제나 시험 공부를 할 때 AI가 이 내용을 참고해요. 원본 파일은 보관하지 않아요.</p>')
+    with st.expander("자료 추가하기", expanded=not mats):
+        up = st.file_uploader("강의자료 파일 (PDF, 이미지)", type=["pdf", "png", "jpg", "jpeg"], key=f"mat_up_{ss.get('mat_ver', 0)}")
+        text = st.text_area("또는 내용을 붙여 넣기", height=110, key=f"mat_tx_{ss.get('mat_ver', 0)}",
+                            placeholder="강의 슬라이드나 필기 내용을 붙여 넣어도 돼요.")
+        a, b = st.columns(2)
+        opts = ["자동으로 찾기"] + courses()
+        course = a.selectbox("과목", opts, key=f"mat_co_{ss.get('mat_ver', 0)}")
+        title = b.text_input("자료 이름 (비우면 자동)", key=f"mat_ti_{ss.get('mat_ver', 0)}", placeholder="예: 9주차 경로 갈등")
+        course = "" if course == "자동으로 찾기" else course
+        if st.button("정리해서 저장", type="primary"):
+            if up is None and not text.strip():
+                st.warning("파일을 올리거나 내용을 붙여 넣어 주세요.")
+            elif up is not None and len(up.getvalue()) > 15_000_000:
+                st.warning("파일이 너무 커요. 15MB보다 작은 파일로 올려 주세요.")
+            elif ai_ready():
+                with st.spinner("자료를 읽고 정리하고 있어요"):
+                    res, err = read_material(up.getvalue() if up is not None else None,
+                                             (getattr(up, "type", "") or "application/pdf") if up is not None else "",
+                                             text, course)
+                if err:
+                    st.warning(err)
+                else:
+                    save_material(res, course, title.strip(), up.name if up is not None else "붙여 넣은 글")
+                    ss.mat_ver = ss.get("mat_ver", 0) + 1
+                    st.rerun()
+            elif text.strip():
+                add_material(title.strip() or text.strip()[:24], course, text.strip(), [], "붙여 넣은 글")
+                ss.mat_ver = ss.get("mat_ver", 0) + 1
+                st.rerun()
+            else:
+                st.warning("AI 키가 연결되지 않아 파일을 읽을 수 없어요. 내용을 붙여 넣으면 그대로 저장해 드려요.")
+    if not mats:
+        cheer("아직 저장한 자료가 없어요", "위에서 파일을 올리거나, 대화에 자료를 첨부해도 여기에 모여요.")
+        return
+    groups = []
+    for m in mats:
+        g = m["course"] or "과목 미지정"
+        if g not in groups:
+            groups.append(g)
+    for g in groups:
+        rows = [m for m in mats if (m["course"] or "과목 미지정") == g]
+        H(f'<div class="cm-h2" style="margin-top:20px">{cchip(g) or esc(g)} <span class="cm-note">{len(rows)}개</span></div>')
+        for m in rows:
+            pts = "".join(f"<li>{esc(p)}</li>" for p in m["points"])
+            H(f'<div class="cm-term"><span class="b">{esc(m["title"])}</span>'
+              f'<span class="cm-note" style="margin-left:8px">{esc(m["at"])} · {esc(m["source"])}</span>'
+              f'<p>{esc(m["summary"])}</p>' + (f'<ul class="cm-pts">{pts}</ul>' if pts else "") + "</div>")
+            a, b, _ = st.columns([2, 1, 5])
+            if ai_ready():
+                a.button("이 자료로 공부하기", key="ms_" + m["id"], on_click=study_material, args=(m["id"],), width="stretch")
+            b.button("삭제", key="md_" + m["id"], on_click=del_material, args=(m["id"],), width="stretch")
 
 
 # ─────────────────────────────────────────────────────────────
@@ -2000,14 +2552,14 @@ def page_study():
     ids = [e["id"] for e in todo]
     idx = ids.index(ss.study_id) if ss.study_id in ids else 0
     pick = st.selectbox("무엇을 할까요?", ids, index=idx,
-                        format_func=lambda i: f"{get_event(i)['course']} {get_event(i)['title']} ({dday(dparse(get_event(i)['date']))})")
+                        format_func=lambda i: f"{label(get_event(i))} ({dday(dparse(get_event(i)['date']))})")
     ss.study_id = pick
     e = get_event(pick)
     d = dparse(e["date"])
     k = lang_key()
     terms = GLOSSARY.get(e["course"], [])
     all_terms = terms or [g for v in GLOSSARY.values() for g in v]
-    H(f'<p class="cm-lead">{chip(e["category"])} &nbsp;<b>{esc(e["course"])} {esc(e["title"])}</b> · '
+    H(f'<p class="cm-lead">{chip(e["category"])} &nbsp;<b>{esc(label(e))}</b> · '
       f'{fmt_date(d)} {esc(e["time"])} 마감 · <span class="cm-dday">{dday(d)}</span></p>')
     H('<span class="cm-demo">데모 안내</span> <span class="cm-note">이 화면의 분석과 제안은 미리 준비한 규칙과 예시 자료로 만들어져요. '
       '실제 서비스에서는 AI가 올린 자료를 읽고 답합니다.</span>')
@@ -2142,9 +2694,11 @@ def page_settings():
 NAV = [("대화", ":material/forum:", page_chat),
        ("오늘 할 일", ":material/today:", page_today),
        ("캘린더", ":material/calendar_month:", page_calendar),
-       ("시간표", ":material/grid_view:", page_timetable),
        ("과제·시험", ":material/checklist:", page_tasks),
+       ("용어 노트", ":material/bookmark:", page_notes),
+       ("강의자료", ":material/folder_open:", page_materials),
        ("함께 학습", ":material/menu_book:", page_study),
+       ("시간표", ":material/grid_view:", page_timetable),
        ("설정", ":material/settings:", page_settings)]
 
 
