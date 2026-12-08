@@ -189,160 +189,254 @@ PLAN_STEPS = {
 CSS = """
 <style>
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
-:root{--ink:#1F2440;--sub:#5C6382;--mute:#9AA0B8;--line:#E9EBF5;--paper:#FFFFFF;--side:#F7F8FD;--card:#FFFFFF;
---blue:#5B6CF0;--blue-deep:#4353D6;--blue-soft:#EEF0FE;--mark:#DCE0FD;--sun:#F5B83D;--hot:#F0567A;}
+/* ── 토큰 ─────────────────────────────────────────────
+   paper 흰 바탕 / canvas 사이드바·면 / line 경계 / ink 본문 / sub 보조 / mute 흐림
+   blue 주 색(로고의 남색 계열) / sun 형광펜(로고의 노랑, 오늘·키워드 강조에만) */
+:root{--ink:#191C24;--sub:#4A5163;--mute:#8D94A5;--line:#E4E7EC;--line2:#EEF0F3;--paper:#FFFFFF;--canvas:#F5F6F8;--side:#F5F6F8;--card:#FFFFFF;
+--blue:#4B57E8;--blue-deep:#3843C9;--blue-soft:#EEF0FF;--mark:#FFE58A;--sun:#FFC640;--hot:#E5484D;--ok:#0E9F6E;
+--r-s:8px;--r-m:12px;--r-l:16px;}
 html,body,.stApp,.stMarkdown,p,h1,h2,h3,h4,h5,label,button,input,textarea,select,li,td,th{
 font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;}
-.stApp{background:var(--paper);color:var(--ink);}
+.stApp{background:var(--paper);color:var(--ink);letter-spacing:-.01em;}
 [data-testid="stHeader"]{background:transparent;}
-[data-testid="stMain"] .block-container{max-width:1180px;padding:2.4rem 2.6rem 5rem;}
-[data-testid="stSidebar"]{background:var(--side);border-right:1px solid var(--line);}
-[data-testid="stSidebar"] .stButton>button{justify-content:flex-start;border:0;border-radius:14px;padding:.6rem .85rem;font-weight:600;color:var(--sub);background:transparent;box-shadow:none;}
+[data-testid="stToolbar"]{right:12px;}
+[data-testid="stMain"] .block-container{max-width:1240px;padding:2rem 2.4rem 9rem;}
+.stMarkdown p{line-height:1.65;}
+
+/* ── 사이드바: 워크스페이스형 ─────────────────────── */
+[data-testid="stSidebar"]{background:var(--canvas);border-right:1px solid var(--line);}
+[data-testid="stSidebar"]>div:first-child{padding-top:.4rem;}
+[data-testid="stSidebarUserContent"]{padding:1rem .9rem 1.2rem;}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"]{gap:.15rem;}
+[data-testid="stSidebar"] .stButton>button{justify-content:flex-start;border:0;border-radius:var(--r-s);padding:.42rem .7rem;min-height:36px;font-size:14px;font-weight:550;color:var(--sub);background:transparent;box-shadow:none;}
 [data-testid="stSidebar"] .stButton>button>div{justify-content:flex-start;width:100%;}
-[data-testid="stSidebar"] .stButton>button:hover{background:#fff;color:var(--ink);}
-[data-testid="stSidebar"] .stButton>button[kind="primary"]{background:var(--blue-soft);color:var(--blue-deep);font-weight:750;}
-[data-testid="stSidebar"] .stButton>button[kind="primary"]:hover{background:var(--blue-soft);color:var(--blue-deep);}
-.stButton>button,.stDownloadButton>button,[data-testid="stFormSubmitButton"]>button{border-radius:14px;font-weight:650;border-color:var(--line);}
-[data-testid="stMain"] .stButton>button:hover,.stDownloadButton>button:hover{border-color:var(--blue);color:var(--blue-deep);}
-.stButton>button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+[data-testid="stSidebar"] .stButton>button p{font-size:14px;}
+[data-testid="stSidebar"] .stButton>button:hover{background:#EBEDF1;color:var(--ink);}
+[data-testid="stSidebar"] .stButton>button[kind="primary"]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(25,28,36,.05);}
+[data-testid="stSidebar"] .stButton>button[kind="primary"] [data-testid="stIconMaterial"]{color:var(--blue);}
+[data-testid="stSidebar"] .cm-new .stButton>button,[data-testid="stSidebar"] .st-key-nav_new button{background:var(--blue);color:#fff;justify-content:center;font-weight:700;min-height:42px;border-radius:10px;margin:2px 0 10px;box-shadow:0 4px 12px rgba(75,87,232,.25);}
+[data-testid="stSidebar"] .st-key-nav_new button>div{justify-content:center;}
+[data-testid="stSidebar"] .st-key-nav_new button:hover{background:var(--blue-deep);color:#fff;}
+.cm-sec{font-size:12px;font-weight:650;color:var(--mute);padding:14px 10px 4px;}
+.cm-folder{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--sub);padding:5px 10px;}
+.cm-folder i{width:9px;height:9px;border-radius:3px;flex:none;}
+.cm-folder em{margin-left:auto;font-style:normal;font-size:12px;color:var(--mute);}
+[data-testid="stSidebar"] [class*="st-key-fold_"] button{padding-left:.7rem;font-weight:500;}
+[data-testid="stSidebar"] [class*="st-key-fold_"] button p{font-size:13.5px;}
+
+/* ── 버튼·입력 ───────────────────────────────────── */
+.stButton>button,.stDownloadButton>button,[data-testid="stFormSubmitButton"]>button,[data-testid="stPopover"] button{border-radius:10px;font-weight:600;border-color:var(--line);min-height:38px;color:var(--ink);}
+[data-testid="stMain"] .stButton>button:hover,.stDownloadButton>button:hover{border-color:#C9CEE0;background:var(--canvas);color:var(--ink);}
+.stButton>button:focus-visible,.stDownloadButton>button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
 [data-testid="stMain"] .stButton>button[kind="primary"],[data-testid="stFormSubmitButton"]>button[kind="primary"]{background:var(--blue);border-color:var(--blue);color:#fff;}
 [data-testid="stMain"] .stButton>button[kind="primary"]:hover,[data-testid="stFormSubmitButton"]>button[kind="primary"]:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff;}
-[data-testid="stVerticalBlockBorderWrapper"]{border-radius:20px;}
-div[data-testid="stChatMessage"]{background:transparent;padding:.4rem 0;gap:.75rem;}
-div[data-testid="stChatInput"]>div{border-radius:22px;border:1.5px solid var(--line);box-shadow:0 10px 30px rgba(67,83,214,.10);}
-div[data-testid="stChatInput"]>div:focus-within{border-color:var(--blue);}
+[data-testid="stMain"] .stButton>button[kind="tertiary"]{color:var(--sub);min-height:30px;padding:0 6px;}
+[data-testid="stMain"] .stButton>button[kind="tertiary"]:hover{color:var(--blue-deep);background:transparent;}
+.stTextInput input,.stTextArea textarea,[data-baseweb="select"]>div,.stDateInput input{border-radius:10px !important;}
+[data-testid="stTextInputRootElement"],[data-testid="stTextArea"] [data-baseweb="textarea"]{border-radius:10px;}
+[data-testid="stVerticalBlockBorderWrapper"]{border-radius:var(--r-l);}
+[data-testid="stExpander"] details{border-radius:var(--r-m);border-color:var(--line);}
+[data-testid="stExpander"] summary p{font-weight:600;font-size:14px;}
+.stTabs [data-baseweb="tab-list"]{gap:2px;border-bottom:1px solid var(--line);}
+.stTabs [data-baseweb="tab"]{height:40px;padding:0 12px;font-weight:600;color:var(--mute);}
+.stTabs [aria-selected="true"]{color:var(--ink);}
+.stTabs [data-baseweb="tab-highlight"]{background:var(--ink);height:2px;}
+[data-testid="stFileUploaderDropzone"]{border-radius:var(--r-m);background:var(--canvas);border:1.5px dashed #CBD0DC;}
+[data-testid="stAlert"]{border-radius:var(--r-m);}
+.stButton>button p,.stDownloadButton>button p{white-space:normal;line-height:1.3;}
 
-.cm-brand{display:flex;align-items:center;gap:11px;padding:4px 4px 18px;}
-.cm-brand img{width:42px;height:42px;border-radius:12px;display:block;}
-.cm-brand b{font-size:21px;font-weight:800;letter-spacing:-.04em;color:var(--ink);display:block;line-height:1.15;}
+/* ── 채팅 ───────────────────────────────────────── */
+div[data-testid="stChatMessage"]{background:transparent;padding:.35rem 0;gap:.7rem;}
+div[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]){flex-direction:row-reverse;}
+div[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageAvatarUser"]{display:none;}
+div[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageContent"]{flex:0 1 auto;max-width:72%;background:var(--canvas);border-radius:16px 16px 4px 16px;padding:.55rem .95rem;}
+div[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageContent"] p{margin:0;}
+div[data-testid="stChatMessage"] [data-testid="stChatMessageAvatarCustom"] img{border-radius:9px;}
+div[data-testid="stChatInput"]>div{border-radius:14px;border:1px solid var(--line);box-shadow:0 6px 24px rgba(25,28,36,.08);background:#fff;}
+div[data-testid="stChatInput"]>div:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft),0 6px 24px rgba(25,28,36,.08);}
+[data-testid="stBottomBlockContainer"]{background:linear-gradient(transparent,#fff 30%);}
+
+/* ── 브랜드·머리말 ──────────────────────────────── */
+.cm-brand{display:flex;align-items:center;gap:10px;padding:4px 6px 14px;}
+.cm-brand img{width:32px;height:32px;border-radius:9px;display:block;}
+.cm-brand b{font-size:19px;font-weight:800;letter-spacing:-.04em;color:var(--ink);display:block;line-height:1.1;}
 .cm-brand span{font-size:11.5px;color:var(--mute);}
-.cm-me{margin-top:14px;padding:13px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:12.5px;color:var(--sub);line-height:1.65;}
-.cm-me b{color:var(--ink);font-size:14px;}
-.cm-hero{display:flex;align-items:center;gap:18px;margin:0 0 20px;}
-.cm-hero img{width:92px;height:92px;border-radius:24px;box-shadow:0 14px 30px rgba(67,83,214,.28);}
-.cm-hero b{font-size:40px;font-weight:800;letter-spacing:-.05em;color:var(--ink);line-height:1;}
+.cm-me{display:flex;gap:10px;align-items:center;margin-top:16px;padding:10px;border-radius:var(--r-m);background:#fff;border:1px solid var(--line);font-size:12px;color:var(--mute);line-height:1.5;}
+.cm-me .av{width:34px;height:34px;border-radius:50%;background:var(--blue-soft);color:var(--blue-deep);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;font-size:14px;}
+.cm-me b{color:var(--ink);font-size:13.5px;display:block;}
+.cm-hero{display:flex;align-items:center;gap:14px;margin:0 0 28px;}
+.cm-hero img{width:52px;height:52px;border-radius:14px;}
+.cm-hero b{font-size:26px;font-weight:800;letter-spacing:-.05em;color:var(--ink);line-height:1;}
 
-.cm-h1{font-size:32px;font-weight:800;letter-spacing:-.045em;line-height:1.28;color:var(--ink);margin:0 0 8px;}
-.cm-h1 mark,.cm-mark{background:linear-gradient(transparent 60%,var(--mark) 60%,var(--mark) 94%,transparent 94%);color:inherit;padding:0 2px;}
-.cm-lead{font-size:15px;color:var(--sub);line-height:1.7;margin:0 0 24px;max-width:62ch;}
-.cm-h2{font-size:16.5px;font-weight:750;letter-spacing:-.02em;color:var(--ink);margin:6px 0 10px;}
+.cm-crumb{font-size:13px;color:var(--mute);margin:0 0 6px;display:flex;gap:6px;align-items:center;}
+.cm-crumb b{color:var(--sub);font-weight:600;}
+.cm-h1{font-size:26px;font-weight:750;letter-spacing:-.035em;line-height:1.3;color:var(--ink);margin:0 0 6px;}
+.cm-h1 mark,.cm-mark{background:none;color:inherit;padding:0;}
+.cm-mark{background:linear-gradient(transparent 58%,var(--mark) 58%);}
+.cm-lead{font-size:14.5px;color:var(--sub);line-height:1.7;margin:0 0 22px;max-width:64ch;}
+.cm-big{font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1.18;color:var(--ink);margin:0 0 16px;}
+.cm-big span{background:linear-gradient(transparent 62%,var(--mark) 62%,var(--mark) 92%,transparent 92%);}
+.cm-h2{font-size:15.5px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:4px 0 10px;display:flex;align-items:center;gap:8px;}
+.cm-h2 em{font-style:normal;font-size:13px;color:var(--mute);font-weight:600;}
 .cm-note{font-size:12.5px;color:var(--mute);line-height:1.6;}
-.cm-demo{display:inline-block;font-size:11.5px;font-weight:650;color:var(--blue-deep);background:var(--blue-soft);border-radius:999px;padding:2px 9px;}
+.cm-demo{display:inline-block;font-size:11.5px;font-weight:650;color:var(--blue-deep);background:var(--blue-soft);border-radius:6px;padding:2px 7px;}
 
-.cm-chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 10px;line-height:1.6;}
-.cm-dday{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--blue-soft);color:var(--blue-deep);}
-.cm-dday.hot{background:var(--hot);color:#fff;}
-.cm-dday.done{background:#EEF0F6;color:#8087A0;}
+.cm-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:650;border-radius:6px;padding:1px 8px;line-height:1.7;background:var(--canvas);color:var(--sub);white-space:nowrap;}
+.cm-dday{font-size:12px;font-weight:750;border-radius:6px;padding:1px 8px;background:var(--blue-soft);color:var(--blue-deep);font-variant-numeric:tabular-nums;}
+.cm-dday.hot{background:#FDECEC;color:var(--hot);}
+.cm-dday.done{background:var(--canvas);color:var(--mute);}
 
-.cm-row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);}
+/* ── 목록 행 ───────────────────────────────────── */
+.cm-row{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;border-bottom:1px solid var(--line2);}
 .cm-row:last-child{border-bottom:0;}
-.cm-row .t{width:46px;flex:none;font-size:12.5px;font-weight:700;color:var(--sub);padding-top:1px;font-variant-numeric:tabular-nums;}
-.cm-row .bar{width:4px;align-self:stretch;border-radius:4px;flex:none;}
-.cm-row .b{font-size:14px;font-weight:650;color:var(--ink);line-height:1.4;}
+.cm-row .t{width:46px;flex:none;font-size:12.5px;font-weight:650;color:var(--sub);padding-top:1px;font-variant-numeric:tabular-nums;}
+.cm-row .bar{width:3px;align-self:stretch;border-radius:3px;flex:none;}
+.cm-row .b{font-size:14px;font-weight:600;color:var(--ink);line-height:1.4;}
 .cm-row .s{font-size:12px;color:var(--mute);margin-top:2px;}
 .cm-empty{font-size:13px;color:var(--mute);padding:14px 0;}
-.cm-cheer{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:20px;background:var(--blue-soft);margin:4px 0 12px;}
-.cm-cheer img{width:52px;height:52px;border-radius:15px;flex:none;}
-.cm-cheer b{display:block;font-size:15px;font-weight:750;color:var(--ink);}
+.cm-cheer{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:var(--r-l);background:var(--canvas);margin:4px 0 12px;}
+.cm-cheer img{width:40px;height:40px;border-radius:11px;flex:none;}
+.cm-cheer b{display:block;font-size:14.5px;font-weight:700;color:var(--ink);}
 .cm-cheer span{font-size:13px;color:var(--sub);}
 
-.cm-alert{border-radius:18px;padding:14px 16px;background:var(--blue-soft);margin-bottom:8px;}
-.cm-alert .k{font-size:11.5px;font-weight:800;color:var(--blue-deep);}
-.cm-alert .b{font-size:14.5px;font-weight:750;color:var(--ink);margin:3px 0;}
+.cm-alert{border-radius:var(--r-m);padding:13px 15px;background:#fff;border:1px solid var(--line);margin-bottom:8px;}
+.cm-alert .k{font-size:12px;font-weight:700;color:var(--blue-deep);}
+.cm-alert .b{font-size:14.5px;font-weight:700;color:var(--ink);margin:3px 0;}
 .cm-alert .s{font-size:12.5px;color:var(--sub);}
 
-.cm-cand{border-radius:20px;background:#fff;border:1.5px solid var(--blue);padding:15px 18px;margin:6px 0 4px;box-shadow:0 8px 22px rgba(67,83,214,.10);}
-.cm-cand .b{font-size:16px;font-weight:800;letter-spacing:-.02em;margin:7px 0 9px;}
-.cm-cand dl{display:grid;grid-template-columns:64px 1fr;gap:4px 10px;margin:0;font-size:13px;}
-.cm-cand dt{color:var(--mute);font-weight:600;}
-.cm-cand dd{margin:0;color:var(--ink);font-weight:600;}
-.cm-ok{font-size:13px;font-weight:700;color:#0B8A63;}
+.cm-cand{border-radius:var(--r-l);background:#fff;border:1px solid var(--line);padding:15px 18px;margin:6px 0 6px;box-shadow:0 1px 2px rgba(25,28,36,.04),0 8px 24px rgba(25,28,36,.06);max-width:560px;}
+.cm-cand .b{font-size:16px;font-weight:750;letter-spacing:-.02em;margin:8px 0 10px;}
+.cm-cand dl{display:grid;grid-template-columns:64px 1fr;gap:5px 10px;margin:0;font-size:13px;}
+.cm-cand dt{color:var(--mute);font-weight:550;}
+.cm-cand dd{margin:0;color:var(--ink);font-weight:550;}
+.cm-ok{font-size:13px;font-weight:650;color:var(--ok);}
 
-.cm-shot{border-radius:16px;background:#fff;border:1px solid var(--line);padding:14px 16px;max-width:420px;font-size:13px;line-height:1.7;color:var(--ink);box-shadow:0 8px 22px rgba(31,36,64,.07);}
+.cm-shot{border-radius:var(--r-m);background:#fff;border:1px solid var(--line);padding:14px 16px;max-width:420px;font-size:13px;line-height:1.7;color:var(--ink);box-shadow:0 8px 24px rgba(25,28,36,.06);}
 .cm-shot .bar{font-size:11px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px;display:flex;justify-content:space-between;}
 .cm-shot b{font-size:14px;}
 
-.cm-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;}
-.cm-cal .hd{font-size:12px;font-weight:700;color:var(--mute);padding:11px 10px 9px;border-bottom:1px solid var(--line);}
-.cm-cal .c{min-height:104px;padding:8px 8px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;}
-.cm-cal .c:nth-child(7n){border-right:0;}
-.cm-cal .c.out{background:#FBFBFE;}
-.cm-cal .c.out .n{color:#C9CDDD;}
-.cm-cal .n{font-size:13px;font-weight:700;color:var(--sub);display:inline-flex;width:25px;height:25px;align-items:center;justify-content:center;border-radius:50%;margin-bottom:4px;}
-.cm-cal .c.today .n{background:var(--blue);color:#fff;}
-.cm-cal .e{display:block;font-size:11.5px;font-weight:650;border-radius:7px;padding:2px 7px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.cm-cal .more{font-size:11px;color:var(--mute);margin-top:3px;padding-left:4px;}
-
-.cm-tt{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;}
-.cm-tt .hd{font-size:12.5px;font-weight:700;color:var(--sub);text-align:center;padding:11px 0;border-bottom:1px solid var(--line);}
-.cm-tt .hd.on{color:var(--blue-deep);background:var(--blue-soft);}
-.cm-tt .hours div{height:60px;font-size:11px;color:var(--mute);text-align:right;padding:4px 8px 0 0;font-variant-numeric:tabular-nums;}
-.cm-tt .col{position:relative;border-left:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 60px;}
-.cm-tt .blk{position:absolute;left:4px;right:4px;border-radius:12px;padding:8px 10px;overflow:hidden;}
-.cm-tt .blk b{display:block;font-size:12.5px;font-weight:750;line-height:1.3;}
-.cm-tt .blk span{font-size:11px;opacity:.85;}
-
-.cm-task{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 15px 13px;margin-bottom:4px;}
-.cm-task .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
-.cm-task .b{font-size:14.5px;font-weight:750;letter-spacing:-.01em;line-height:1.4;}
-.cm-task .s{font-size:12px;color:var(--mute);margin-top:3px;}
-.cm-track{display:flex;gap:4px;margin-top:11px;}
-.cm-track i{flex:1;height:6px;border-radius:6px;background:#ECEEF6;}
-.cm-track i.on{background:var(--blue);opacity:.45;}
-.cm-track i.now{background:var(--hot);}
-.cm-colhd{font-size:13px;font-weight:750;color:var(--sub);margin:0 0 10px;display:flex;gap:6px;align-items:center;}
-.cm-colhd em{font-style:normal;font-size:12px;color:var(--mute);font-weight:600;}
-
-.cm-term{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 17px;margin-bottom:8px;}
-.cm-term .b{font-size:15px;font-weight:800;}
-.cm-term .o{font-size:13px;color:var(--blue);font-weight:650;margin-left:8px;}
-.cm-term p{font-size:13.5px;color:var(--sub);line-height:1.65;margin:5px 0 0;}
-.cm-steps{counter-reset:s;display:flex;gap:6px;margin:0 0 22px;padding:0;list-style:none;}
-.cm-steps li{counter-increment:s;flex:1;font-size:13px;font-weight:650;color:var(--mute);border-top:4px solid #E6E9F4;border-radius:2px;padding-top:8px;}
-.cm-steps li:before{content:counter(s) ". ";}
-.cm-steps li.on{color:var(--ink);border-color:var(--blue);}
-.cm-steps li.done{color:var(--sub);border-color:var(--mark);}
-@media (max-width:760px){[data-testid="stMain"] .block-container{padding:1.2rem 1rem 5rem;}.cm-h1{font-size:25px;}.cm-hero img{width:68px;height:68px;border-radius:18px;}.cm-hero b{font-size:30px;}.cm-cal .c{min-height:72px;padding:5px;}.cm-cal .e{font-size:10px;padding:1px 4px;}}
-[data-testid="stMain"] .block-container{padding-bottom:9rem;}
-.stButton>button p,.stDownloadButton>button p{white-space:normal;line-height:1.3;}
-.cm-chip{background:#F1F2F8;color:var(--sub);white-space:nowrap;}
-.cm-legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;align-items:center;}
-.cm-legend .sep{width:1px;height:16px;background:var(--line);margin:0 4px;}
-.cm-cal{display:block;}
-.cm-calhd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--line);}
-.cm-calhd div{font-size:12px;font-weight:700;color:var(--mute);padding:11px 10px 9px;}
-.cm-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:min-content;align-content:start;min-height:112px;padding-bottom:8px;border-bottom:1px solid var(--line);background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:calc(100% / 7) 100%;}
+/* ── 캘린더 ─────────────────────────────────────── */
+.cm-cal{display:block;border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;background:#fff;}
+.cm-calhd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--line);background:var(--canvas);}
+.cm-calhd div{font-size:12px;font-weight:650;color:var(--mute);padding:9px 10px;}
+.cm-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:min-content;align-content:start;min-height:112px;padding-bottom:8px;border-bottom:1px solid var(--line2);background-image:linear-gradient(to right,var(--line2) 1px,transparent 1px);background-size:calc(100% / 7) 100%;}
 .cm-wk:last-child{border-bottom:0;}
 .cm-wk .dn{padding:7px 8px 3px;}
-.cm-wk .dn span{font-size:13px;font-weight:700;color:var(--sub);display:inline-flex;width:25px;height:25px;align-items:center;justify-content:center;border-radius:50%;}
-.cm-wk .dn.out span{color:#C9CDDD;}
+.cm-wk .dn span{font-size:12.5px;font-weight:650;color:var(--sub);display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:50%;}
+.cm-wk .dn.out span{color:#C9CDD8;}
 .cm-wk .dn.sel span{box-shadow:0 0 0 2px var(--blue);color:var(--blue-deep);}
-.cm-wk .dn.today span{background:var(--blue);color:#fff;}
-.cm-wk .span{margin:2px 5px;border-radius:7px;font-size:11.5px;font-weight:700;padding:3px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cm-wk .dn.today span{background:var(--ink);color:#fff;}
+.cm-wk .span{margin:2px 5px;border-radius:5px;font-size:11.5px;font-weight:650;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .cm-wk .stack{padding:0 5px;min-width:0;}
 .cm-wk .stack.out{opacity:.5;}
-.cm-wk .e{display:block;white-space:normal;overflow:visible;font-size:11.5px;font-weight:650;line-height:1.35;border-radius:7px;padding:3px 7px;margin-top:3px;}
+.cm-wk .e{display:block;white-space:normal;overflow:visible;font-size:11.5px;font-weight:600;line-height:1.35;border-radius:5px;padding:2px 6px;margin-top:3px;}
 .cm-wk .e>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all;}
 .cm-wk .more{font-size:11px;color:var(--mute);margin-top:3px;padding-left:4px;}
-.cm-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;}
-.cm-week .col{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 8px 12px;min-height:300px;}
+.cm-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;}
+.cm-week .col{background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:10px 8px 12px;min-height:300px;}
 .cm-week .col.sel{border-color:var(--blue);}
-.cm-week .hd{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:8px;padding-left:2px;}
-.cm-week .hd b{font-size:16px;color:var(--ink);margin-left:3px;}
-.cm-week .col.today .hd b{background:var(--blue);color:#fff;border-radius:50%;display:inline-flex;width:27px;height:27px;align-items:center;justify-content:center;}
-.cm-week .w{border-radius:10px;padding:7px 8px;margin-bottom:6px;}
-.cm-week .w small{display:block;font-size:10.5px;font-weight:700;opacity:.8;}
-.cm-week .w b{display:block;font-size:12.5px;font-weight:750;line-height:1.35;word-break:break-all;}
+.cm-week .hd{font-size:12px;font-weight:650;color:var(--mute);margin-bottom:8px;padding-left:2px;}
+.cm-week .hd b{font-size:15px;color:var(--ink);margin-left:3px;}
+.cm-week .col.today .hd b{background:var(--ink);color:#fff;border-radius:50%;display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;}
+.cm-week .w{border-radius:8px;padding:7px 8px;margin-bottom:6px;}
+.cm-week .w small{display:block;font-size:10.5px;font-weight:650;opacity:.8;}
+.cm-week .w b{display:block;font-size:12.5px;font-weight:700;line-height:1.35;word-break:break-all;}
 .cm-week .w span{display:block;font-size:11px;opacity:.85;margin-top:2px;}
-.cm-week .none{font-size:11.5px;color:#C9CDDD;padding:4px 2px;}
-.cm-detail{background:#fff;border:1.5px solid var(--blue);border-radius:18px;padding:14px 15px;margin:4px 0 8px;}
+.cm-week .none{font-size:11.5px;color:#C9CDD8;padding:4px 2px;}
+.cm-legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;align-items:center;}
+.cm-legend .sep{width:1px;height:16px;background:var(--line);margin:0 4px;}
+
+/* ── 시간표 ─────────────────────────────────────── */
+.cm-tt{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;}
+.cm-tt .hd{font-size:12.5px;font-weight:650;color:var(--sub);text-align:center;padding:10px 0;border-bottom:1px solid var(--line);background:var(--canvas);}
+.cm-tt .hd.on{color:var(--blue-deep);background:var(--blue-soft);}
+.cm-tt .hours div{height:60px;font-size:11px;color:var(--mute);text-align:right;padding:4px 8px 0 0;font-variant-numeric:tabular-nums;}
+.cm-tt .col{position:relative;border-left:1px solid var(--line2);background-image:linear-gradient(var(--line2) 1px,transparent 1px);background-size:100% 60px;}
+.cm-tt .blk{position:absolute;left:4px;right:4px;border-radius:8px;padding:7px 9px;overflow:hidden;}
+.cm-tt .blk b{display:block;font-size:12.5px;font-weight:700;line-height:1.3;}
+.cm-tt .blk span{font-size:11px;opacity:.85;}
+
+/* ── 과제 보드 ─────────────────────────────────── */
+.cm-task{background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:13px 14px 12px;margin-bottom:4px;}
+.cm-task .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+.cm-task .top span{display:inline-flex;gap:5px;flex-wrap:wrap;}
+.cm-task .b{font-size:14.5px;font-weight:700;letter-spacing:-.01em;line-height:1.4;}
+.cm-task .s{font-size:12px;color:var(--mute);margin-top:3px;}
+.cm-track{display:flex;gap:3px;margin-top:11px;}
+.cm-track i{flex:1;height:4px;border-radius:4px;background:var(--line2);}
+.cm-track i.on{background:var(--blue);opacity:.4;}
+.cm-track i.now{background:var(--hot);}
+.cm-colhd{font-size:13px;font-weight:700;color:var(--sub);margin:0 0 10px;display:flex;gap:6px;align-items:center;padding:6px 10px;background:var(--canvas);border-radius:8px;}
+.cm-colhd em{font-style:normal;font-size:12px;color:var(--mute);font-weight:600;margin-left:auto;}
+
+.cm-term{background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:13px 16px;margin-bottom:8px;}
+.cm-term .b{font-size:15px;font-weight:750;}
+.cm-term .o{font-size:13px;color:var(--blue);font-weight:600;margin-left:8px;}
+.cm-term p{font-size:13.5px;color:var(--sub);line-height:1.65;margin:5px 0 0;}
+.cm-steps{counter-reset:s;display:flex;gap:6px;margin:0 0 22px;padding:0;list-style:none;}
+.cm-steps li{counter-increment:s;flex:1;font-size:13px;font-weight:600;color:var(--mute);border-top:3px solid var(--line);padding-top:8px;}
+.cm-steps li:before{content:counter(s) ". ";}
+.cm-steps li.on{color:var(--ink);border-color:var(--blue);}
+.cm-steps li.done{color:var(--sub);border-color:#B9BFF5;}
+.cm-detail{background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:14px 15px;margin:4px 0 8px;}
 .cm-detail .top{display:flex;gap:6px;align-items:center;margin-bottom:7px;}
 .cm-detail .top .cm-dday{margin-left:auto;}
-.cm-detail .b{font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.4;}
+.cm-detail .b{font-size:15px;font-weight:750;letter-spacing:-.02em;line-height:1.4;}
 .cm-detail .s{font-size:12px;color:var(--mute);margin-top:3px;}
-.cm-detail .now{margin-top:10px;font-size:13px;font-weight:650;color:var(--blue-deep);background:var(--blue-soft);border-radius:10px;padding:8px 10px;}
-.cm-task .top span{display:inline-flex;gap:5px;flex-wrap:wrap;}
-.cm-demobox{max-width:440px;margin:26px 0 0 auto;background:var(--blue-soft);border-radius:30px;padding:22px 20px 20px;display:flex;flex-direction:column;gap:10px;}
+.cm-detail .now{margin-top:10px;font-size:13px;font-weight:600;color:var(--blue-deep);background:var(--blue-soft);border-radius:8px;padding:8px 10px;}
+.cm-pts{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink);line-height:1.75;}
+
+/* ── 홈: 기록 허브 ─────────────────────────────── */
+.st-key-hub{border:1px solid var(--line);border-radius:20px;padding:22px 22px 18px;background:linear-gradient(180deg,#F4F5FF 0%,#fff 70%);}
+.cm-hubhd h3{font-size:19px;font-weight:750;letter-spacing:-.03em;margin:0 0 2px;padding:0;color:var(--ink);}
+.cm-hubhd p{font-size:13.5px;color:var(--sub);margin:0 0 6px;}
+[class*="st-key-src_"]{background:#fff;}
+[class*="st-key-ft_"]{border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;background:#fff;gap:0 !important;}
+[class*="st-key-ft_"] [data-testid="stHorizontalBlock"]{border-top:1px solid var(--line2);padding:6px 14px 6px 0;}
+[class*="st-key-ft_"] [data-testid="stHorizontalBlock"]:hover{background:#FAFBFC;}
+[class*="st-key-ft_"] .cm-fh{margin:0;padding-right:calc(11% + 20px);}
+[class*="st-key-ft_"] .cm-fr{border:0;min-height:48px;}
+[class*="st-key-ft_"] .stButton>button{min-height:32px;font-size:13px;}
+.cm-src{display:flex;gap:12px;align-items:flex-start;padding:4px 2px 10px;}
+.cm-src .ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none;}
+.cm-src b{display:block;font-size:14.5px;font-weight:700;color:var(--ink);}
+.cm-src span{font-size:12.5px;color:var(--mute);line-height:1.5;}
+[class*="st-key-src_"] [data-testid="stVerticalBlockBorderWrapper"],[class*="st-key-src_"]{border-radius:14px;}
+.cm-stat{display:flex;gap:26px;margin:2px 0 18px;flex-wrap:wrap;}
+.cm-stat div{font-size:13px;color:var(--mute);}
+.cm-stat b{font-size:20px;color:var(--ink);font-weight:750;margin-right:4px;font-variant-numeric:tabular-nums;}
+
+/* 파일 목록(최근 노트) */
+.cm-ftab{border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;background:#fff;}
+.cm-fh,.cm-fr{display:grid;grid-template-columns:minmax(0,1fr) 130px 96px;gap:12px;align-items:center;padding:0 16px;}
+.cm-fh{height:38px;font-size:12px;font-weight:650;color:var(--mute);background:var(--canvas);border-bottom:1px solid var(--line);}
+.cm-fr{min-height:56px;border-bottom:1px solid var(--line2);font-size:13px;color:var(--sub);}
+.cm-fr:last-child{border-bottom:0;}
+.cm-fr .nm{display:flex;gap:11px;align-items:center;min-width:0;}
+.cm-fr .nm .ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none;}
+.cm-fr .nm b{display:block;font-size:14px;font-weight:650;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cm-fr .nm small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* 노트 상세: 스크립트 + AI 패널 */
+.cm-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 18px;font-size:13px;color:var(--mute);}
+.cm-script{border:1px solid var(--line);border-radius:var(--r-l);background:#fff;padding:6px 0;}
+.cm-seg{display:grid;grid-template-columns:62px minmax(0,1fr);gap:6px;padding:10px 20px 10px 14px;}
+.cm-seg:hover{background:#FAFBFC;}
+.cm-seg .ts{font-size:12px;font-weight:650;color:var(--blue);font-variant-numeric:tabular-nums;padding-top:3px;}
+.cm-seg .tx{font-size:15px;line-height:1.75;color:var(--ink);}
+.cm-seg .tx mark,.cm-body mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;padding:0 1px;}
+.cm-body{border:1px solid var(--line);border-radius:var(--r-l);background:#fff;padding:18px 22px;font-size:15px;line-height:1.8;color:var(--ink);white-space:pre-wrap;}
+.cm-sum{font-size:14.5px;line-height:1.8;color:var(--ink);margin:2px 0 12px;}
+.cm-kw{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px;}
+.cm-kw span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);}
+.cm-kw span em{font-style:normal;color:var(--mute);font-weight:500;margin-left:4px;}
+.cm-qa{padding:10px 0;border-bottom:1px solid var(--line2);}
+.cm-qa .q{font-size:13.5px;font-weight:700;color:var(--ink);}
+.cm-qa .a{font-size:13.5px;color:var(--sub);line-height:1.7;margin-top:4px;}
+.st-key-ai_panel{position:sticky;top:1.2rem;}
+
+/* 첫 화면 데모 */
+.cm-demobox{max-width:440px;margin:26px 0 0 auto;background:var(--canvas);border:1px solid var(--line);border-radius:24px;padding:22px 20px 20px;display:flex;flex-direction:column;gap:10px;}
 .cm-s{opacity:0;animation-duration:20s;animation-iteration-count:infinite;animation-timing-function:ease-out;}
 .cm-s.s1{animation-name:cmS1}.cm-s.s2{animation-name:cmS2}.cm-s.s3{animation-name:cmS3}.cm-s.s4{animation-name:cmS4}.cm-s.s5{animation-name:cmS5}.cm-s.s6{animation-name:cmS6}
 @keyframes cmS1{0%{opacity:0;transform:translateY(10px)}3%,95%{opacity:1;transform:none}100%{opacity:0}}
@@ -352,29 +446,40 @@ div[data-testid="stChatInput"]>div:focus-within{border-color:var(--blue);}
 @keyframes cmS5{0%,54%{opacity:0;transform:translateY(10px)}57%,95%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes cmS6{0%,66%{opacity:0;transform:translateY(10px)}69%,95%{opacity:1;transform:none}100%{opacity:0}}
 .cm-s.me{display:flex;justify-content:flex-end;}
-.cm-s.me span{background:var(--blue);color:#fff;font-size:13.5px;font-weight:600;border-radius:18px 18px 4px 18px;padding:9px 14px;max-width:80%;}
+.cm-s.me span{background:var(--blue);color:#fff;font-size:13.5px;font-weight:550;border-radius:16px 16px 4px 16px;padding:9px 14px;max-width:80%;}
 .cm-s.mate{display:flex;gap:9px;align-items:flex-start;}
-.cm-s.mate img{width:34px;height:34px;border-radius:10px;flex:none;}
-.cm-s.mate .bub{background:#fff;color:var(--ink);font-size:13.5px;line-height:1.55;border-radius:4px 18px 18px 18px;padding:10px 14px;max-width:84%;}
-.cm-s .mini{margin-top:9px;border:1.5px solid var(--blue);border-radius:14px;padding:10px 12px;}
-.cm-s .mini b{display:block;font-size:14.5px;font-weight:800;margin:6px 0 1px;}
+.cm-s.mate img{width:30px;height:30px;border-radius:9px;flex:none;}
+.cm-s.mate .bub{background:#fff;color:var(--ink);font-size:13.5px;line-height:1.55;border-radius:4px 16px 16px 16px;padding:10px 14px;max-width:84%;border:1px solid var(--line);}
+.cm-s .mini{margin-top:9px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;}
+.cm-s .mini b{display:block;font-size:14.5px;font-weight:750;margin:6px 0 1px;}
 .cm-s .mini small{font-size:12px;color:var(--mute);}
-.cm-s .saved{margin-top:8px;display:table;font-size:11.5px;font-weight:700;color:var(--blue-deep);background:var(--blue-soft);border-radius:999px;padding:3px 10px;}
-.cm-s.cal{background:#fff;border-radius:18px;padding:11px 12px 12px;}
-.cm-s.cal .ok{font-size:12px;font-weight:750;color:#0B8A63;margin-bottom:8px;}
+.cm-s .saved{margin-top:8px;display:table;font-size:11.5px;font-weight:650;color:var(--blue-deep);background:var(--blue-soft);border-radius:6px;padding:3px 9px;}
+.cm-s.cal{background:#fff;border-radius:16px;padding:11px 12px 12px;border:1px solid var(--line);}
+.cm-s.cal .ok{font-size:12px;font-weight:700;color:var(--ok);margin-bottom:8px;}
 .cm-s.cal .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;}
 .cm-s.cal .d{text-align:center;min-height:62px;}
-.cm-s.cal .d small{display:block;font-size:10.5px;color:var(--mute);font-weight:650;}
+.cm-s.cal .d small{display:block;font-size:10.5px;color:var(--mute);font-weight:600;}
 .cm-s.cal .d b{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:50%;font-size:12.5px;color:var(--sub);margin-top:2px;}
-.cm-s.cal .d.on b{background:var(--blue);color:#fff;}
-.cm-s.cal .d i{display:block;font-style:normal;font-size:9.5px;font-weight:700;border-radius:6px;padding:2px 1px;margin-top:3px;white-space:nowrap;overflow:hidden;}
-.cm-s.al{background:#fff;border-left:6px solid var(--sun);border-radius:14px;padding:10px 14px;}
-.cm-s.al b{display:block;font-size:12.5px;font-weight:800;color:#8A6200;}
+.cm-s.cal .d.on b{background:var(--ink);color:#fff;}
+.cm-s.cal .d i{display:block;font-style:normal;font-size:9.5px;font-weight:650;border-radius:5px;padding:2px 1px;margin-top:3px;white-space:nowrap;overflow:hidden;}
+.cm-s.al{background:#fff;border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:12px;padding:10px 14px;}
+.cm-s.al b{display:block;font-size:12.5px;font-weight:750;color:#8A6200;}
 .cm-s.al span{font-size:13px;color:var(--ink);}
+.cm-feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0 22px;max-width:620px;}
+.cm-feat div{font-size:13px;color:var(--sub);line-height:1.55;border-top:2px solid var(--ink);padding-top:10px;}
+.cm-feat b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:3px;}
+
 @media (prefers-reduced-motion:reduce){.cm-s{animation:none;opacity:1;}}
-@media (max-width:760px){.cm-demobox{margin:18px auto 0;}}
-.cm-pts{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--ink);line-height:1.7;}
-@media (max-width:760px){.cm-week{grid-template-columns:repeat(2,minmax(0,1fr));}.cm-wk{min-height:78px;}.cm-wk .e{font-size:10px;padding:2px 4px;}.cm-wk .e>span{-webkit-line-clamp:1;}}
+@media (max-width:760px){
+[data-testid="stMain"] .block-container{padding:1.2rem 1rem 9rem;}
+.cm-h1{font-size:22px;}.cm-big{font-size:32px;}
+.cm-demobox{margin:18px auto 0;}
+.cm-week{grid-template-columns:repeat(2,minmax(0,1fr));}
+.cm-wk{min-height:78px;}.cm-wk .e{font-size:10px;padding:2px 4px;}.cm-wk .e>span{-webkit-line-clamp:1;}
+.cm-fh,.cm-fr{grid-template-columns:minmax(0,1fr) 84px;}.cm-fh>:nth-child(2),.cm-fr>:nth-child(2){display:none;}
+.cm-seg{grid-template-columns:50px minmax(0,1fr);padding:9px 12px 9px 8px;}
+.cm-feat{grid-template-columns:1fr;}
+}
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
@@ -1324,7 +1429,7 @@ events에 넣은 일정은 화면에 확인 카드로 따로 표시되고 사용
 강의자료를 붙여 넣거나 첨부하면 요약하고, 어려운 전공 용어를 쉬운 말로 풀어 준다.
 전공 용어나 개념을 설명했으면 그 용어를 terms 배열에 담는다. 화면의 '용어 노트'에 자동으로 저장된다.
 일상 낱말이나 이미 용어 노트에 있는 말은 담지 않는다. 한 번에 다섯 개까지만 담는다.
-사용자가 강의자료(슬라이드, 교안, 필기)를 첨부하거나 길게 붙여 넣었으면 material에 정리해 담는다. 화면의 '강의자료'에 자동으로 저장된다. 공지나 일정 안내는 강의자료가 아니다.
+사용자가 강의자료(슬라이드, 교안, 필기)를 첨부하거나 길게 붙여 넣었으면 material에 정리해 담는다. 화면의 '노트'에 자동으로 저장된다. 공지나 일정 안내는 강의자료가 아니다.
 과제나 시험을 도울 때는 아래 '저장된 강의자료'의 내용을 먼저 활용하고, 어느 자료에서 나온 내용인지 자료 이름을 말해 준다. 자료에 없는 내용을 자료에 있는 것처럼 말하지 않는다.
 
 [지금 상황]
@@ -1599,7 +1704,7 @@ def load_user():
             ss.stages.setdefault(n, True)
         ss.saved_sig = hashlib.md5(json.dumps({k: ss.get(k) for k in SAVE_KEYS}, sort_keys=True,
                                               ensure_ascii=False, default=str).encode()).hexdigest()
-        ss.page = "대화"
+        ss.page = "홈"
 
 
 def save_user():
@@ -1664,10 +1769,12 @@ def page_login():
     left, right = st.columns([5, 4], gap="large")
     with left:
         H(hero())
-        H('<h1 class="cm-h1">너의 하루를 챙기는<br><mark>가장 가까운 메이트</mark></h1>'
-          '<p class="cm-lead">일정 관리부터 학업의 완성까지, 언제나 함께하는 mate. '
-          '공지는 캡처하고 일정은 말로 알려 주세요. 캘린더는 알아서 채워지고, 과제를 시작할 땐 같이 해요. '
-          '로그인하면 다음에 들어와도 그대로 이어져요.</p>')
+        H('<h1 class="cm-big">강의는 노트로,<br>공지는 <span>캘린더로</span></h1>'
+          '<p class="cm-lead">강의를 녹음하면 스크립트와 요약이 남고, 공지를 캡처하면 마감이 캘린더에 들어가요. '
+          '마감 3일 전부터 먼저 알려 주고, 과제를 시작할 땐 그 노트를 펼쳐 같이 풀어요.</p>'
+          '<div class="cm-feat"><div><b>녹음하면 노트로</b>시간이 찍힌 스크립트, 요약, 전공 용어</div>'
+          '<div><b>캡처하면 일정으로</b>과목, 마감, 제출 방식을 찾아 등록</div>'
+          '<div><b>마감 전엔 같이</b>계획부터 초안 검토, 예상 문제까지</div></div>')
         a, b, _ = st.columns([2, 2, 2])
         a.button("Google로 로그인", type="primary", on_click=st.login, width="stretch")
         b.button("로그인 없이 둘러보기", on_click=enter_guest, width="stretch")
@@ -1685,7 +1792,9 @@ def init():
     ss.setdefault("onboarded", False)
     ss.setdefault("demo", False)
     ss.setdefault("ob_step", 1)
-    ss.setdefault("page", "대화")
+    ss.setdefault("page", "홈")
+    ss.setdefault("hub", "")
+    ss.setdefault("note_id", "")
     ss.setdefault("profile", {"name": "", "school": "", "major": "", "grade": "", "kind": "한국인 학생",
                               "nation": "", "lang": "한국어"})
     ss.setdefault("events", [])
@@ -1719,11 +1828,12 @@ def finish_onboarding(with_samples=False):
     ss.demo = bool(with_samples)
     rows = ss.tt_rows if ss.tt_rows is not None else SAMPLE_TIMETABLE
     ss.events = academic_events(ss.profile["school"]) + class_events(rows)
+    ss.messages, ss.candidates, ss.greeted, ss.notes, ss.materials = [], {}, "", [], []
     if with_samples:
         ss.events += sample_tasks()
-    ss.messages, ss.candidates, ss.greeted, ss.notes, ss.materials = [], {}, "", [], []
+        sample_materials()
     ss.onboarded = True
-    ss.page = "대화"
+    ss.page = "홈"
 
 
 def quick_start():
@@ -1750,8 +1860,8 @@ def page_onboarding():
     left, right = st.columns([5, 4], gap="large")
     with left:
         H(brand())
-        H('<h1 class="cm-h1">너의 하루를 챙기는<br><mark>가장 가까운 메이트</mark></h1>'
-          '<p class="cm-lead">LMS 공지, 단톡방, 강의계획서에 흩어진 과제와 시험을 대화 한 번으로 모으고, '
+        H('<h1 class="cm-big">강의는 노트로,<br>공지는 <span>캘린더로</span></h1>'
+          '<p class="cm-lead">강의 녹음과 자료는 스크립트·요약·용어 노트로, LMS 공지와 단톡방에 흩어진 과제는 캘린더로 모아요. '
           '마감 3일 전부터 챙겨 주고, 시작할 땐 같이 공부해요. 유학생에게는 전공 용어를 모국어로 풀어 줘요.</p>')
         labels = ["내 정보", "학사일정·시간표", "확인"]
         H('<ol class="cm-steps">' + "".join(
@@ -1990,8 +2100,8 @@ def page_chat():
         elif text:
             ask(text)
 
-    H('<h1 class="cm-h1">일정부터 과제까지 <mark>여기서 말로</mark></h1>'
-      '<p class="cm-lead">일정이 생기면 말하거나 공지 캡처를 올려 주세요. 과제를 시작할 때도 여기서 같이 해요.</p>')
+    H('<h1 class="cm-h1">AI 메이트</h1>'
+      '<p class="cm-lead">일정을 말하거나 공지 캡처를 올리면 캘린더에 넣고, 과제를 시작할 때는 노트를 참고해 같이 풀어요.</p>')
     f = focus_task()
     if f:
         a, b = st.columns([5, 1.2])
@@ -2023,8 +2133,8 @@ def page_chat():
         if ss.get("pending") is pending:
             ss.pending = None
         st.rerun()
-    H('<p class="cm-note" style="margin:14px 0 6px">이렇게 말해 보세요</p>')
-    a, b, c, d, _ = st.columns([1, 1, 1, 1, 1.6])
+    H('<p class="cm-note" style="margin:18px 0 6px">이렇게 말해 보세요</p>')
+    a, b, c, d, _ = st.columns([1, 1, 1, 1, 1.2])
     a.button("공지 캡처 올리기", on_click=ex_capture, width="stretch")
     b.button("말로 일정 등록", on_click=ex_text, width="stretch")
     c.button("과제 시작할래", on_click=ex_start, width="stretch")
@@ -2229,7 +2339,7 @@ def task_detail(e, where):
         for x in terms[:8]:
             st.markdown(f"**{x['ko']}**" + (f" ({x['tr']})" if x["tr"] else "") + (f": {x['summary']}" if x["summary"] else ""))
         if not mats and not terms:
-            st.caption("이 과목으로 모은 강의자료와 용어가 아직 없어요. 강의자료 메뉴에서 올리거나 대화에서 물어보면 여기에 모여요.")
+            st.caption("이 과목으로 모은 강의자료와 용어가 아직 없어요. 노트 메뉴에서 올리거나 대화에서 물어보면 여기에 모여요.")
 
 
 def event_editor(e, where):
@@ -2492,14 +2602,48 @@ def page_notes():
                 st.rerun()
 
 
-def add_material(title, course="", summary="", points=None, source=""):
-    title = str(title or "").strip()[:60] or "제목 없는 자료"
+def _segments(raw):
+    """AI가 준 스크립트 구간을 [["00:00", "문장"], ...] 형태로 다듬는다."""
+    out = []
+    for s in raw or []:
+        if isinstance(s, dict):
+            t, x = str(s.get("t") or s.get("time") or "").strip(), str(s.get("text") or s.get("s") or "").strip()
+        elif isinstance(s, (list, tuple)) and len(s) >= 2:
+            t, x = str(s[0]).strip(), str(s[1]).strip()
+        else:
+            continue
+        if x:
+            out.append([t[:8], x[:600]])
+    return out[:160]
+
+
+def add_material(title, course="", summary="", points=None, source="", kind="자료", transcript=None,
+                 body="", terms=None, length=""):
+    title = str(title or "").strip()[:60] or "제목 없는 노트"
     m = {"id": uid(), "title": title, "course": str(course or "").strip(),
          "summary": str(summary or "").strip()[:900],
          "points": [str(x).strip()[:200] for x in (points or []) if str(x).strip()][:8],
-         "source": str(source or "")[:80], "at": today().isoformat()}
+         "source": str(source or "")[:80], "at": today().isoformat(),
+         "kind": kind if kind in KINDS else "자료", "transcript": _segments(transcript),
+         "body": str(body or "").strip()[:20000], "terms": [str(t).strip()[:40] for t in (terms or []) if str(t).strip()][:12],
+         "length": str(length or "")[:12], "memo": "", "chat": [], "quiz": []}
     st.session_state.materials.insert(0, m)
     return m
+
+
+KINDS = {"녹음": ("🎙️", "#FFF4D6"), "자료": ("📄", "#EEF0FF"), "글": ("✏️", "#E8F6EF")}
+
+
+def mkind(m):
+    return m.get("kind") if m.get("kind") in KINDS else "자료"
+
+
+def get_material(mid):
+    return next((x for x in st.session_state.materials if x["id"] == mid), None)
+
+
+def open_note(mid):
+    go("노트보기", note_id=mid)
 
 
 def materials_for(course):
@@ -2545,10 +2689,13 @@ def save_material(res, course="", title="", source=""):
     c = course or str(res.get("course") or "").strip()
     if c and c not in names:
         c = find_course(c)[0] or c
-    m = add_material(title or res.get("title"), c, res.get("summary"), res.get("points"), source)
-    for tm in (res.get("terms") or [])[:6]:
-        if isinstance(tm, dict):
-            add_note(tm.get("ko"), tm.get("translated"), c, tm.get("summary"))
+    terms = [tm for tm in (res.get("terms") or [])[:8] if isinstance(tm, dict) and str(tm.get("ko") or "").strip()]
+    m = add_material(title or res.get("title"), c, res.get("summary"), res.get("points"), source,
+                     kind=res.get("kind") or ("녹음" if res.get("segments") else "자료"),
+                     transcript=res.get("segments"), body=res.get("body", ""),
+                     terms=[tm["ko"] for tm in terms], length=res.get("duration", ""))
+    for tm in terms:
+        add_note(tm.get("ko"), tm.get("translated"), c, tm.get("summary"))
     return m
 
 
@@ -2563,63 +2710,600 @@ def study_material(mid):
         st.session_state.page = "대화"
 
 
-def page_materials():
+AUDIO_TYPES = ["mp3", "m4a", "wav", "webm", "ogg", "aac", "flac"]
+AUDIO_MIME = {"mp3": "audio/mpeg", "m4a": "audio/mp4", "wav": "audio/wav", "webm": "audio/webm",
+              "ogg": "audio/ogg", "aac": "audio/aac", "flac": "audio/flac"}
+
+
+def audio_mime(name, given=""):
+    ext = str(name or "").rsplit(".", 1)[-1].lower()
+    return AUDIO_MIME.get(ext) or (given if str(given).startswith("audio/") else "audio/wav")
+
+
+def read_lecture(data, mime, course=""):
+    """강의 녹음을 받아 스크립트(시간 표시), 요약, 핵심, 용어를 만든다. (결과, 오류문구)"""
+    lang = st.session_state.profile.get("lang", "한국어")
+    k = LANGS.get(lang, "ko")
+    prompt = ("이것은 한국 대학 강의 녹음이다. 들리는 말을 그대로 받아 적고, 복습용 노트를 만들어 JSON 객체 하나로만 답하라. "
+              "들리지 않는 내용은 지어내지 않는다. 키: "
+              '"title"(강의 주제, 30자 이내), '
+              f'"course"(다음 수강 과목 중 해당하는 이름 그대로: {", ".join(courses()) or "없음"}. 모르면 ""), '
+              '"duration"(녹음 길이 "MM:SS"), '
+              '"segments"(받아 적은 스크립트. 15~40초 분량의 말 덩어리마다 {"t":"MM:SS"(그 덩어리가 시작하는 시각), "text":"받아 적은 문장"}. '
+              '말버릇과 반복은 덜어내되 내용은 바꾸지 않는다. 최대 150개), '
+              f'"summary"({lang}로 서너 문장 요약), "points"({lang}로 시험에 나올 만한 핵심 3~6개, 각 한 문장), '
+              '"terms"(강의에 나온 전공 용어 최대 8개. 각 항목은 "ko"(한국어 용어), '
+              f'"translated"({"영어 원어" if k == "ko" else lang + " 번역어"}), "summary"({lang}로 한 문장 뜻풀이)). '
+              "교수가 '시험에 나온다', '중요하다'고 강조한 내용은 points에 꼭 넣는다."
+              + (f" 사용자가 고른 과목은 {course}이다." if course else ""))
+    body = {"contents": [{"parts": [
+        {"inline_data": {"mime_type": mime or "audio/wav", "data": base64.b64encode(data).decode()}},
+        {"text": prompt}]}],
+        "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"}}
+    out, err = gemini_text(body, budget=170)
+    if err:
+        return None, err
+    res = _loose_json(out)
+    if isinstance(res, list):
+        res = next((x for x in res if isinstance(x, dict)), None)
+    if not isinstance(res, dict) or not (res.get("segments") or res.get("summary")):
+        return None, "녹음에서 말소리를 찾지 못했어요. 강의 소리가 잘 들리는 파일인지 확인해 주세요."
+    res["kind"] = "녹음"
+    return res, ""
+
+
+def sample_lecture():
+    """AI 키가 없을 때 보여 줄 예시 강의 녹음 노트."""
+    seg = [
+        ("00:00", "자, 지난주에 유통경로의 구조를 봤죠. 오늘은 경로 구성원들 사이에서 생기는 문제, 경로 갈등을 다룹니다."),
+        ("00:21", "경로 갈등은 경로 구성원끼리 목표나 역할이 어긋나서 생기는 마찰이에요. 제조업체와 대리점, 본사와 가맹점 사이에서 자주 생기죠."),
+        ("00:48", "예를 들어 한 화장품 브랜드가 자사 온라인몰에서 대리점보다 싸게 팔기 시작하면, 대리점 입장에서는 손님을 뺏기는 거예요. 이게 대표적인 수직적 갈등입니다."),
+        ("01:19", "같은 단계에 있는 구성원끼리, 예를 들어 대리점과 대리점이 지역을 두고 다투는 건 수평적 갈등이라고 부릅니다. 이 두 가지 구분은 시험에 꼭 나와요."),
+        ("01:52", "갈등이 왜 생기느냐. 크게 세 가지예요. 목표가 다르거나, 영역이 겹치거나, 같은 상황을 서로 다르게 인식할 때."),
+        ("02:20", "그럼 어떻게 줄이느냐. 첫 번째 방법이 수직적 마케팅 시스템, VMS예요. 생산자, 도매상, 소매상이 하나의 체계처럼 움직이게 만드는 거죠."),
+        ("02:51", "VMS는 다시 기업형, 계약형, 관리형으로 나뉘어요. 프랜차이즈가 계약형의 대표 사례입니다."),
+        ("03:18", "두 번째는 요즘 많이 쓰는 옴니채널 전략이에요. 온라인과 오프라인을 경쟁 관계로 두지 않고, 하나의 경험으로 연결하는 겁니다."),
+        ("03:47", "예를 들면 온라인에서 주문하고 가까운 매장에서 찾아가게 하면, 매장도 매출을 나눠 갖게 되니까 갈등이 줄어들죠."),
+        ("04:15", "다음 주 중간보고서는 국내 기업 하나를 골라서, 어떤 갈등이 있었고 어떻게 해결했는지 분석해 오면 됩니다. 오늘 배운 수직적, 수평적 구분을 꼭 써 주세요."),
+    ]
+    return {"kind": "녹음", "title": "9주차 경로 갈등과 해결 전략", "course": "유통경로관리", "duration": "04:38",
+            "segments": [{"t": t, "text": x} for t, x in seg],
+            "summary": "경로 갈등은 경로 구성원 사이에서 목표·영역·인식이 어긋나 생기는 마찰이다. "
+                       "같은 단계 사이의 수평적 갈등과 다른 단계 사이의 수직적 갈등으로 나뉜다. "
+                       "해결 방법으로 수직적 마케팅 시스템(VMS)과 옴니채널 전략을 다뤘다.",
+            "points": ["수직적 갈등과 수평적 갈등의 구분은 시험에 꼭 나온다고 강조함",
+                       "갈등의 원인: 목표 불일치, 영역 중복, 인식 차이",
+                       "VMS는 기업형·계약형·관리형으로 나뉘고, 프랜차이즈는 계약형",
+                       "옴니채널은 온·오프라인을 하나의 경험으로 연결해 갈등을 줄인다",
+                       "중간보고서: 국내 기업 하나의 갈등 사례와 해결 방식을 분석"],
+            "terms": [{"ko": "경로 갈등", "translated": "Channel conflict", "summary": "경로 구성원끼리 목표나 역할이 어긋나 생기는 마찰."},
+                      {"ko": "수직적 마케팅 시스템", "translated": "Vertical marketing system (VMS)", "summary": "생산자·도매상·소매상이 하나의 체계처럼 통합되어 움직이는 경로 구조."},
+                      {"ko": "옴니채널", "translated": "Omnichannel", "summary": "온·오프라인 채널을 하나로 연결해 같은 경험을 주는 전략."}]}
+
+
+def sample_materials():
+    """예시 프로필로 둘러볼 때 노트 화면이 비어 보이지 않게 넣는 예시 노트."""
+    ss = st.session_state
+    lec = sample_lecture()
+    save_material(lec, lec["course"], lec["title"], "9주차_강의녹음.m4a")
+    m = save_material({"title": "관여도와 구매 의사결정", "course": "소비자행동론",
+                       "summary": "관여도는 소비자가 제품이나 구매에 느끼는 개인적 중요성의 정도다. "
+                                  "고관여 구매는 정보 탐색과 대안 평가가 길고, 저관여 구매는 습관이나 단서에 기대는 경향이 있다. "
+                                  "구매 후 인지 부조화를 줄이려는 행동도 고관여 구매에서 더 크게 나타난다.",
+                       "points": ["관여도에 따라 의사결정 단계의 깊이가 달라진다", "고려상표군은 실제로 비교하는 브랜드 묶음",
+                                  "구매 후 인지 부조화는 고관여·고가 제품에서 크다"],
+                       "terms": [{"ko": "관여도", "translated": "Involvement", "summary": "구매 결정에 느끼는 개인적 중요성과 관심의 정도."},
+                                 {"ko": "고려상표군", "translated": "Consideration set", "summary": "구매할 때 실제로 비교하는 브랜드 묶음."},
+                                 {"ko": "인지 부조화", "translated": "Cognitive dissonance", "summary": "구매 후 선택이 옳았는지 불안해하는 심리적 불편함."}]},
+                      "소비자행동론", "", "7주차_강의자료.pdf")
+    m["at"] = (today() - timedelta(days=6)).isoformat()
+    w = add_material("설문 문항 만들 때 주의할 점", "마케팅조사론",
+                     "한 문항에 두 가지를 묻지 않기, 유도 질문 피하기, 리커트 척도 단계 통일하기.",
+                     ["이중 질문(double-barreled) 피하기", "척도는 5점 또는 7점으로 통일"], "직접 쓴 필기", kind="글",
+                     body="설문 문항 체크리스트\n\n1. 한 문항에 한 가지만 묻는다.\n2. '~하지 않습니까?' 같은 유도 질문을 피한다.\n"
+                          "3. 리커트 척도는 5점 또는 7점으로 통일한다.\n4. 민감한 질문은 뒤쪽에 둔다.",
+                     terms=["리커트 척도", "타당도", "신뢰도"])
+    w["at"] = (today() - timedelta(days=2)).isoformat()
+    ss.materials.sort(key=lambda x: x["at"], reverse=True)
+
+
+# ── 노트 화면 공용 ───────────────────────────────────────
+def note_terms(m):
+    """노트에 딸린 용어: 저장된 용어 이름 → (번역어, 뜻)."""
+    k = lang_key()
+    out = []
+    for ko in m.get("terms") or []:
+        _, g = glossary_entry(ko)
+        if g:
+            out.append((ko, g["t"]["en"] if k == "ko" else g["t"][k], g["d"][k]))
+            continue
+        n = next((x for x in st.session_state.notes if x["ko"].replace(" ", "") == ko.replace(" ", "")), None)
+        out.append((ko, n["tr"] if n else "", n["summary"] if n else ""))
+    return out
+
+
+def highlight(text, words):
+    t = esc(text)
+    for w in sorted({w for w in words if w}, key=len, reverse=True):
+        t = t.replace(esc(w), f"<mark>{esc(w)}</mark>")
+    return t
+
+
+def note_text(m):
+    if m.get("transcript"):
+        return "\n".join(f"[{t}] {x}" for t, x in m["transcript"])
+    return m.get("body") or m.get("summary", "")
+
+
+def note_export(m):
+    lines = [m["title"], f'{m.get("course") or "과목 미지정"} · {m["at"]} · {m.get("source", "")}', "",
+             "[요약]", m.get("summary", ""), "", "[핵심]"] + [f"- {p}" for p in m.get("points", [])]
+    terms = note_terms(m)
+    if terms:
+        lines += ["", "[키워드]"] + [f"- {ko}" + (f" ({tr})" if tr else "") + (f": {d}" if d else "") for ko, tr, d in terms]
+    if m.get("memo"):
+        lines += ["", "[내 메모]", m["memo"]]
+    body = note_text(m)
+    if body and body != m.get("summary"):
+        lines += ["", "[스크립트]" if m.get("transcript") else "[원문]", body]
+    return "\n".join(lines)
+
+
+def note_answer(m, q):
+    """노트 내용만 근거로 질문에 답한다. AI가 없으면 스크립트에서 관련 구간을 찾아 보여 준다."""
+    if ai_ready():
+        lang = st.session_state.profile.get("lang", "한국어")
+        prompt = (f"너는 대학생의 복습을 돕는 mate다. 아래 노트 내용만 근거로 {lang}로 짧고 정확하게 답한다. "
+                  "노트에 없는 내용이면 노트에는 없다고 먼저 말하고, 일반적인 설명을 덧붙일 때는 그렇다고 밝힌다. "
+                  "스크립트에서 근거가 된 부분이 있으면 끝에 시각을 [MM:SS] 형태로 적는다. 제목 기호(#)와 표는 쓰지 않는다.\n\n"
+                  f"[노트 제목] {m['title']} ({m.get('course') or '과목 미지정'})\n[요약] {m.get('summary', '')}\n"
+                  "[핵심] " + " / ".join(m.get("points", [])) + f"\n[본문]\n{note_text(m)[:24000]}\n\n[질문] {q}")
+        text, err = gemini_text({"contents": [{"parts": [{"text": prompt}]}],
+                                 "generationConfig": {"temperature": 0.3}}, budget=45)
+        if text:
+            return text
+        return f"AI 답변을 받지 못했어요. {err}"
+    words = [w for w in re.findall(r"[가-힣A-Za-z]{2,}", q) if w not in ("무엇", "뭐야", "설명", "알려", "어떻게", "정리")]
+    stems = [w[:-1] if len(w) > 2 and w[-1] in "은는이가을를에의도" else w for w in words]
+    hits = []
+    for t, x in (m.get("transcript") or [[None, s] for s in re.split(r"\n+", m.get("body") or m.get("summary", "")) if s.strip()]):
+        score = sum(1 for w in stems if w in x)
+        if score:
+            hits.append((score, t, x))
+    hits.sort(key=lambda h: -h[0])
+    if not hits:
+        return "노트에서 관련된 내용을 찾지 못했어요. 다른 낱말로 물어보거나, AI 키를 연결하면 더 자세히 답할 수 있어요."
+    return "노트에서 찾은 부분이에요.\n\n" + "\n".join(
+        f"- {('[' + t + '] ') if t else ''}{x}" for _, t, x in hits[:3])
+
+
+def note_quiz(m):
+    """AI로 예상 문제를 만든다. [{"q":..., "a":...}]"""
+    lang = st.session_state.profile.get("lang", "한국어")
+    prompt = (f"아래 강의 노트로 대학 시험 대비 예상 문제 4개를 {lang}로 만들어 JSON 배열로만 답하라. "
+              '각 항목: "q"(문제, 서술형 또는 단답형), "a"(모범 답안 두세 문장), "t"(근거가 된 스크립트 시각 "MM:SS", 없으면 ""). '
+              "노트에 없는 내용은 내지 않는다.\n\n" f"[제목] {m['title']}\n[요약] {m.get('summary', '')}\n"
+              "[핵심] " + " / ".join(m.get("points", [])) + f"\n[본문]\n{note_text(m)[:20000]}")
+    text, err = gemini_text({"contents": [{"parts": [{"text": prompt}]}],
+                             "generationConfig": {"temperature": 0.4, "responseMimeType": "application/json"}}, budget=60)
+    if err:
+        return None, err
+    out = _loose_json(text)
+    if isinstance(out, dict):
+        out = next((v for v in out.values() if isinstance(v, list)), [])
+    qs = [{"q": str(x.get("q", "")).strip(), "a": str(x.get("a", "")).strip(), "t": str(x.get("t", "")).strip()}
+          for x in out or [] if isinstance(x, dict) and x.get("q")]
+    return (qs[:6], "") if qs else (None, "문제를 만들지 못했어요. 한 번 더 눌러 주세요.")
+
+
+def file_row(m, extra=""):
+    icon, bg = KINDS[mkind(m)]
+    sub = m.get("summary", "")[:70]
+    length = m.get("length") or ""
+    return (f'<div class="nm"><div class="ic" style="background:{bg}">{icon}</div><div style="min-width:0">'
+            f'<b>{esc(m["title"])}</b><small>{esc(sub)}</small></div></div>'
+            f'<div>{cchip(m["course"]) if m.get("course") else "<span class=cm-note>과목 미지정</span>"}</div>'
+            f'<div>{esc(m["at"][5:].replace("-", "."))}{(" · " + esc(length)) if length else ""}{extra}</div>')
+
+
+def note_list(rows, key):
+    """다글로식 파일 목록. 행마다 열기 버튼을 둔다."""
+    with st.container(key=f"ft_{key}"):
+        H('<div class="cm-fh"><div>이름</div><div>과목</div><div>만든 날</div></div>')
+        for m in rows:
+            a, b = st.columns([12, 1.5], vertical_alignment="center", gap="small")
+            a.markdown(f'<div class="cm-fr">{file_row(m)}</div>', unsafe_allow_html=True)
+            b.button("열기", key=f"{key}_{m['id']}", on_click=open_note, args=(m["id"],), width="stretch")
+
+
+# ── 새로 만들기: 녹음·자료·공지·말 ───────────────────────────
+HUB = [("녹음", "🎙️", "#FFF4D6", "강의 녹음", "녹음 파일을 올리거나 바로 녹음하면 스크립트와 요약을 만들어요."),
+       ("자료", "📄", "#EEF0FF", "강의자료·필기", "PDF, 슬라이드 캡처, 필기를 핵심과 용어로 정리해요."),
+       ("공지", "📌", "#FDECEC", "공지 캡처", "과제 공지를 올리면 마감일을 찾아 캘린더에 넣어요."),
+       ("말", "💬", "#E8F6EF", "말로 일정 등록", "“금요일까지 보고서”처럼 말하면 일정이 돼요.")]
+
+
+def pick_hub(k):
+    if k == "말":
+        go("대화")
+        return
+    st.session_state.hub = "" if st.session_state.get("hub") == k else k
+
+
+def finish_note(res, course, title, source):
+    m = save_material(res, course, title, source)
+    st.session_state.hub = ""
+    st.session_state.hub_ver = st.session_state.get("hub_ver", 0) + 1
+    open_note(m["id"])
+    st.rerun()
+
+
+def hub_panel():
+    ss = st.session_state
+    kind = ss.get("hub", "")
+    v = ss.get("hub_ver", 0)
+    if not kind:
+        return
+    with st.container(border=True):
+        opts = ["자동으로 찾기"] + courses()
+        if kind == "녹음":
+            H('<div class="cm-h2">강의 녹음으로 노트 만들기</div>')
+            t1, t2 = st.tabs(["파일 올리기", "지금 녹음하기"])
+            with t1:
+                up = st.file_uploader("녹음 파일", type=AUDIO_TYPES, key=f"au_up_{v}", label_visibility="collapsed")
+            with t2:
+                rec = st.audio_input("마이크로 녹음", key=f"au_rec_{v}", label_visibility="collapsed")
+                H('<p class="cm-note">녹음 버튼을 누르고, 끝나면 정지 버튼을 누르세요. 수업 녹음은 교수님 허락을 받고 해 주세요.</p>')
+            src = up or rec
+            a, b = st.columns(2)
+            course = a.selectbox("과목", opts, key=f"au_co_{v}")
+            title = b.text_input("노트 이름 (비우면 자동)", key=f"au_ti_{v}", placeholder="예: 9주차 경로 갈등")
+            course = "" if course == "자동으로 찾기" else course
+            if st.button("스크립트와 요약 만들기", type="primary", key="au_go"):
+                if src is None and ai_ready():
+                    st.warning("녹음 파일을 올리거나 바로 녹음해 주세요.")
+                elif src is not None and len(src.getvalue()) > 19_000_000:
+                    st.warning("파일이 19MB를 넘어요. 강의를 30분 정도씩 나눠서 올려 주세요.")
+                elif ai_ready():
+                    name = getattr(src, "name", "") or "바로 녹음.wav"
+                    with st.spinner("녹음을 듣고 받아 적고 있어요. 길이에 따라 1~2분 걸려요."):
+                        res, err = read_lecture(src.getvalue(), audio_mime(name, getattr(src, "type", "")), course)
+                    if err:
+                        st.warning(err)
+                    else:
+                        finish_note(res, course, title.strip(), name)
+                else:
+                    res = sample_lecture()
+                    res["title"] = title.strip() or res["title"]
+                    ss.demo_note = True
+                    finish_note(res, course or res["course"], "", (getattr(src, "name", "") if src else "") or "예시 강의 녹음")
+            if not ai_ready():
+                H('<p class="cm-note">AI 키가 연결되지 않아 녹음을 실제로 듣지는 못해요. 버튼을 누르면 예시 강의로 결과 화면을 보여 드려요.</p>')
+        elif kind == "자료":
+            H('<div class="cm-h2">강의자료·필기로 노트 만들기</div>')
+            up = st.file_uploader("강의자료 파일 (PDF, 이미지)", type=["pdf", "png", "jpg", "jpeg"], key=f"mt_up_{v}")
+            text = st.text_area("또는 내용을 붙여 넣기", height=110, key=f"mt_tx_{v}",
+                                placeholder="강의 슬라이드나 필기 내용을 붙여 넣어도 돼요.")
+            a, b = st.columns(2)
+            course = a.selectbox("과목", opts, key=f"mt_co_{v}")
+            title = b.text_input("노트 이름 (비우면 자동)", key=f"mt_ti_{v}", placeholder="예: 7주차 관여도")
+            course = "" if course == "자동으로 찾기" else course
+            if st.button("요약하고 저장", type="primary", key="mt_go"):
+                if up is None and not text.strip():
+                    st.warning("파일을 올리거나 내용을 붙여 넣어 주세요.")
+                elif up is not None and len(up.getvalue()) > 15_000_000:
+                    st.warning("파일이 15MB를 넘어요. 더 작은 파일로 올려 주세요.")
+                elif ai_ready():
+                    with st.spinner("자료를 읽고 정리하고 있어요"):
+                        res, err = read_material(up.getvalue() if up is not None else None,
+                                                 (getattr(up, "type", "") or "application/pdf") if up is not None else "",
+                                                 text, course)
+                    if err:
+                        st.warning(err)
+                    else:
+                        res["kind"] = "자료" if up is not None else "글"
+                        res["body"] = text.strip()
+                        finish_note(res, course, title.strip(), up.name if up is not None else "붙여 넣은 글")
+                elif text.strip():
+                    m = add_material(title.strip() or text.strip()[:24], course, text.strip()[:300], [], "붙여 넣은 글",
+                                     kind="글", body=text.strip())
+                    ss.hub, ss.hub_ver = "", v + 1
+                    open_note(m["id"])
+                    st.rerun()
+                else:
+                    st.warning("AI 키가 연결되지 않아 파일을 읽을 수 없어요. 내용을 붙여 넣으면 그대로 저장해 드려요.")
+        elif kind == "공지":
+            H('<div class="cm-h2">공지 캡처로 일정 등록</div>')
+            up = st.file_uploader("공지 캡처 (이미지, PDF)", type=["png", "jpg", "jpeg", "pdf"], key=f"nt_up_{v}",
+                                  label_visibility="collapsed")
+            a, b, _ = st.columns([1.3, 1.3, 3])
+            if a.button("일정 찾기", type="primary", key="nt_go", width="stretch"):
+                ss.hub, ss.hub_ver = "", v + 1
+                if up is not None:
+                    say("user", f"첨부: {up.name}")
+                    ss.pending = {"text": "", "file": {"data": up.getvalue(), "mime": getattr(up, "type", "") or "image/png",
+                                                       "name": up.name}}
+                else:
+                    ask("이 공지 캡처 등록해 줘", sample=True)
+                go("대화")
+                st.rerun()
+            H('<p class="cm-note">파일 없이 누르면 예시 공지로 보여 드려요. 찾은 일정은 AI 메이트 화면에서 확인한 뒤 등록돼요.</p>')
+
+
+def page_home():
+    ss = st.session_state
+    p = ss.profile
+    t = today()
+    h = now().hour
+    hello = "좋은 아침이에요" if h < 11 else ("좋은 오후예요" if h < 18 else "좋은 저녁이에요")
+    H(f'<div class="cm-crumb">{t.month}월 {t.day}일 {DAYS[t.weekday()]}요일</div>'
+      f'<h1 class="cm-h1">{hello}, {esc(p["name"])}님</h1>')
+    q = st.text_input("검색", placeholder="노트, 스크립트, 일정, 용어를 한 번에 찾아요", key="home_q",
+                      label_visibility="collapsed", icon=":material/search:")
+    if q.strip():
+        home_search(q.strip())
+        return
+    todo = [e for e in todo_items() if e["status"] != "완료" and (dparse(e["date"]) - t).days >= 0]
+    cls = [e for e in events_on(t) if e["category"] == "수업"]
+    H(f'<div class="cm-stat"><div><b>{len(cls)}</b>오늘 수업</div><div><b>{len(alerts())}</b>챙길 마감</div>'
+      f'<div><b>{len(ss.materials)}</b>노트</div><div><b>{len(ss.notes)}</b>모은 용어</div></div>')
+
+    with st.container(key="hub"):
+        H('<div class="cm-hubhd"><h3>무엇을 기록할까요?</h3><p>녹음, 자료, 공지, 말 무엇이든 올리면 노트와 일정으로 정리해요.</p></div>')
+        cols = st.columns(4, gap="small")
+        for col, (k, icon, bg, name, desc) in zip(cols, HUB):
+            with col.container(border=True, key=f"src_{k}"):
+                H(f'<div class="cm-src"><div class="ic" style="background:{bg}">{icon}</div>'
+                  f'<div><b>{name}</b><span>{desc}</span></div></div>')
+                on = ss.get("hub") == k
+                st.button("닫기" if on else ("대화 열기" if k == "말" else "시작하기"), key=f"hub_{k}",
+                          on_click=pick_hub, args=(k,), type="primary" if on else "secondary", width="stretch")
+        hub_panel()
+
+    st.write("")
+    left, right = st.columns([7, 4.2], gap="large")
+    with left:
+        a, b = st.columns([4, 1.2], vertical_alignment="center")
+        a.markdown(f'<div class="cm-h2">최근 노트 <em>{len(ss.materials)}</em></div>', unsafe_allow_html=True)
+        b.button("전체 보기", key="all_notes", on_click=go, args=("노트",), type="tertiary", width="stretch")
+        if ss.materials:
+            note_list(ss.materials[:5], "hn")
+        else:
+            cheer("아직 노트가 없어요", "위에서 강의 녹음이나 자료를 올리면 여기에 쌓여요.")
+    with right:
+        a, b = st.columns([4, 1.4], vertical_alignment="center")
+        a.markdown('<div class="cm-h2">다가오는 마감</div>', unsafe_allow_html=True)
+        b.button("과제 보기", key="all_tasks", on_click=go, args=("과제·시험",), type="tertiary", width="stretch")
+        if not todo:
+            H('<div class="cm-empty">남은 과제나 시험이 없어요.</div>')
+        rows = ""
+        for e in todo[:5]:
+            d = dparse(e["date"])
+            n = (d - t).days
+            bg, fg = ev_color(e)
+            rows += (f'<div class="cm-row"><div class="bar" style="background:{fg}"></div><div style="flex:1;min-width:0">'
+                     f'<div class="b">{ICON.get(e["category"], "")} {esc(label(e))}</div>'
+                     f'<div class="s">{fmt_date(d)} {esc(tlabel(e))} · {esc(e["status"])}</div></div>'
+                     f'<span class="cm-dday {"hot" if n <= 1 else ""}">{dday(d)}</span></div>')
+        H(rows)
+        st.write("")
+        H('<div class="cm-h2">오늘 일정</div>')
+        items = events_on(t)
+        H("".join(day_row(e) for e in items) if items else '<div class="cm-empty">오늘은 등록된 일정이 없어요.</div>')
+
+
+def home_search(q):
+    ss = st.session_state
+    ql = q.lower()
+    mats = [m for m in ss.materials if ql in (m["title"] + m.get("summary", "") + note_text(m) + " ".join(m.get("terms", []))).lower()]
+    evs = [e for e in ss.events if not e["weekly"] and ql in (e["title"] + e["course"] + e["details"]).lower()]
+    terms = [n for n in ss.notes if ql in (n["ko"] + n["tr"] + n["summary"]).lower()]
+    if not (mats or evs or terms):
+        cheer(f"‘{q}’에 맞는 결과가 없어요", "다른 낱말로 찾아보거나, AI 메이트에게 물어보세요.")
+        return
+    if mats:
+        H(f'<div class="cm-h2" style="margin-top:8px">노트 <em>{len(mats)}</em></div>')
+        note_list(mats[:8], "sq")
+        for m in mats[:3]:
+            hit = next((f"[{t}] {x}" for t, x in m.get("transcript") or [] if ql in x.lower()), "")
+            if hit:
+                H(f'<p class="cm-note" style="margin:2px 0 0 6px">{esc(m["title"])}: {highlight(hit[:160], [q])}</p>')
+    if evs:
+        H(f'<div class="cm-h2" style="margin-top:20px">일정 <em>{len(evs)}</em></div>' + "".join(day_row(e) for e in evs[:8]))
+    if terms:
+        H(f'<div class="cm-h2" style="margin-top:20px">용어 <em>{len(terms)}</em></div>' + "".join(
+            f'<div class="cm-term"><span class="b">{esc(n["ko"])}</span><span class="o">{esc(n["tr"])}</span>'
+            f'<p>{esc(n["summary"])}</p></div>' for n in terms[:6]))
+
+
+def page_library():
     ss = st.session_state
     mats = ss.materials
-    H(f'<h1 class="cm-h1">강의자료 <mark>{len(mats)}개</mark></h1>'
-      '<p class="cm-lead">강의자료를 올리면 요약과 핵심, 전공 용어를 뽑아 과목별로 모아 둬요. '
-      '과제나 시험 공부를 할 때 AI가 이 내용을 참고해요. 원본 파일은 보관하지 않아요.</p>')
-    with st.expander("자료 추가하기", expanded=not mats):
-        up = st.file_uploader("강의자료 파일 (PDF, 이미지)", type=["pdf", "png", "jpg", "jpeg"], key=f"mat_up_{ss.get('mat_ver', 0)}")
-        text = st.text_area("또는 내용을 붙여 넣기", height=110, key=f"mat_tx_{ss.get('mat_ver', 0)}",
-                            placeholder="강의 슬라이드나 필기 내용을 붙여 넣어도 돼요.")
-        a, b = st.columns(2)
-        opts = ["자동으로 찾기"] + courses()
-        course = a.selectbox("과목", opts, key=f"mat_co_{ss.get('mat_ver', 0)}")
-        title = b.text_input("자료 이름 (비우면 자동)", key=f"mat_ti_{ss.get('mat_ver', 0)}", placeholder="예: 9주차 경로 갈등")
-        course = "" if course == "자동으로 찾기" else course
-        if st.button("정리해서 저장", type="primary"):
-            if up is None and not text.strip():
-                st.warning("파일을 올리거나 내용을 붙여 넣어 주세요.")
-            elif up is not None and len(up.getvalue()) > 15_000_000:
-                st.warning("파일이 너무 커요. 15MB보다 작은 파일로 올려 주세요.")
-            elif ai_ready():
-                with st.spinner("자료를 읽고 정리하고 있어요"):
-                    res, err = read_material(up.getvalue() if up is not None else None,
-                                             (getattr(up, "type", "") or "application/pdf") if up is not None else "",
-                                             text, course)
-                if err:
-                    st.warning(err)
-                else:
-                    save_material(res, course, title.strip(), up.name if up is not None else "붙여 넣은 글")
-                    ss.mat_ver = ss.get("mat_ver", 0) + 1
-                    st.rerun()
-            elif text.strip():
-                add_material(title.strip() or text.strip()[:24], course, text.strip(), [], "붙여 넣은 글")
-                ss.mat_ver = ss.get("mat_ver", 0) + 1
-                st.rerun()
-            else:
-                st.warning("AI 키가 연결되지 않아 파일을 읽을 수 없어요. 내용을 붙여 넣으면 그대로 저장해 드려요.")
-    if not mats:
-        cheer("아직 저장한 자료가 없어요", "위에서 파일을 올리거나, 대화에 자료를 첨부해도 여기에 모여요.")
-        return
+    H(f'<h1 class="cm-h1">노트</h1><p class="cm-lead">강의 녹음, 강의자료, 필기가 과목별로 모여요. '
+      'AI 메이트가 과제와 시험을 도울 때 이 노트를 먼저 참고해요.</p>')
+    a, b, c = st.columns([3.2, 2, 1.4], vertical_alignment="bottom")
+    q = a.text_input("찾기", placeholder="제목, 내용, 스크립트로 찾기", key="lib_q", icon=":material/search:",
+                     label_visibility="collapsed")
+    kind = b.segmented_control("종류", ["전체", "녹음", "자료", "글"], default="전체", key="lib_kind",
+                               label_visibility="collapsed") or "전체"
+    c.button("새 노트", icon=":material/add:", type="primary", on_click=go, args=("홈",), kwargs={"hub": "녹음"},
+             width="stretch")
     groups = []
     for m in mats:
         g = m["course"] or "과목 미지정"
         if g not in groups:
             groups.append(g)
-    for g in groups:
-        rows = [m for m in mats if (m["course"] or "과목 미지정") == g]
-        H(f'<div class="cm-h2" style="margin-top:20px">{cchip(g) or esc(g)} <span class="cm-note">{len(rows)}개</span></div>')
-        for m in rows:
-            pts = "".join(f"<li>{esc(p)}</li>" for p in m["points"])
-            H(f'<div class="cm-term"><span class="b">{esc(m["title"])}</span>'
-              f'<span class="cm-note" style="margin-left:8px">{esc(m["at"])} · {esc(m["source"])}</span>'
-              f'<p>{esc(m["summary"])}</p>' + (f'<ul class="cm-pts">{pts}</ul>' if pts else "") + "</div>")
-            a, b, _ = st.columns([2, 1, 5])
-            if ai_ready():
-                a.button("이 자료로 공부하기", key="ms_" + m["id"], on_click=study_material, args=(m["id"],), width="stretch")
-            b.button("삭제", key="md_" + m["id"], on_click=del_material, args=(m["id"],), width="stretch")
+    for n in courses():
+        if n not in groups:
+            groups.append(n)
+    if ss.get("lib_course") not in ["전체"] + groups:
+        ss.lib_course = "전체"
+    pick = st.pills("과목", ["전체"] + groups, key="lib_course", label_visibility="collapsed") or "전체"
+    rows = [m for m in mats
+            if (pick == "전체" or (m["course"] or "과목 미지정") == pick)
+            and (kind == "전체" or mkind(m) == kind)
+            and (not q.strip() or q.strip().lower() in (m["title"] + m.get("summary", "") + note_text(m)).lower())]
+    st.write("")
+    if not mats:
+        cheer("아직 저장한 노트가 없어요", "홈에서 강의 녹음이나 자료를 올리거나, AI 메이트 대화에 자료를 첨부해도 여기에 모여요.")
+        return
+    if not rows:
+        H('<div class="cm-empty">조건에 맞는 노트가 없어요.</div>')
+        return
+    note_list(rows, "ln")
+
+
+def del_material_go(mid):
+    del_material(mid)
+    go("노트")
+
+
+def ask_note(mid):
+    ss = st.session_state
+    m = get_material(mid)
+    q = str(ss.get(f"nq_{mid}") or "").strip()
+    if not m or not q:
+        return
+    m.setdefault("chat", []).append({"q": q, "a": note_answer(m, q)})
+    m["chat"] = m["chat"][-12:]
+    ss[f"nq_{mid}"] = ""
+
+
+def page_note():
+    ss = st.session_state
+    m = get_material(ss.get("note_id") or "")
+    if not m:
+        go("노트")
+        st.rerun()
+    kind = mkind(m)
+    icon, _ = KINDS[kind]
+    terms = note_terms(m)
+    H(f'<div class="cm-crumb">노트 <span>›</span> <b>{esc(m["course"] or "과목 미지정")}</b></div>'
+      f'<h1 class="cm-h1">{esc(m["title"])}</h1>')
+    meta = [f'<span class="cm-chip">{icon} {kind}</span>', cchip(m["course"]) if m.get("course") else "",
+            f'<span>{esc(m["at"])}</span>']
+    if m.get("length"):
+        meta.append(f'<span>길이 {esc(m["length"])}</span>')
+    if m.get("source"):
+        meta.append(f'<span>{esc(m["source"])}</span>')
+    H('<div class="cm-meta">' + " ".join(x for x in meta if x) + "</div>")
+    if ss.pop("demo_note", False):
+        st.info("AI 키가 없어서 예시 강의 녹음으로 만든 노트예요. 키를 연결하면 올린 녹음을 실제로 받아 적어요.")
+
+    a, b, c, d, _ = st.columns([1.8, 1.3, 1, 1, 2.2])
+    if a.button("이 노트로 공부하기", type="primary", key="n_study", width="stretch", icon=":material/school:"):
+        if ai_ready():
+            study_material(m["id"])
+        else:
+            ss.note_tab = "퀴즈"
+            go("노트보기")
+        st.rerun()
+    b.download_button("내보내기", data=note_export(m).encode("utf-8"), file_name=f'{m["title"]}.txt',
+                      mime="text/plain", width="stretch", icon=":material/download:")
+    with c.popover("수정"):
+        with st.form(f"ne_{m['id']}"):
+            title = st.text_input("노트 이름", value=m["title"])
+            opts = ["미지정"] + courses()
+            co = st.selectbox("과목", opts, index=opts.index(m["course"]) if m["course"] in opts else 0)
+            if st.form_submit_button("저장", type="primary"):
+                m["title"] = title.strip() or m["title"]
+                m["course"] = "" if co == "미지정" else co
+                st.rerun()
+    d.button("삭제", key="n_del", on_click=del_material_go, args=(m["id"],), width="stretch")
+    st.write("")
+
+    left, right = st.columns([7, 5], gap="large")
+    words = [ko for ko, _, _ in terms]
+    with left:
+        if m.get("transcript"):
+            H(f'<div class="cm-h2">스크립트 <em>{len(m["transcript"])}개 구간</em></div>')
+            H('<div class="cm-script">' + "".join(
+                f'<div class="cm-seg"><div class="ts">{esc(t)}</div><div class="tx">{highlight(x, words)}</div></div>'
+                for t, x in m["transcript"]) + "</div>")
+            H('<p class="cm-note" style="margin-top:8px">형광펜은 이 강의에서 나온 전공 용어예요.</p>')
+        elif m.get("body"):
+            H('<div class="cm-h2">원문</div>')
+            H(f'<div class="cm-body">{highlight(m["body"], words)}</div>')
+        else:
+            H('<div class="cm-h2">원문</div>')
+            H('<div class="cm-cheer"><div><b>원본 파일은 보관하지 않아요</b>'
+              '<span>올린 자료에서 뽑은 요약과 핵심, 용어만 저장돼요. 오른쪽에서 확인하세요.</span></div></div>')
+        st.write("")
+        H('<div class="cm-h2">내 메모</div>')
+        memo = st.text_area("내 메모", value=m.get("memo", ""), key=f"memo_n_{m['id']}", height=120,
+                            label_visibility="collapsed", placeholder="수업에서 따로 적어 둘 내용을 남겨 두세요.")
+        if memo != m.get("memo", ""):
+            m["memo"] = memo
+
+    with right:
+        with st.container(key="ai_panel"):
+            tabs = ["AI 요약", "키워드", "AI 질문", "퀴즈"]
+            tkey = f"ntab_{m['id']}"
+            want = ss.pop("note_tab", "")
+            if want in tabs:
+                ss[tkey] = want
+            elif ss.get(tkey) not in tabs:
+                ss[tkey] = "AI 요약"
+            tab = st.segmented_control("AI 패널", tabs, key=tkey, label_visibility="collapsed") or "AI 요약"
+            if tab == "AI 요약":
+                H(f'<div class="cm-sum">{esc(m.get("summary", ""))}</div>')
+                if m.get("points"):
+                    H('<div class="cm-h2" style="margin-top:6px">핵심</div><ul class="cm-pts">'
+                      + "".join(f"<li>{esc(x)}</li>" for x in m["points"]) + "</ul>")
+            elif tab == "키워드":
+                if not terms:
+                    H('<div class="cm-empty">이 노트에서 뽑은 용어가 없어요.</div>')
+                else:
+                    H('<div class="cm-kw">' + "".join(
+                        f'<span>{esc(ko)}{f"<em>{esc(tr)}</em>" if tr else ""}</span>' for ko, tr, _ in terms) + "</div>")
+                    H("".join(f'<div class="cm-qa"><div class="q">{esc(ko)}</div><div class="a">{esc(dsc)}</div></div>'
+                              for ko, _, dsc in terms if dsc))
+                    H('<p class="cm-note" style="margin-top:10px">이 용어들은 용어 노트에도 저장돼 있어요.</p>')
+            elif tab == "AI 질문":
+                H('<p class="cm-note" style="margin:0 0 8px">이 노트 내용만 근거로 답해요.</p>')
+                for x in m.get("chat") or []:
+                    H(f'<div class="cm-qa"><div class="q">{esc(x["q"])}</div>'
+                      f'<div class="a">{fix_md(x["a"]).replace(chr(10), "<br>")}</div></div>')
+                if not m.get("chat"):
+                    sug = [f"{terms[0][0]}이 뭐야?" if terms else "핵심만 세 줄로 정리해 줘", "시험에 나올 만한 부분은?"]
+                    for i, s in enumerate(sug):
+                        if st.button(s, key=f"nsug_{i}", type="tertiary"):
+                            m.setdefault("chat", []).append({"q": s, "a": note_answer(m, s)})
+                            st.rerun()
+                st.text_input("질문", key=f"nq_{m['id']}", placeholder="이 강의에서 궁금한 걸 물어보세요",
+                              on_change=ask_note, args=(m["id"],), label_visibility="collapsed")
+            else:
+                if ai_ready():
+                    if st.button("AI로 예상 문제 만들기" if not m.get("quiz") else "새 문제 만들기", key="nquiz",
+                                 type="primary", width="stretch"):
+                        with st.spinner("문제를 만들고 있어요"):
+                            qs, err = note_quiz(m)
+                        if err:
+                            st.warning(err)
+                        else:
+                            m["quiz"] = qs
+                    for i, x in enumerate(m.get("quiz") or []):
+                        with st.expander(f"{i + 1}. {x['q']}"):
+                            st.markdown(x["a"] + (f"  \n근거: [{x['t']}]" if x.get("t") else ""))
+                pool = [(ko, dsc) for ko, _, dsc in terms if dsc]
+                if len(pool) >= 2:
+                    H('<div class="cm-h2" style="margin-top:12px">용어 퀴즈</div>')
+                    rnd = random.Random(m["id"])
+                    distract = [g["t"]["ko"] for v in GLOSSARY.values() for g in v]
+                    with st.form(f"nqz_{m['id']}"):
+                        picks = []
+                        for i, (ko, dsc) in enumerate(pool[:4]):
+                            others = [x for x in dict.fromkeys([k for k, _ in pool] + distract) if x != ko]
+                            rnd.shuffle(others)
+                            opts = others[:3] + [ko]
+                            rnd.shuffle(opts)
+                            picks.append(st.radio(f"{i + 1}. {dsc}", opts, index=None, key=f"nqr_{m['id']}_{i}"))
+                        sub = st.form_submit_button("채점하기", type="primary")
+                    if sub:
+                        score = sum(1 for p_, (ko, _) in zip(picks, pool) if p_ == ko)
+                        (st.success if score == len(picks) else st.info)(f"{len(picks)}문제 중 {score}문제 맞혔어요.")
+                elif not ai_ready():
+                    H('<div class="cm-empty">용어가 두 개 이상 있어야 퀴즈를 만들 수 있어요.</div>')
 
 
 # ─────────────────────────────────────────────────────────────
@@ -2790,15 +3474,74 @@ def page_settings():
 # ─────────────────────────────────────────────────────────────
 # 실행
 # ─────────────────────────────────────────────────────────────
-NAV = [("대화", ":material/forum:", page_chat),
-       ("오늘 할 일", ":material/today:", page_today),
-       ("캘린더", ":material/calendar_month:", page_calendar),
-       ("과제·시험", ":material/checklist:", page_tasks),
-       ("용어 노트", ":material/bookmark:", page_notes),
-       ("강의자료", ":material/folder_open:", page_materials),
-       ("함께 학습", ":material/menu_book:", page_study),
-       ("시간표", ":material/grid_view:", page_timetable),
-       ("설정", ":material/settings:", page_settings)]
+NAV = [  # (화면 키, 메뉴 이름, 아이콘, 화면 함수, 묶음)
+    ("홈", "홈", ":material/home:", page_home, ""),
+    ("대화", "AI 메이트", ":material/forum:", page_chat, ""),
+    ("오늘 할 일", "오늘 할 일", ":material/today:", page_today, "일정"),
+    ("캘린더", "캘린더", ":material/calendar_month:", page_calendar, "일정"),
+    ("과제·시험", "과제·시험", ":material/checklist:", page_tasks, "일정"),
+    ("시간표", "시간표", ":material/grid_view:", page_timetable, "일정"),
+    ("노트", "노트", ":material/description:", page_library, "학습"),
+    ("용어 노트", "용어 노트", ":material/bookmark:", page_notes, "학습"),
+    ("함께 학습", "함께 학습", ":material/menu_book:", page_study, "학습"),
+]
+HIDDEN = {"노트보기": page_note, "설정": page_settings}
+
+
+def open_folder(course):
+    st.session_state.lib_course = course
+    go("노트")
+
+
+def new_note():
+    go("홈", hub="녹음")
+
+
+def sidebar():
+    ss = st.session_state
+    H(brand())
+    st.button("새로 만들기", key="nav_new", icon=":material/add:", width="stretch", on_click=new_note)
+    n_alert = len(alerts())
+    here = "노트" if ss.page == "노트보기" else ss.page
+    sec = None
+    for key, name, icon, _, group in NAV:
+        if key == "함께 학습" and ai_ready():
+            continue
+        if group != sec:
+            sec = group
+            if group:
+                H(f'<div class="cm-sec">{group}</div>')
+        text = f"{name}  {n_alert}" if key == "오늘 할 일" and n_alert else name
+        st.button(text, key="nav_" + key, icon=icon, width="stretch",
+                  type="primary" if here == key else "secondary", on_click=go, args=(key,))
+    names = courses()
+    if names:
+        H('<div class="cm-sec">과목 폴더</div>')
+        css = ""
+        for i, n in enumerate(names):
+            fg = course_color(n)[1]
+            cnt = len([m for m in ss.materials if m["course"] == n])
+            css += (f'.st-key-fold_{i} button p::before{{content:"";display:inline-block;width:8px;height:8px;'
+                    f'border-radius:2px;background:{fg};margin-right:10px;vertical-align:1px;}}')
+            st.button(f"{n}" + (f"  · {cnt}" if cnt else ""), key=f"fold_{i}", width="stretch",
+                      on_click=open_folder, args=(n,))
+        H(f"<style>{css}</style>")
+    H('<div style="height:10px"></div>')
+    st.button("설정", key="nav_설정", icon=":material/settings:", width="stretch",
+              type="primary" if ss.page == "설정" else "secondary", on_click=go, args=("설정",))
+    p = ss.profile
+    if logged_in():
+        acct = f'{esc(user_email())} · ' + ("자동 저장 켜짐" if ss.get("store_ok") else "저장 안 됨")
+    elif auth_on():
+        acct = "둘러보기 중 · 저장 안 됨"
+    else:
+        acct = f'{esc(p["school"])} {esc(p["major"])}'
+    H(f'<div class="cm-me"><div class="av">{esc((p["name"] or "m")[:1])}</div>'
+      f'<div><b>{esc(p["name"])}</b>{acct}</div></div>')
+    if logged_in():
+        st.button("로그아웃", key="logout", icon=":material/logout:", on_click=st.logout, width="stretch")
+    elif auth_on():
+        st.button("로그인하기", key="to_login", icon=":material/login:", on_click=leave_guest, width="stretch")
 
 
 def render():
@@ -2816,28 +3559,7 @@ def render():
         return
     strip_samples()
     with st.sidebar:
-        H(brand())
-        n_alert = len(alerts())
-        for name, icon, _ in NAV:
-            if name == "함께 학습" and ai_ready():
-                continue
-            label = f"{name}  ({n_alert})" if name == "오늘 할 일" and n_alert else name
-            st.button(label, key="nav_" + name, icon=icon, width="stretch",
-                      type="primary" if ss.page == name else "secondary", on_click=go, args=(name,))
-        p = ss.profile
-        if logged_in():
-            state = "자동 저장 켜짐" if ss.get("store_ok") else "저장 안 됨"
-            acct = f'<br>{esc(user_email())}<br>{state}'
-        elif auth_on():
-            acct = "<br>둘러보기 중 · 저장 안 됨"
-        else:
-            acct = ""
-        H(f'<div class="cm-me"><b>{esc(p["name"])}</b><br>{esc(p["school"])} {esc(p["major"])} {esc(p["grade"])}'
-          f'<br>해설 언어: {esc(p["lang"])}{acct}</div>')
-        if logged_in():
-            st.button("로그아웃", key="logout", icon=":material/logout:", on_click=st.logout, width="stretch")
-        elif auth_on():
-            st.button("로그인하기", key="to_login", icon=":material/login:", on_click=leave_guest, width="stretch")
+        sidebar()
     if ss.get("store_msg"):
         st.warning(ss.store_msg)
     if ss.get("praise"):
@@ -2845,7 +3567,9 @@ def render():
         ss.praise = ""
     if ss.page == "함께 학습" and ai_ready():
         ss.page = "대화"
-    dict((n, f) for n, _, f in NAV).get(ss.page, page_chat)()
+    pages = {k: f for k, _, _, f, _ in NAV}
+    pages.update(HIDDEN)
+    pages.get(ss.page, page_home)()
 
 
 def main():
