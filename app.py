@@ -27,7 +27,7 @@ except Exception:
     LOGO_IMG = "🎓"
 
 st.set_page_config(page_title="mate", page_icon=LOGO_IMG, layout="wide",
-                   initial_sidebar_state="expanded")
+                   initial_sidebar_state="collapsed")
 
 # ─────────────────────────────────────────────────────────────
 # 기본 상수
@@ -469,6 +469,53 @@ div[data-testid="stChatInput"]>div:focus-within{border-color:var(--blue);box-sha
 .cm-feat div{font-size:13px;color:var(--sub);line-height:1.55;border-top:2px solid var(--ink);padding-top:10px;}
 .cm-feat b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:3px;}
 
+
+/* ── 상단 바(다글로식) ─────────────────────────── */
+[data-testid="stMain"] .block-container{padding-top:.9rem;}
+.st-key-topbar{border-bottom:1px solid var(--line);padding:0 0 10px;margin:0 0 4px;}
+.st-key-topbar .stButton>button{min-height:40px;font-size:15px;font-weight:600;color:var(--ink);border-radius:10px;padding:0 12px;}
+.st-key-topbar .stButton>button p{font-size:15px;white-space:nowrap;}
+.st-key-topbar .stButton>button[kind="tertiary"]{color:var(--ink);}
+.st-key-topbar .stButton>button[kind="tertiary"]:hover{background:var(--canvas);color:var(--ink);}
+.st-key-topbar .stButton>button[kind="primary"]{background:var(--canvas);border-color:transparent;color:var(--ink);}
+.st-key-topbar .stButton>button[kind="primary"]:hover{background:#ECEEF2;color:var(--ink);border-color:transparent;}
+.st-key-topbar [class*="st-key-top_"]:not(.st-key-top_logo):not(.st-key-top_ai):not(.st-key-top_new):not(.st-key-top_me) button p::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.6px solid var(--mute);border-bottom:1.6px solid var(--mute);transform:rotate(45deg);margin:0 2px 4px 9px;}
+.st-key-top_logo button p{font-size:24px !important;font-weight:800;letter-spacing:-.05em;color:var(--ink);display:flex;align-items:center;gap:9px;}
+.st-key-top_logo button p::before{content:"";width:32px;height:32px;border-radius:9px;background:var(--logo) center/cover;display:inline-block;}
+.st-key-top_logo button:hover{background:transparent !important;}
+.st-key-top_new button{background:var(--blue) !important;border-color:var(--blue) !important;color:#fff !important;}
+.st-key-top_new button:hover{background:var(--blue-deep) !important;}
+.st-key-top_ai button{border-color:var(--blue) !important;color:var(--blue-deep) !important;}
+.st-key-top_ai button:hover{background:var(--blue-soft) !important;}
+.st-key-top_me button{width:38px;height:38px;min-height:38px !important;border-radius:50% !important;background:var(--blue-soft) !important;color:var(--blue-deep) !important;padding:0 !important;}
+.st-key-top_me button p{font-size:13px !important;font-weight:800;overflow:hidden;}
+.st-key-menu_panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px 12px;box-shadow:0 16px 40px rgba(25,28,36,.10);margin:2px 0 14px;max-width:820px;}
+[class*="st-key-mi_"]{border-radius:12px;padding:6px 8px;}
+[class*="st-key-mi_"]:hover{background:var(--canvas);}
+[class*="st-key-mi_"] [data-testid="stVerticalBlock"]{gap:0;}
+[class*="st-key-mb_"] button{min-height:24px !important;padding:0 !important;font-weight:700;color:var(--ink) !important;justify-content:flex-start;}
+[class*="st-key-mb_"] button p{font-size:15px;text-align:left;}
+[class*="st-key-mb_"] button:hover p{color:var(--blue-deep);}
+.cm-mic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.cm-mic i{width:12px;height:12px;border-radius:4px;display:block;}
+.cm-mdesc{font-size:13px;color:var(--mute);line-height:1.45;margin-top:1px;}
+.cm-msec{font-size:12.5px;font-weight:650;color:var(--mute);padding:2px 8px 6px;}
+.st-key-subnav{border-bottom:1px solid var(--line);margin:0 0 22px;}
+.st-key-subnav .stButton>button{border:0;border-radius:0;background:transparent;min-height:42px;color:var(--mute);font-weight:600;border-bottom:2px solid transparent;box-shadow:none;}
+.st-key-subnav .stButton>button:hover{background:transparent;color:var(--ink);}
+.st-key-subnav .stButton>button[kind="primary"]{background:transparent;color:var(--ink);border-bottom-color:var(--ink);}
+.st-key-subnav .stButton>button[kind="primary"]:hover{background:transparent;color:var(--ink);border-color:transparent transparent var(--ink);}
+.cm-dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin:0 10px 3px 0;vertical-align:middle;}
+
+/* ── 홈: 세 가지만 ─────────────────────────────── */
+.st-key-home{max-width:680px;margin:28px auto 0;gap:14px;}
+.cm-hello{font-size:30px;margin-bottom:10px;}
+.st-key-h_sugg,.st-key-h_alert,.st-key-h_class{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:#fff;}
+.st-key-h_sugg{background:var(--blue-soft);border-color:#DDE1FF;}
+.cm-bub{display:flex;gap:12px;align-items:flex-start;}
+.cm-bub img{width:38px;height:38px;border-radius:11px;flex:none;}
+.cm-bub p{margin:0;font-size:16px;line-height:1.65;color:var(--ink);padding-top:6px;}
+.st-key-h_sugg .stButton{margin-left:50px;}
 @media (prefers-reduced-motion:reduce){.cm-s{animation:none;opacity:1;}}
 @media (max-width:760px){
 [data-testid="stMain"] .block-container{padding:1.2rem 1rem 9rem;}
@@ -479,10 +526,16 @@ div[data-testid="stChatInput"]>div:focus-within{border-color:var(--blue);box-sha
 .cm-fh,.cm-fr{grid-template-columns:minmax(0,1fr) 84px;}.cm-fh>:nth-child(2),.cm-fr>:nth-child(2){display:none;}
 .cm-seg{grid-template-columns:50px minmax(0,1fr);padding:9px 12px 9px 8px;}
 .cm-feat{grid-template-columns:1fr;}
+.st-key-topbar [data-testid="stHorizontalBlock"]{flex-wrap:nowrap;overflow-x:auto;}
+.st-key-topbar [data-testid="stColumn"]{min-width:fit-content !important;width:auto !important;flex:0 0 auto !important;}
+.st-key-topbar [data-testid="stColumn"]:nth-child(6){display:none;}
+.st-key-h_sugg .stButton{margin-left:0;}
+.cm-hello{font-size:24px;}
 }
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
+st.markdown(f"<style>:root{{--logo:url({LOGO});}}</style>", unsafe_allow_html=True)
 
 
 # ─────────────────────────────────────────────────────────────
@@ -659,6 +712,7 @@ def courses():
 
 def go(page, **kw):
     st.session_state.page = page
+    st.session_state.menu = ""
     for k, v in kw.items():
         st.session_state[k] = v
 
@@ -1794,6 +1848,8 @@ def init():
     ss.setdefault("ob_step", 1)
     ss.setdefault("page", "홈")
     ss.setdefault("hub", "")
+    ss.setdefault("menu", "")
+    ss.setdefault("course_sel", "")
     ss.setdefault("note_id", "")
     ss.setdefault("profile", {"name": "", "school": "", "major": "", "grade": "", "kind": "한국인 학생",
                               "nation": "", "lang": "한국어"})
@@ -2088,17 +2144,8 @@ def end_focus():
 def page_chat():
     ss = st.session_state
     ensure_greeting()
-    prompt = st.chat_input("일정을 말하거나 과제를 같이 시작하자고 해 보세요",
-                           accept_file=True, file_type=["png", "jpg", "jpeg", "pdf"])
-    if prompt:
-        text = (getattr(prompt, "text", None) or (prompt if isinstance(prompt, str) else "")).strip()
-        files = getattr(prompt, "files", None) or []
-        if files:
-            f = files[0]
-            say("user", (text + "\n\n" if text else "") + f"첨부: {f.name}")
-            ss.pending = {"text": text, "file": {"data": f.getvalue(), "mime": getattr(f, "type", "") or "image/png", "name": f.name}}
-        elif text:
-            ask(text)
+    take_prompt(st.chat_input("일정을 말하거나 과제를 같이 시작하자고 해 보세요",
+                              accept_file=True, file_type=["png", "jpg", "jpeg", "pdf"]))
 
     H('<h1 class="cm-h1">AI 메이트</h1>'
       '<p class="cm-lead">일정을 말하거나 공지 캡처를 올리면 캘린더에 넣고, 과제를 시작할 때는 노트를 참고해 같이 풀어요.</p>')
@@ -3030,90 +3077,224 @@ def hub_panel():
             H('<p class="cm-note">파일 없이 누르면 예시 공지로 보여 드려요. 찾은 일정은 AI 메이트 화면에서 확인한 뒤 등록돼요.</p>')
 
 
+def take_prompt(prompt):
+    """대화 입력(글자·첨부)을 대화에 올린다. 무언가 올렸으면 True."""
+    ss = st.session_state
+    if not prompt:
+        return False
+    text = (getattr(prompt, "text", None) or (prompt if isinstance(prompt, str) else "")).strip()
+    files = getattr(prompt, "files", None) or []
+    if files:
+        f = files[0]
+        say("user", (text + "\n\n" if text else "") + f"첨부: {f.name}")
+        ss.pending = {"text": text, "file": {"data": f.getvalue(), "mime": getattr(f, "type", "") or "image/png", "name": f.name}}
+        return True
+    if text:
+        ask(text)
+        return True
+    return False
+
+
+def snooze(key):
+    st.session_state.snoozed = f"{today().isoformat()}|{key}"
+
+
+def suggestion():
+    """홈에서 건넬 제안 하나: (말, 버튼 이름, 눌렀을 때 할 일, 구분 키)."""
+    ss = st.session_state
+    t = today()
+    todo = [e for e in todo_items() if e["status"] != "완료" and (dparse(e["date"]) - t).days >= 0]
+    todo.sort(key=lambda e: (0 if e["status"] == "진행 중" and (dparse(e["date"]) - t).days <= 3 else 1, e["date"]))
+    skip = str(ss.get("snoozed") or "")
+    for e in todo:
+        if skip == f"{t.isoformat()}|{e['id']}":
+            continue
+        n = (dparse(e["date"]) - t).days
+        name = f"<b>{esc(label(e))}</b>"
+        if e["status"] == "진행 중":
+            due = {0: "오늘이 마감이라 마지막 검토만 남았어요.", 1: "내일이 마감이에요."}.get(n, f"마감까지 {n}일 남았어요.")
+            return f"지난번에 시작한 {name}, 이어서 해 볼까요? {due}", "이어서 하기", ("study", e["id"]), e["id"]
+        due = {0: "오늘이 마감인데", 1: "내일이 마감인데"}.get(n, f"마감까지 {n}일 남았는데")
+        return f"{name}, {due} 아직 시작 전이에요. 오늘 같이 시작해 볼래요?", "같이 시작하기", ("study", e["id"]), e["id"]
+    m = next((x for x in ss.materials if len(x.get("terms") or []) >= 2), None)
+    if m and skip != f"{t.isoformat()}|{m['id']}":
+        return (f"<b>{esc(m['title'])}</b> 노트, 용어 퀴즈로 5분만 복습해 볼래요?", "복습하기", ("quiz", m["id"]), m["id"])
+    return ("급한 일은 없어요. 새로 생긴 과제나 일정이 있으면 아래에 편하게 말해 주세요.", "", None, "")
+
+
+def run_suggestion(act):
+    kind, ref = act
+    if kind == "study":
+        e = get_event(ref)
+        if e:
+            start_study(e)
+    elif kind == "quiz":
+        st.session_state.note_tab = "퀴즈"
+        open_note(ref)
+
+
+def class_rows(day):
+    """오늘 수업 목록. 지금 듣는 수업과 다음 수업을 표시한다."""
+    cls = [e for e in events_on(day) if e["category"] == "수업"]
+    if not cls:
+        return '<div class="cm-empty">오늘은 수업이 없어요.</div>'
+    cur = now().strftime("%H:%M") if day == today() else ""
+    rows, next_marked = "", False
+    for e in cls:
+        bg, fg = ev_color(e)
+        tag, dim = "", ""
+        if cur and e["time"] <= cur < (e["end_time"] or "99:99"):
+            tag = '<span class="cm-dday hot">지금</span>'
+        elif cur and (e["end_time"] or e["time"]) <= cur:
+            dim = " style=\"opacity:.45\""
+        elif cur and not next_marked:
+            tag, next_marked = '<span class="cm-dday">다음 수업</span>', True
+        rows += (f'<div class="cm-row"{dim}><div class="t">{esc(e["time"])}</div>'
+                 f'<div class="bar" style="background:{fg}"></div><div style="flex:1;min-width:0">'
+                 f'<div class="b">{esc(e["title"])}</div>'
+                 f'<div class="s">{esc(e["time"])}~{esc(e["end_time"])}{(" · " + esc(e["location"])) if e["location"] else ""}</div></div>{tag}</div>')
+    return rows
+
+
 def page_home():
     ss = st.session_state
     p = ss.profile
     t = today()
     h = now().hour
     hello = "좋은 아침이에요" if h < 11 else ("좋은 오후예요" if h < 18 else "좋은 저녁이에요")
-    H(f'<div class="cm-crumb">{t.month}월 {t.day}일 {DAYS[t.weekday()]}요일</div>'
-      f'<h1 class="cm-h1">{hello}, {esc(p["name"])}님</h1>')
-    q = st.text_input("검색", placeholder="노트, 스크립트, 일정, 용어를 한 번에 찾아요", key="home_q",
-                      label_visibility="collapsed", icon=":material/search:")
-    if q.strip():
-        home_search(q.strip())
-        return
-    todo = [e for e in todo_items() if e["status"] != "완료" and (dparse(e["date"]) - t).days >= 0]
-    cls = [e for e in events_on(t) if e["category"] == "수업"]
-    H(f'<div class="cm-stat"><div><b>{len(cls)}</b>오늘 수업</div><div><b>{len(alerts())}</b>챙길 마감</div>'
-      f'<div><b>{len(ss.materials)}</b>노트</div><div><b>{len(ss.notes)}</b>모은 용어</div></div>')
+    prompt = st.chat_input("mate에게 말하기 · 예: 금요일까지 소비자행동론 레포트 제출",
+                           accept_file=True, file_type=["png", "jpg", "jpeg", "pdf"])
+    if prompt:
+        ensure_greeting()
+        if take_prompt(prompt):
+            go("대화")
+            st.rerun()
+    with st.container(key="home"):
+        H(f'<div class="cm-crumb">{t.month}월 {t.day}일 {DAYS[t.weekday()]}요일</div>'
+          f'<h1 class="cm-h1 cm-hello">{hello}, {esc(p["name"])}님</h1>')
 
-    with st.container(key="hub"):
-        H('<div class="cm-hubhd"><h3>무엇을 기록할까요?</h3><p>녹음, 자료, 공지, 말 무엇이든 올리면 노트와 일정으로 정리해요.</p></div>')
-        cols = st.columns(4, gap="small")
-        for col, (k, icon, bg, name, desc) in zip(cols, HUB):
-            with col.container(border=True, key=f"src_{k}"):
-                H(f'<div class="cm-src"><div class="ic" style="background:{bg}">{icon}</div>'
-                  f'<div><b>{name}</b><span>{desc}</span></div></div>')
-                on = ss.get("hub") == k
-                st.button("닫기" if on else ("대화 열기" if k == "말" else "시작하기"), key=f"hub_{k}",
-                          on_click=pick_hub, args=(k,), type="primary" if on else "secondary", width="stretch")
-        hub_panel()
+        # 1) 같이 해볼래? 제안
+        msg, btn, act, key = suggestion()
+        with st.container(key="h_sugg"):
+            H(f'<div class="cm-bub"><img src="{LOGO}" alt=""><p>{msg}</p></div>')
+            if act:
+                a, b, _ = st.columns([1.3, 1, 2.4])
+                if a.button(btn, key="sg_go", type="primary", width="stretch"):
+                    run_suggestion(act)
+                    st.rerun()
+                b.button("나중에", key="sg_later", on_click=snooze, args=(key,), width="stretch")
 
+        # 2) 오늘 챙길 일
+        al = alerts()
+        with st.container(key="h_alert"):
+            a, b = st.columns([4, 1.2], vertical_alignment="center")
+            a.markdown(f'<div class="cm-h2">오늘 챙길 일 <em>{len(al)}</em></div>', unsafe_allow_html=True)
+            b.button("전체 보기", key="h_all_al", on_click=go, args=("오늘 할 일",), type="tertiary", width="stretch")
+            if not al:
+                H('<div class="cm-empty">마감이 3일 안으로 들어온 일이 없어요.</div>')
+            rows = ""
+            for e, k, title, _ in al[:3]:
+                d = dparse(e["date"])
+                bg, fg = ev_color(e)
+                rows += (f'<div class="cm-row"><div class="bar" style="background:{fg}"></div><div style="flex:1;min-width:0">'
+                         f'<div class="b">{ICON.get(e["category"], "")} {esc(label(e))}</div>'
+                         f'<div class="s">{esc(k)} · {esc(title)} · {fmt_date(d)} {esc(tlabel(e))}</div></div>'
+                         f'<span class="cm-dday {"hot" if (d - t).days <= 1 else ""}">{dday(d)}</span></div>')
+            H(rows)
+            if len(al) > 3:
+                H(f'<p class="cm-note" style="margin:6px 0 0">외 {len(al) - 3}건은 오늘 할 일에서 볼 수 있어요.</p>')
+
+        # 3) 오늘 수업
+        with st.container(key="h_class"):
+            a, b = st.columns([4, 1.2], vertical_alignment="center")
+            a.markdown('<div class="cm-h2">오늘 수업</div>', unsafe_allow_html=True)
+            b.button("시간표", key="h_tt", on_click=go, args=("시간표",), type="tertiary", width="stretch")
+            H(class_rows(t))
+
+
+def page_new():
+    H('<h1 class="cm-h1">새로 만들기</h1>'
+      '<p class="cm-lead">무엇을 올릴지 고르세요. 녹음과 자료는 노트가 되고, 공지와 말은 일정이 돼요.</p>')
+    ss = st.session_state
+    cols = st.columns(4, gap="small")
+    for col, (k, icon, bg, name, desc) in zip(cols, HUB):
+        with col.container(border=True, key=f"src_{k}"):
+            H(f'<div class="cm-src"><div class="ic" style="background:{bg}">{icon}</div>'
+              f'<div><b>{name}</b><span>{desc}</span></div></div>')
+            on = ss.get("hub") == k
+            st.button("선택됨" if on else ("대화 열기" if k == "말" else "선택"), key=f"hub_{k}",
+                      on_click=pick_hub, args=(k,), type="primary" if on else "secondary", width="stretch")
     st.write("")
-    left, right = st.columns([7, 4.2], gap="large")
+    hub_panel()
+
+
+def course_meta(course):
+    cls = [e for e in st.session_state.events if e["category"] == "수업" and e["course"] == course]
+    parts = []
+    for e in cls:
+        d0 = dparse(e["date"])
+        if e["weekly"] and d0:
+            parts.append(f'{DAYS[d0.weekday()]} {e["time"]}~{e["end_time"]}')
+        elif not d0:
+            parts.append("온라인 강의")
+    room = next((e["location"] for e in cls if e["location"] and e["location"] != ONLINE), "")
+    return ", ".join(parts), room
+
+
+def page_course():
+    ss = st.session_state
+    names = courses()
+    if not names:
+        cheer("등록된 과목이 없어요", "설정에서 처음부터 다시 시작하면 시간표를 등록할 수 있어요.")
+        return
+    c = ss.get("course_sel") if ss.get("course_sel") in names else names[0]
+    ss.course_sel = c
+    bg, fg = course_color(c)
+    when, room = course_meta(c)
+    H(f'<div class="cm-crumb">과목별</div><h1 class="cm-h1"><span class="cm-dot" style="background:{fg}"></span>{esc(c)}</h1>'
+      f'<p class="cm-lead">{esc(when) or "수업 시간 미정"}{(" · " + esc(room)) if room else ""}</p>')
+    t = today()
+    tasks = [e for e in todo_items() if e["course"] == c]
+    left_tasks = [e for e in tasks if e["status"] != "완료"]
+    mats = materials_for(c)
+    terms = [n for n in ss.notes if n["course"] == c]
+    left, right = st.columns([6, 5], gap="large")
     with left:
-        a, b = st.columns([4, 1.2], vertical_alignment="center")
-        a.markdown(f'<div class="cm-h2">최근 노트 <em>{len(ss.materials)}</em></div>', unsafe_allow_html=True)
-        b.button("전체 보기", key="all_notes", on_click=go, args=("노트",), type="tertiary", width="stretch")
-        if ss.materials:
-            note_list(ss.materials[:5], "hn")
-        else:
-            cheer("아직 노트가 없어요", "위에서 강의 녹음이나 자료를 올리면 여기에 쌓여요.")
-    with right:
-        a, b = st.columns([4, 1.4], vertical_alignment="center")
-        a.markdown('<div class="cm-h2">다가오는 마감</div>', unsafe_allow_html=True)
-        b.button("과제 보기", key="all_tasks", on_click=go, args=("과제·시험",), type="tertiary", width="stretch")
-        if not todo:
-            H('<div class="cm-empty">남은 과제나 시험이 없어요.</div>')
-        rows = ""
-        for e in todo[:5]:
+        H(f'<div class="cm-h2">남은 과제·시험 <em>{len(left_tasks)}</em></div>')
+        if not left_tasks:
+            H('<div class="cm-empty">이 과목은 남은 과제나 시험이 없어요.</div>')
+        for e in left_tasks:
             d = dparse(e["date"])
             n = (d - t).days
-            bg, fg = ev_color(e)
-            rows += (f'<div class="cm-row"><div class="bar" style="background:{fg}"></div><div style="flex:1;min-width:0">'
-                     f'<div class="b">{ICON.get(e["category"], "")} {esc(label(e))}</div>'
-                     f'<div class="s">{fmt_date(d)} {esc(tlabel(e))} · {esc(e["status"])}</div></div>'
-                     f'<span class="cm-dday {"hot" if n <= 1 else ""}">{dday(d)}</span></div>')
-        H(rows)
+            a, b = st.columns([5, 1.6], vertical_alignment="center")
+            a.markdown(f'<div class="cm-row" style="border:0"><div class="bar" style="background:{fg}"></div><div>'
+                       f'<div class="b">{ICON.get(e["category"], "")} {esc(e["title"])} '
+                       f'<span class="cm-dday {"hot" if n <= 1 else ""}">{dday(d)}</span></div>'
+                       f'<div class="s">{fmt_date(d)} {esc(tlabel(e))} · {esc(e["status"])}</div></div></div>',
+                       unsafe_allow_html=True)
+            if b.button("같이 하기" if e["status"] == "시작 전" else "이어서", key=f"cs_{e['id']}", width="stretch"):
+                start_study(e)
+                st.rerun()
         st.write("")
-        H('<div class="cm-h2">오늘 일정</div>')
-        items = events_on(t)
-        H("".join(day_row(e) for e in items) if items else '<div class="cm-empty">오늘은 등록된 일정이 없어요.</div>')
-
-
-def home_search(q):
-    ss = st.session_state
-    ql = q.lower()
-    mats = [m for m in ss.materials if ql in (m["title"] + m.get("summary", "") + note_text(m) + " ".join(m.get("terms", []))).lower()]
-    evs = [e for e in ss.events if not e["weekly"] and ql in (e["title"] + e["course"] + e["details"]).lower()]
-    terms = [n for n in ss.notes if ql in (n["ko"] + n["tr"] + n["summary"]).lower()]
-    if not (mats or evs or terms):
-        cheer(f"‘{q}’에 맞는 결과가 없어요", "다른 낱말로 찾아보거나, AI 메이트에게 물어보세요.")
-        return
-    if mats:
-        H(f'<div class="cm-h2" style="margin-top:8px">노트 <em>{len(mats)}</em></div>')
-        note_list(mats[:8], "sq")
-        for m in mats[:3]:
-            hit = next((f"[{t}] {x}" for t, x in m.get("transcript") or [] if ql in x.lower()), "")
-            if hit:
-                H(f'<p class="cm-note" style="margin:2px 0 0 6px">{esc(m["title"])}: {highlight(hit[:160], [q])}</p>')
-    if evs:
-        H(f'<div class="cm-h2" style="margin-top:20px">일정 <em>{len(evs)}</em></div>' + "".join(day_row(e) for e in evs[:8]))
-    if terms:
-        H(f'<div class="cm-h2" style="margin-top:20px">용어 <em>{len(terms)}</em></div>' + "".join(
-            f'<div class="cm-term"><span class="b">{esc(n["ko"])}</span><span class="o">{esc(n["tr"])}</span>'
-            f'<p>{esc(n["summary"])}</p></div>' for n in terms[:6]))
+        H(f'<div class="cm-h2">용어 <em>{len(terms)}</em></div>')
+        if terms:
+            chips = ""
+            for n in terms[:16]:
+                tr = f'<em>{esc(n["tr"])}</em>' if n["tr"] else ""
+                chips += f'<span>{esc(n["ko"])}{tr}</span>'
+            H(f'<div class="cm-kw">{chips}</div>')
+            st.button("용어 노트에서 보기", key="c_terms", on_click=go, args=("용어 노트",), type="tertiary")
+        else:
+            H('<div class="cm-empty">AI 메이트에게 이 과목 용어를 물어보면 여기에 모여요.</div>')
+    with right:
+        a, b = st.columns([3, 1.6], vertical_alignment="center")
+        a.markdown(f'<div class="cm-h2">노트 <em>{len(mats)}</em></div>', unsafe_allow_html=True)
+        b.button("노트 만들기", key="c_new", icon=":material/add:", on_click=go, args=("새로 만들기",),
+                 kwargs={"hub": "녹음"}, width="stretch")
+        if mats:
+            note_list(mats, "cn")
+        else:
+            H('<div class="cm-empty">이 과목 강의를 녹음하거나 자료를 올리면 노트가 생겨요.</div>')
 
 
 def page_library():
@@ -3126,8 +3307,8 @@ def page_library():
                      label_visibility="collapsed")
     kind = b.segmented_control("종류", ["전체", "녹음", "자료", "글"], default="전체", key="lib_kind",
                                label_visibility="collapsed") or "전체"
-    c.button("새 노트", icon=":material/add:", type="primary", on_click=go, args=("홈",), kwargs={"hub": "녹음"},
-             width="stretch")
+    c.button("새 노트", icon=":material/add:", type="primary", on_click=go, args=("새로 만들기",),
+             kwargs={"hub": "녹음"}, width="stretch")
     groups = []
     for m in mats:
         g = m["course"] or "과목 미지정"
@@ -3465,6 +3646,16 @@ def page_settings():
         st.write("")
         H('<div class="cm-h2">데모 초기화</div>')
         st.button("처음부터 다시 시작", on_click=reset_all)
+        if auth_on():
+            st.write("")
+            H('<div class="cm-h2">계정</div>')
+            if logged_in():
+                H(f'<p class="cm-note">{esc(user_email())} · '
+                  + ("자동 저장 켜짐" if ss.get("store_ok") else "저장 안 됨") + '</p>')
+                st.button("로그아웃", key="logout", icon=":material/logout:", on_click=st.logout)
+            else:
+                H('<p class="cm-note">둘러보기 중이라 창을 닫으면 내용이 사라져요.</p>')
+                st.button("로그인하기", key="to_login", icon=":material/login:", on_click=leave_guest)
     st.divider()
     H('<p class="cm-note">' + ai_status() + '사진 인식: ' + ('AI 연결됨. 시간표와 공지 캡처를 실제로 읽어요.' if ai_ready() else 'AI 키 없음. 예시 데이터로 동작해요.')
       + ' ' + ('대화도 AI가 이해하고 답해요.' if ai_ready() else '대화 이해는 규칙 기반이에요.') + ' 학사일정은 예시 데이터입니다. '
@@ -3474,102 +3665,153 @@ def page_settings():
 # ─────────────────────────────────────────────────────────────
 # 실행
 # ─────────────────────────────────────────────────────────────
-NAV = [  # (화면 키, 메뉴 이름, 아이콘, 화면 함수, 묶음)
-    ("홈", "홈", ":material/home:", page_home, ""),
-    ("대화", "AI 메이트", ":material/forum:", page_chat, ""),
-    ("오늘 할 일", "오늘 할 일", ":material/today:", page_today, "일정"),
-    ("캘린더", "캘린더", ":material/calendar_month:", page_calendar, "일정"),
-    ("과제·시험", "과제·시험", ":material/checklist:", page_tasks, "일정"),
-    ("시간표", "시간표", ":material/grid_view:", page_timetable, "일정"),
-    ("노트", "노트", ":material/description:", page_library, "학습"),
-    ("용어 노트", "용어 노트", ":material/bookmark:", page_notes, "학습"),
-    ("함께 학습", "함께 학습", ":material/menu_book:", page_study, "학습"),
-]
-HIDDEN = {"노트보기": page_note, "설정": page_settings}
+PAGES = {"홈": page_home, "대화": page_chat, "오늘 할 일": page_today, "캘린더": page_calendar,
+         "과제·시험": page_tasks, "시간표": page_timetable, "노트": page_library, "노트보기": page_note,
+         "새로 만들기": page_new, "용어 노트": page_notes, "함께 학습": page_study, "과목": page_course,
+         "설정": page_settings}
+
+# 상단 메뉴: 메뉴 이름 → [(화면 키, 이름, 아이콘, 한 줄 설명)]
+TOOLS = {
+    "일정 도구": [("오늘 할 일", "오늘 할 일", "🔔", "마감 알림과 오늘·내일 일정"),
+              ("캘린더", "캘린더", "📅", "월간·주간 보기, 구글·애플 캘린더로 내보내기"),
+              ("과제·시험", "과제·시험", "✅", "시작 전, 진행 중, 완료로 나눈 보드"),
+              ("시간표", "시간표", "🗓️", "이번 학기 주간 시간표")],
+    "학습 도구": [("대화", "AI 메이트", "💬", "일정 등록부터 과제 풀이까지 대화로"),
+              ("용어 노트", "용어 노트", "🔖", "물어본 전공 용어를 과목별로 모아 복습"),
+              ("함께 학습", "함께 학습", "📚", "요구사항, 학습 계획, 초안 점검, 예상 문제")],
+}
+MENUS = ["일정 도구", "학습 도구", "과목별", "노트"]
 
 
-def open_folder(course):
-    st.session_state.lib_course = course
-    go("노트")
+def page_group(page):
+    for g, items in TOOLS.items():
+        if page in [k for k, *_ in items]:
+            return g
+    if page == "과목":
+        return "과목별"
+    if page in ("노트", "노트보기", "새로 만들기"):
+        return "노트"
+    return ""
 
 
-def new_note():
-    go("홈", hub="녹음")
+def tool_items(g):
+    return [x for x in TOOLS[g] if not (x[0] == "함께 학습" and ai_ready())]
 
 
-def sidebar():
+def toggle_menu(name):
     ss = st.session_state
-    H(brand())
-    st.button("새로 만들기", key="nav_new", icon=":material/add:", width="stretch", on_click=new_note)
-    n_alert = len(alerts())
-    here = "노트" if ss.page == "노트보기" else ss.page
-    sec = None
-    for key, name, icon, _, group in NAV:
-        if key == "함께 학습" and ai_ready():
-            continue
-        if group != sec:
-            sec = group
-            if group:
-                H(f'<div class="cm-sec">{group}</div>')
-        text = f"{name}  {n_alert}" if key == "오늘 할 일" and n_alert else name
-        st.button(text, key="nav_" + key, icon=icon, width="stretch",
-                  type="primary" if here == key else "secondary", on_click=go, args=(key,))
-    names = courses()
-    if names:
-        H('<div class="cm-sec">과목 폴더</div>')
-        css = ""
-        for i, n in enumerate(names):
-            fg = course_color(n)[1]
-            cnt = len([m for m in ss.materials if m["course"] == n])
-            css += (f'.st-key-fold_{i} button p::before{{content:"";display:inline-block;width:8px;height:8px;'
-                    f'border-radius:2px;background:{fg};margin-right:10px;vertical-align:1px;}}')
-            st.button(f"{n}" + (f"  · {cnt}" if cnt else ""), key=f"fold_{i}", width="stretch",
-                      on_click=open_folder, args=(n,))
-        H(f"<style>{css}</style>")
-    H('<div style="height:10px"></div>')
-    st.button("설정", key="nav_설정", icon=":material/settings:", width="stretch",
-              type="primary" if ss.page == "설정" else "secondary", on_click=go, args=("설정",))
-    p = ss.profile
-    if logged_in():
-        acct = f'{esc(user_email())} · ' + ("자동 저장 켜짐" if ss.get("store_ok") else "저장 안 됨")
-    elif auth_on():
-        acct = "둘러보기 중 · 저장 안 됨"
-    else:
-        acct = f'{esc(p["school"])} {esc(p["major"])}'
-    H(f'<div class="cm-me"><div class="av">{esc((p["name"] or "m")[:1])}</div>'
-      f'<div><b>{esc(p["name"])}</b>{acct}</div></div>')
-    if logged_in():
-        st.button("로그아웃", key="logout", icon=":material/logout:", on_click=st.logout, width="stretch")
-    elif auth_on():
-        st.button("로그인하기", key="to_login", icon=":material/login:", on_click=leave_guest, width="stretch")
+    ss.menu = "" if ss.get("menu") == name else name
+
+
+def open_course(c):
+    go("과목", course_sel=c)
+
+
+def open_new(kind=""):
+    go("새로 만들기", hub=kind)
+
+
+def topbar():
+    ss = st.session_state
+    here = page_group(ss.page)
+    with st.container(key="topbar"):
+        cols = st.columns([1.25, 1, 1, .9, .8, 2.6, 1.15, 1.35, .95], vertical_alignment="center", gap="small")
+        cols[0].button("mate", key="top_logo", on_click=go, args=("홈",), type="tertiary")
+        for col, name in zip(cols[1:5], MENUS):
+            col.button(name, key=f"top_{MENUS.index(name)}", on_click=toggle_menu, args=(name,),
+                       type="primary" if ss.get("menu") == name or (here == name and not ss.get("menu")) else "tertiary")
+        cols[6].button("AI 메이트", key="top_ai", icon=":material/forum:", on_click=go, args=("대화",),
+                       type="secondary", width="stretch")
+        cols[7].button("새로 만들기", key="top_new", icon=":material/add:", on_click=open_new, width="stretch")
+        cols[8].button(esc((ss.profile.get("name") or "나")[:3]), key="top_me", on_click=go, args=("설정",),
+                       type="tertiary", help="설정")
+    if ss.get("menu"):
+        menu_panel(ss.menu)
+
+
+def menu_item(col, key, icon, bg, title, desc, on_click, args=(), kwargs=None):
+    with col.container(key=f"mi_{key}"):
+        a, b = st.columns([1, 5.2], vertical_alignment="center", gap="small")
+        a.markdown(f'<div class="cm-mic" style="background:{bg}">{icon}</div>', unsafe_allow_html=True)
+        with b:
+            st.button(title, key=f"mb_{key}", on_click=on_click, args=args, kwargs=kwargs, type="tertiary")
+            H(f'<div class="cm-mdesc">{esc(desc)}</div>')
+
+
+def menu_panel(name):
+    ss = st.session_state
+    with st.container(key="menu_panel"):
+        if name in TOOLS:
+            items = tool_items(name)
+            cols = st.columns(2, gap="medium")
+            for i, (k, title, icon, desc) in enumerate(items):
+                menu_item(cols[i % 2], f"{MENUS.index(name)}_{i}", icon, "#EEF2FF", title, desc, go, (k,))
+        elif name == "과목별":
+            names = courses()
+            if not names:
+                H('<div class="cm-empty">등록된 과목이 없어요.</div>')
+            cols = st.columns(3, gap="medium")
+            for i, c in enumerate(names):
+                bg, fg = course_color(c)
+                n_task = len([e for e in todo_items() if e["course"] == c and e["status"] != "완료"])
+                n_note = len(materials_for(c))
+                when, _ = course_meta(c)
+                desc = f"남은 과제 {n_task} · 노트 {n_note}" + (f" · {when.split(',')[0]}" if when else "")
+                menu_item(cols[i % 3], f"c_{i}", '<i style="background:%s"></i>' % fg, bg, c, desc, open_course, (c,))
+        else:
+            cols = st.columns(2, gap="medium")
+            menu_item(cols[0], "n_all", "🗂️", "#EEF2FF", "전체 노트", f"녹음·자료·필기 {len(ss.materials)}개를 과목별로", go, ("노트",))
+            menu_item(cols[0], "n_rec", "🎙️", "#FFF4D6", "강의 녹음으로 만들기", "스크립트, 요약, 전공 용어를 자동으로", open_new, ("녹음",))
+            menu_item(cols[0], "n_doc", "📄", "#EEF0FF", "자료·필기로 만들기", "PDF, 슬라이드 캡처, 붙여 넣은 필기", open_new, ("자료",))
+            with cols[1]:
+                H('<div class="cm-msec">최근 노트</div>')
+            for m in ss.materials[:3]:
+                icon, bg = KINDS[mkind(m)]
+                menu_item(cols[1], f"n_{m['id']}", icon, bg, m["title"],
+                          f'{m.get("course") or "과목 미지정"} · {m["at"][5:].replace("-", ".")}', open_note, (m["id"],))
+            if not ss.materials:
+                with cols[1]:
+                    H('<div class="cm-empty">아직 노트가 없어요.</div>')
+
+
+def subnav():
+    """일정 도구·학습 도구 화면 위에 같은 묶음의 다른 화면으로 가는 탭을 둔다."""
+    ss = st.session_state
+    g = page_group(ss.page)
+    if g not in TOOLS:
+        return
+    items = tool_items(g)
+    with st.container(key="subnav"):
+        cols = st.columns([1] * len(items) + [max(1, 7 - len(items))], gap="small")
+        for col, (k, title, icon, _) in zip(cols, items):
+            text = title + (f" {len(alerts())}" if k == "오늘 할 일" and alerts() else "")
+            col.button(text, key=f"sub_{k}", on_click=go, args=(k,),
+                       type="primary" if ss.page == k else "tertiary", width="stretch")
 
 
 def render():
     ss = st.session_state
-    hide = '<style>[data-testid="stSidebar"],[data-testid="stSidebarCollapsedControl"]{display:none;}</style>'
+    H('<style>[data-testid="stSidebar"],[data-testid="stSidebarCollapsedControl"],'
+      '[data-testid="stExpandSidebarButton"]{display:none;}</style>')
     if auth_on() and not logged_in() and not ss.get("guest"):
-        H(hide)
         page_login()
         return
     if logged_in():
         load_user()
     if not ss.onboarded:
-        H(hide)
         page_onboarding()
         return
     strip_samples()
-    with st.sidebar:
-        sidebar()
+    if ss.page == "함께 학습" and ai_ready():
+        ss.page = "대화"
+    topbar()
     if ss.get("store_msg"):
         st.warning(ss.store_msg)
     if ss.get("praise"):
         st.toast(f"수고했어요! ‘{ss.praise}’ 끝!", icon="🎓")
         ss.praise = ""
-    if ss.page == "함께 학습" and ai_ready():
-        ss.page = "대화"
-    pages = {k: f for k, _, _, f, _ in NAV}
-    pages.update(HIDDEN)
-    pages.get(ss.page, page_home)()
+    subnav()
+    PAGES.get(ss.page, page_home)()
 
 
 def main():
