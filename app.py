@@ -489,7 +489,13 @@ div[data-testid="stChatInput"]>div:focus-within{border-color:var(--blue);box-sha
 .st-key-top_ai button:hover{background:var(--blue-soft) !important;}
 .st-key-top_me button{width:38px;height:38px;min-height:38px !important;border-radius:50% !important;background:var(--blue-soft) !important;color:var(--blue-deep) !important;padding:0 !important;}
 .st-key-top_me button p{font-size:13px !important;font-weight:800;overflow:hidden;}
-.st-key-menu_panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px 12px;box-shadow:0 16px 40px rgba(25,28,36,.10);margin:2px 0 14px;max-width:820px;}
+[class*="st-key-menu_panel"]{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 18px 48px rgba(25,28,36,.14),0 2px 6px rgba(25,28,36,.05);margin:2px 0 18px;width:380px;max-width:100%;gap:2px !important;animation:cmDrop .16s ease-out;}
+.st-key-menu_panel_0{margin-left:8.5% !important;}.st-key-menu_panel_1{margin-left:16% !important;}
+.st-key-menu_panel_2{margin-left:23% !important;}.st-key-menu_panel_3{margin-left:29.5% !important;}
+@keyframes cmDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+[class*="st-key-menu_panel"] .cm-msec{padding:10px 12px 4px;border-top:1px solid var(--line2);margin-top:4px;}
+[class*="st-key-menu_panel"] .cm-msec.first{border-top:0;margin-top:0;}
+[class*="st-key-menu_panel"] .cm-mic{width:38px;height:38px;border-radius:10px;font-size:18px;}
 [class*="st-key-mi_"]{border-radius:12px;padding:6px 8px;}
 [class*="st-key-mi_"]:hover{background:var(--canvas);}
 [class*="st-key-mi_"] [data-testid="stVerticalBlock"]{gap:0;}
@@ -508,7 +514,34 @@ div[data-testid="stChatInput"]>div:focus-within{border-color:var(--blue);box-sha
 .cm-dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin:0 10px 3px 0;vertical-align:middle;}
 
 /* ── 홈: 세 가지만 ─────────────────────────────── */
-.st-key-home{max-width:680px;margin:28px auto 0;gap:14px;}
+.st-key-home{max-width:1120px;margin:22px auto 0;gap:16px;}
+.cm-sub{font-size:15px;color:var(--sub);margin:-2px 0 6px;}
+.cm-sub b{color:var(--blue-deep);}
+.cm-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.cm-kpi div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;}
+.cm-kpi small{display:block;font-size:12.5px;font-weight:650;color:var(--mute);}
+.cm-kpi b{display:block;font-size:30px;font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums;}
+.cm-kpi b em{font-style:normal;font-size:14px;color:var(--mute);font-weight:600;margin-left:3px;}
+.cm-kpi span{font-size:12px;color:var(--sub);}
+.cm-kpi div.hot b{color:var(--hot);}
+.cm-kpi div.main{background:var(--ink);border-color:var(--ink);}
+.cm-kpi div.main small,.cm-kpi div.main span,.cm-kpi div.main b em{color:#B7BCCB;}
+.cm-kpi div.main b{color:#fff;}
+.st-key-h_week,.st-key-h_notes{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:#fff;}
+.cm-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;}
+.cm-strip .d{border-radius:12px;padding:10px 8px;min-height:104px;background:var(--canvas);}
+.cm-strip .d small{font-size:11.5px;font-weight:650;color:var(--mute);}
+.cm-strip .d b{display:block;font-size:18px;font-weight:750;color:var(--ink);margin:1px 0 6px;}
+.cm-strip .d.today{background:var(--blue);}
+.cm-strip .d.today small,.cm-strip .d.today b{color:#fff;}
+.cm-strip .d.past{opacity:.5;}
+.cm-strip .e{display:block;font-size:11px;font-weight:600;border-radius:5px;padding:2px 5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cm-strip .more{font-size:10.5px;color:var(--mute);margin-top:3px;}
+.cm-strip .d.today .more{color:#DDE1FF;}
+[class*="st-key-qa_"]{border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;background:#fff;transition:border-color .15s,box-shadow .15s;}
+[class*="st-key-qa_"]:hover{border-color:#C9CEF5;box-shadow:0 8px 24px rgba(75,87,232,.10);}
+[class*="st-key-qa_"] .stButton>button{min-height:32px;font-size:13px;}
+.st-key-h_sugg{padding:20px 22px !important;}
 .cm-hello{font-size:30px;margin-bottom:10px;}
 .st-key-h_sugg,.st-key-h_alert,.st-key-h_class{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:#fff;}
 .st-key-h_sugg{background:var(--blue-soft);border-color:#DDE1FF;}
@@ -531,6 +564,9 @@ div[data-testid="stChatInput"]>div:focus-within{border-color:var(--blue);box-sha
 .st-key-topbar [data-testid="stColumn"]:nth-child(6){display:none;}
 .st-key-h_sugg .stButton{margin-left:0;}
 .cm-hello{font-size:24px;}
+.cm-kpi{grid-template-columns:repeat(2,minmax(0,1fr));}
+.cm-strip .d{min-height:70px;padding:6px 4px;}.cm-strip .e{display:none;}
+[class*="st-key-menu_panel"]{margin-left:0 !important;width:100%;}
 }
 </style>
 """
@@ -3170,8 +3206,25 @@ def page_home():
             go("대화")
             st.rerun()
     with st.container(key="home"):
+        todo = [e for e in todo_items() if e["status"] != "완료"]
+        upcoming = [e for e in todo if 0 <= (dparse(e["date"]) - t).days]
+        week_due = [e for e in upcoming if (dparse(e["date"]) - t).days <= 7]
+        overdue = [e for e in todo if (dparse(e["date"]) - t).days < 0]
+        doing = [e for e in todo if e["status"] == "진행 중"]
+        n_cls = len([e for e in events_on(t) if e["category"] == "수업"])
+        nxt = upcoming[0] if upcoming else None
         H(f'<div class="cm-crumb">{t.month}월 {t.day}일 {DAYS[t.weekday()]}요일</div>'
-          f'<h1 class="cm-h1 cm-hello">{hello}, {esc(p["name"])}님</h1>')
+          f'<h1 class="cm-h1 cm-hello">{hello}, {esc(p["name"])}님</h1>'
+          f'<p class="cm-sub">오늘 수업 <b>{n_cls}개</b>, 이번 주 마감 <b>{len(week_due)}건</b>'
+          + (f', 마감 지난 일 <b style="color:var(--hot)">{len(overdue)}건</b>' if overdue else "") + "이 있어요.</p>")
+        H('<div class="cm-kpi">'
+          f'<div class="main"><small>가장 가까운 마감</small><b>{dday(dparse(nxt["date"])) if nxt else "없음"}</b>'
+          f'<span>{esc(label(nxt)) if nxt else "여유로운 한 주예요"}</span></div>'
+          f'<div class="{"hot" if week_due else ""}"><small>이번 주 마감</small><b>{len(week_due)}<em>건</em></b>'
+          f'<span>진행 중 {len(doing)}건</span></div>'
+          f'<div><small>남은 과제·시험</small><b>{len(todo)}<em>개</em></b><span>완료 {len(todo_items()) - len(todo)}개</span></div>'
+          f'<div><small>노트 · 용어</small><b>{len(ss.materials)}<em>/ {len(ss.notes)}</em></b><span>복습할 자료</span></div>'
+          '</div>')
 
         # 1) 같이 해볼래? 제안
         msg, btn, act, key = suggestion()
@@ -3184,9 +3237,10 @@ def page_home():
                     st.rerun()
                 b.button("나중에", key="sg_later", on_click=snooze, args=(key,), width="stretch")
 
+        left, right = st.columns([7, 5], gap="medium")
         # 2) 오늘 챙길 일
         al = alerts()
-        with st.container(key="h_alert"):
+        with left.container(key="h_alert"):
             a, b = st.columns([4, 1.2], vertical_alignment="center")
             a.markdown(f'<div class="cm-h2">오늘 챙길 일 <em>{len(al)}</em></div>', unsafe_allow_html=True)
             b.button("전체 보기", key="h_all_al", on_click=go, args=("오늘 할 일",), type="tertiary", width="stretch")
@@ -3204,12 +3258,65 @@ def page_home():
             if len(al) > 3:
                 H(f'<p class="cm-note" style="margin:6px 0 0">외 {len(al) - 3}건은 오늘 할 일에서 볼 수 있어요.</p>')
 
-        # 3) 오늘 수업
-        with st.container(key="h_class"):
+        # 3) 이번 주
+        with left.container(key="h_week"):
+            a, b = st.columns([4, 1.2], vertical_alignment="center")
+            a.markdown('<div class="cm-h2">이번 주</div>', unsafe_allow_html=True)
+            b.button("캘린더", key="h_cal", on_click=go, args=("캘린더",), type="tertiary", width="stretch")
+            H(week_strip(t))
+
+        # 4) 오늘 수업
+        with right.container(key="h_class"):
             a, b = st.columns([4, 1.2], vertical_alignment="center")
             a.markdown('<div class="cm-h2">오늘 수업</div>', unsafe_allow_html=True)
             b.button("시간표", key="h_tt", on_click=go, args=("시간표",), type="tertiary", width="stretch")
             H(class_rows(t))
+
+        # 5) 최근 노트
+        with right.container(key="h_notes"):
+            a, b = st.columns([4, 1.2], vertical_alignment="center")
+            a.markdown(f'<div class="cm-h2">최근 노트 <em>{len(ss.materials)}</em></div>', unsafe_allow_html=True)
+            b.button("전체", key="h_lib", on_click=go, args=("노트",), type="tertiary", width="stretch")
+            if not ss.materials:
+                H('<div class="cm-empty">강의를 녹음하거나 자료를 올리면 노트가 생겨요.</div>')
+            for m in ss.materials[:3]:
+                icon, bg = KINDS[mkind(m)]
+                x, y = st.columns([5, 1.3], vertical_alignment="center")
+                x.markdown(f'<div class="cm-fr" style="border:0;padding:0;grid-template-columns:1fr">'
+                           f'<div class="nm"><div class="ic" style="background:{bg}">{icon}</div><div style="min-width:0">'
+                           f'<b>{esc(m["title"])}</b><small>{esc(m.get("course") or "과목 미지정")} · '
+                           f'{esc(m["at"][5:].replace("-", "."))}</small></div></div></div>', unsafe_allow_html=True)
+                y.button("열기", key=f"hn_{m['id']}", on_click=open_note, args=(m["id"],), width="stretch")
+
+        # 6) 바로 만들기
+        H('<div class="cm-h2" style="margin-top:6px">바로 만들기</div>')
+        qcols = st.columns(4, gap="small")
+        for col, (k, icon, bg, name, desc) in zip(qcols, HUB):
+            with col.container(key=f"qa_{k}"):
+                H(f'<div class="cm-src"><div class="ic" style="background:{bg}">{icon}</div>'
+                  f'<div><b>{name}</b><span>{desc}</span></div></div>')
+                if k == "말":
+                    st.button("대화 열기", key=f"qb_{k}", on_click=go, args=("대화",), width="stretch")
+                else:
+                    st.button("시작하기", key=f"qb_{k}", on_click=open_new, args=(k,), width="stretch")
+
+
+def week_strip(t):
+    """이번 주 7일을 한 줄로: 날짜마다 과제·시험·팀플·학사 일정 두 개까지."""
+    ws = t - timedelta(days=t.weekday())
+    out = '<div class="cm-strip">'
+    for i in range(7):
+        d = ws + timedelta(days=i)
+        items = events_on(d, include_classes=False)
+        chips = ""
+        for e in items[:2]:
+            bg, fg = ev_color(e)
+            chips += f'<span class="e" style="background:{bg};color:{fg}">{cal_text(e)}</span>'
+        if len(items) > 2:
+            chips += f'<div class="more">+{len(items) - 2}</div>'
+        cls = "d" + (" today" if d == t else (" past" if d < t else ""))
+        out += f'<div class="{cls}"><small>{DAYS[i]}</small><b>{d.day}</b>{chips}</div>'
+    return out + "</div>"
 
 
 def page_new():
@@ -3740,38 +3847,33 @@ def menu_item(col, key, icon, bg, title, desc, on_click, args=(), kwargs=None):
 
 def menu_panel(name):
     ss = st.session_state
-    with st.container(key="menu_panel"):
+    with st.container(key=f"menu_panel_{MENUS.index(name)}"):
+        col = st.container()
         if name in TOOLS:
-            items = tool_items(name)
-            cols = st.columns(2, gap="medium")
-            for i, (k, title, icon, desc) in enumerate(items):
-                menu_item(cols[i % 2], f"{MENUS.index(name)}_{i}", icon, "#EEF2FF", title, desc, go, (k,))
+            for i, (k, title, icon, desc) in enumerate(tool_items(name)):
+                menu_item(col, f"{MENUS.index(name)}_{i}", icon, "#EEF2FF", title, desc, go, (k,))
         elif name == "과목별":
             names = courses()
+            H(f'<div class="cm-msec first">이번 학기 {len(names)}과목</div>')
             if not names:
-                H('<div class="cm-empty">등록된 과목이 없어요.</div>')
-            cols = st.columns(3, gap="medium")
+                H('<div class="cm-empty" style="padding:8px 12px">등록된 과목이 없어요.</div>')
             for i, c in enumerate(names):
                 bg, fg = course_color(c)
                 n_task = len([e for e in todo_items() if e["course"] == c and e["status"] != "완료"])
                 n_note = len(materials_for(c))
                 when, _ = course_meta(c)
                 desc = f"남은 과제 {n_task} · 노트 {n_note}" + (f" · {when.split(',')[0]}" if when else "")
-                menu_item(cols[i % 3], f"c_{i}", '<i style="background:%s"></i>' % fg, bg, c, desc, open_course, (c,))
+                menu_item(col, f"c_{i}", '<i style="background:%s"></i>' % fg, bg, c, desc, open_course, (c,))
         else:
-            cols = st.columns(2, gap="medium")
-            menu_item(cols[0], "n_all", "🗂️", "#EEF2FF", "전체 노트", f"녹음·자료·필기 {len(ss.materials)}개를 과목별로", go, ("노트",))
-            menu_item(cols[0], "n_rec", "🎙️", "#FFF4D6", "강의 녹음으로 만들기", "스크립트, 요약, 전공 용어를 자동으로", open_new, ("녹음",))
-            menu_item(cols[0], "n_doc", "📄", "#EEF0FF", "자료·필기로 만들기", "PDF, 슬라이드 캡처, 붙여 넣은 필기", open_new, ("자료",))
-            with cols[1]:
+            menu_item(col, "n_all", "🗂️", "#EEF2FF", "전체 노트", f"녹음·자료·필기 {len(ss.materials)}개를 과목별로", go, ("노트",))
+            menu_item(col, "n_rec", "🎙️", "#FFF4D6", "강의 녹음으로 만들기", "스크립트, 요약, 전공 용어를 자동으로", open_new, ("녹음",))
+            menu_item(col, "n_doc", "📄", "#EEF0FF", "자료·필기로 만들기", "PDF, 슬라이드 캡처, 붙여 넣은 필기", open_new, ("자료",))
+            if ss.materials:
                 H('<div class="cm-msec">최근 노트</div>')
             for m in ss.materials[:3]:
                 icon, bg = KINDS[mkind(m)]
-                menu_item(cols[1], f"n_{m['id']}", icon, bg, m["title"],
+                menu_item(col, f"n_{m['id']}", icon, bg, m["title"],
                           f'{m.get("course") or "과목 미지정"} · {m["at"][5:].replace("-", ".")}', open_note, (m["id"],))
-            if not ss.materials:
-                with cols[1]:
-                    H('<div class="cm-empty">아직 노트가 없어요.</div>')
 
 
 def subnav():
